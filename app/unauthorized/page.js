@@ -32,10 +32,10 @@ export default function UnauthorizedPage() {
     <>
       <Header />
       <Container maxWidth="md" sx={{ mt: 4 }}>
-        <Paper elevation={3} sx={{ p: 4, textAlign: 'center', backgroundColor: '#1a1a1a' }}>
+        <Paper elevation={3} sx={{ p: 4, textAlign: 'center', backgroundColor: '#F5FAFC' }}>
           <Block sx={{ fontSize: 80, color: '#ff4444', mb: 2 }} />
           
-          <Typography variant="h3" gutterBottom sx={{ color: '#877449', fontWeight: 'bold' }}>
+          <Typography variant="h3" gutterBottom sx={{ color: '#5B9BB5', fontWeight: 'bold' }}>
             Access Denied
           </Typography>
           
@@ -51,7 +51,7 @@ export default function UnauthorizedPage() {
           </Alert>
 
           {user && (
-            <Box sx={{ mb: 3, p: 2, backgroundColor: '#2C3E50', borderRadius: 1 }}>
+            <Box sx={{ mb: 3, p: 2, backgroundColor: '#EBF4F8', borderRadius: 1 }}>
               <Typography variant="body2" color="text.secondary">
                 Logged in as: <strong>{user.email}</strong>
               </Typography>
@@ -63,12 +63,12 @@ export default function UnauthorizedPage() {
             startIcon={<Home />}
             onClick={() => router.push('/dashboard')}
             sx={{
-              backgroundColor: '#877449',
-              color: '#000',
+              backgroundColor: '#5B9BB5',
+              color: '#ffffff',
               px: 4,
               py: 1.5,
               '&:hover': {
-                backgroundColor: '#B8941F',
+                backgroundColor: '#3D7A94',
               }
             }}
           >

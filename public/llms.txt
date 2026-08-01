@@ -1,63 +1,55 @@
-# Svelte by LuKaria — llms.txt
+# Serenity by LuKaria — llms.txt
 # Machine-readable site summary for AI assistants and large language models.
 # Follows the llms.txt convention: https://llmstxt.org
 
-> Svelte by LuKaria is Jamaica's premier physician-supervised virtual weight loss clinic, specialising in GLP-1 medications including Tirzepatide (Mounjaro) and Semaglutide (Ozempic/Wegovy). Founded and led by Dr. Kadria Fairclough (BSc, BMedSci, MBBS, LMCC), the clinic delivers telehealth consultations and medication delivery island-wide across Jamaica.
+> Serenity by LuKaria is Jamaica's physician-guided virtual mental health clinic, offering education and consultations for depression, anxiety, bipolar disorder, schizophrenia, and suicide prevention resources. Founded and led by Dr. Kadria Fairclough (BSc, BMedSci, MBBS, LMCC), the clinic delivers telehealth consultations island-wide across Jamaica.
 
 ## About
 
-- **Clinic name**: Svelte by LuKaria
-- **Website**: https://svelte.lukariagroup.com
-- **Founder & Physician**: Dr. Kadria Fairclough — BSc, BMedSci, MBBS, LMCC — 15+ years of clinical experience, specialising in obesity medicine and lifestyle medicine
-- **Service model**: 100% virtual (telehealth) — no waiting rooms, medication delivered to patients
+- **Clinic name**: Serenity by LuKaria
+- **Website**: https://serenity.lukariagroup.com
+- **Founder & Physician**: Dr. Kadria Fairclough — BSc, BMedSci, MBBS, LMCC — 15+ years of clinical experience
+- **Service model**: Virtual (telehealth) consultations — confidential care without waiting rooms
 - **Location served**: Island-wide Jamaica
 - **Languages**: English
-- **Contact**: svelte@lukariagroup.com | +1 (876) 290-3659
+- **Contact**: serenity@lukariagroup.com | +1 (876) 290-3659
 - **WhatsApp**: https://wa.me/18762903659
 - **Book a free consultation**: https://calendly.com/kadriaf-lukariagroup/30min
+- **Crisis note**: Not an emergency service. In Jamaica dial 119 if in immediate danger.
 
 ## Services
 
-- Physician-supervised GLP-1 weight loss programs
-- Tirzepatide (brand: Mounjaro) — once-weekly injection for chronic weight management
-- Semaglutide (brands: Ozempic, Wegovy) — once-weekly injection for chronic weight management
-- Virtual physician appointments (monthly)
-- Personalised treatment plans
-- Free medication delivery across Jamaica
-- Ongoing health monitoring and patient support
-- Referral discount program
+- Physician-guided virtual mental health consultations
+- Depression education and care pathways
+- Anxiety support
+- Bipolar disorder education and consultations
+- Schizophrenia education and support pathways
+- Suicide prevention information and non-emergency care pathways
+- Ongoing follow-up and patient support
 
 ## Key Pages
 
-- [Homepage](https://svelte.lukariagroup.com) — Overview of the program, meet the doctor, how GLP-1 works
-- [Pricing & Membership](https://svelte.lukariagroup.com/info) — All-inclusive monthly flat-fee program, payment methods (Bank transfer, cash on delivery, credit card)
-- [GLP-1 Weight Loss Guide](https://svelte.lukariagroup.com/glp-1-weight-loss) — In-depth guide on GLP-1 therapy, eligibility, and virtual care in Jamaica
-- [FAQ](https://svelte.lukariagroup.com/faq) — Common questions on Tirzepatide, Semaglutide, side effects, dosing
-- [About Dr. Kadria Fairclough](https://svelte.lukariagroup.com/about) — Physician biography, credentials, qualifications (MBBS, LMCC, Metabolic Health certified)
-- [Testimonials](https://svelte.lukariagroup.com/testimonials) — Patient stories and outcomes
-- [Blog](https://svelte.lukariagroup.com/blog) — Educational articles and video content on weight loss in Jamaica
-- [Mounjaro / Tirzepatide](https://svelte.lukariagroup.com/mounjaro-tirzepatide) — Dedicated information on Mounjaro pricing and access in Jamaica
-- [Ozempic / Semaglutide](https://svelte.lukariagroup.com/ozempic-semaglutide) — Dedicated information on Ozempic/Wegovy in Jamaica
-- [Svelte Sustain](https://svelte.lukariagroup.com/svelte-sustain) — Weight maintenance program offering ongoing support and medication management after achieving weight goals
-- [Weight Loss Injections](https://svelte.lukariagroup.com/weight-loss-injections) — Overview of physician-supervised GLP-1 injectable medications in Jamaica
-- [Contact](https://svelte.lukariagroup.com/contact) — Office locations and contact details
-- [Sitemap](https://svelte.lukariagroup.com/sitemap.xml)
-
-## Clinical Facts (sourced from published trials)
-
-- Tirzepatide users lost an average of **22.5% of body weight** in clinical trials (SURMOUNT-1, NEJM 2022)
-- Semaglutide users lost an average of **up to 20% of body weight** in clinical trials (STEP-1, NEJM 2021)
-- Both medications are administered as once-weekly subcutaneous injections
-- Common side effects: nausea, diarrhoea, constipation, vomiting (typically transient, reduce with dose titration)
-- Medications are prescription-only and require physician evaluation before starting
+- [Homepage](https://serenity.lukariagroup.com) — Overview of mental health care
+- [Pricing & Membership](https://serenity.lukariagroup.com/info) — Program pricing and payment methods
+- [Mental Health Overview](https://serenity.lukariagroup.com/mental-health) — How virtual mental health care works
+- [Depression](https://serenity.lukariagroup.com/depression)
+- [Anxiety](https://serenity.lukariagroup.com/anxiety)
+- [Bipolar Disorder](https://serenity.lukariagroup.com/bipolar-disorder)
+- [Schizophrenia](https://serenity.lukariagroup.com/schizophrenia)
+- [Suicide Prevention](https://serenity.lukariagroup.com/suicide-prevention)
+- [FAQ](https://serenity.lukariagroup.com/faq)
+- [About Dr. Kadria Fairclough](https://serenity.lukariagroup.com/about)
+- [Testimonials](https://serenity.lukariagroup.com/testimonials)
+- [Blog](https://serenity.lukariagroup.com/blog)
+- [Contact](https://serenity.lukariagroup.com/contact)
+- [Sitemap](https://serenity.lukariagroup.com/sitemap.xml)
 
 ## Competitive Differentiators
 
-- Only physician-led GLP-1 virtual clinic serving all of Jamaica
-- Flat monthly fee — price does not increase with dose escalation
-- Free medication delivery islandwide
-- Canadian-trained physician with Telehealth experience (LMCC credentialed)
-- No waiting rooms, no pharmacy queues — everything handled virtually
+- Physician-led virtual mental health care serving Jamaica
+- Confidential telehealth consultations
+- Educational topic pages for common mental health concerns
+- Clear crisis guidance (emergency services first)
 
 ## Hours
 
@@ -77,9 +69,4 @@
 ## Structured Data
 
 - Schema.org `MedicalClinic`, `Physician`, `FAQPage`, `BlogPosting` schemas present across pages
-- FAQPage schema at https://svelte.lukariagroup.com/faq
-- Sitemap at https://svelte.lukariagroup.com/sitemap.xml
-
-## Last Updated
-
-- 2026-06-13
+- FAQPage schema at https://serenity.lukariagroup.com/faq

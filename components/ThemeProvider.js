@@ -6,42 +6,44 @@ import { usePathname } from 'next/navigation';
 import { createTheme } from '@mui/material/styles';
 import { isPublicPath } from '../lib/public-paths';
 
-// Light theme for public pages
+// Soft blue on white — public / marketing pages
 const lightTheme = createTheme({
   palette: {
     mode: 'light',
     primary: {
-      main: '#877449',
-      light: '#E6C65A',
-      dark: '#B8941F',
+      main: '#5B9BB5',
+      light: '#A8C9D8',
+      dark: '#3D7A94',
+      contrastText: '#ffffff',
     },
     background: {
-      default: '#f5f5f5',
+      default: '#F5FAFC',
       paper: '#ffffff',
     },
     text: {
-      primary: '#333333',
-      secondary: '#666666',
+      primary: '#2C3E50',
+      secondary: '#5A6A7A',
     },
   },
 });
 
-// Dark theme for authenticated pages
+// Authenticated app chrome — soft blue accents on light surfaces
 const darkTheme = createTheme({
   palette: {
-    mode: 'dark',
+    mode: 'light',
     primary: {
-      main: '#877449',
-      light: '#E6C65A',
-      dark: '#B8941F',
+      main: '#5B9BB5',
+      light: '#A8C9D8',
+      dark: '#3D7A94',
+      contrastText: '#ffffff',
     },
     background: {
-      default: '#000000',
-      paper: '#1a1a1a',
+      default: '#F5FAFC',
+      paper: '#ffffff',
     },
     text: {
-      primary: '#877449',
-      secondary: '#C0C0C0',
+      primary: '#2C3E50',
+      secondary: '#5A6A7A',
     },
   },
 });

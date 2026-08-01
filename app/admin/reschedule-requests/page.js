@@ -200,7 +200,7 @@ export default function RescheduleRequestsPage() {
       <Container maxWidth="lg" sx={{ py: 4 }}>
         <Box sx={{ mb: 4 }}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-            <Typography variant="h4" sx={{ color: '#877449', fontWeight: '600' }}>
+            <Typography variant="h4" sx={{ color: '#5B9BB5', fontWeight: '600' }}>
               Reschedule Requests
             </Typography>
             <Button
@@ -209,18 +209,18 @@ export default function RescheduleRequestsPage() {
               onClick={handleRefresh}
               disabled={loading}
               sx={{ 
-                borderColor: '#877449', 
-                color: '#877449',
+                borderColor: '#5B9BB5', 
+                color: '#5B9BB5',
                 '&:hover': {
-                  borderColor: '#B8941F',
-                  backgroundColor: 'rgba(135, 116, 73, 0.04)'
+                  borderColor: '#3D7A94',
+                  backgroundColor: 'rgba(91, 155, 181, 0.04)'
                 }
               }}
             >
               Refresh
             </Button>
           </Box>
-          <Divider sx={{ borderColor: '#877449' }} />
+          <Divider sx={{ borderColor: '#5B9BB5' }} />
         </Box>
 
         {error && (
@@ -240,7 +240,7 @@ export default function RescheduleRequestsPage() {
               <Grid container spacing={2}>
                 <Grid item xs={12} sm={4}>
                   <Box textAlign="center">
-                    <Typography variant="h6" sx={{ color: '#877449', fontWeight: '600' }}>
+                    <Typography variant="h6" sx={{ color: '#5B9BB5', fontWeight: '600' }}>
                       {pagination.totalCount}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
@@ -250,7 +250,7 @@ export default function RescheduleRequestsPage() {
                 </Grid>
                 <Grid item xs={12} sm={4}>
                   <Box textAlign="center">
-                    <Typography variant="h6" sx={{ color: '#877449', fontWeight: '600' }}>
+                    <Typography variant="h6" sx={{ color: '#5B9BB5', fontWeight: '600' }}>
                       {pagination.currentPage}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
@@ -260,7 +260,7 @@ export default function RescheduleRequestsPage() {
                 </Grid>
                 <Grid item xs={12} sm={4}>
                   <Box textAlign="center">
-                    <Typography variant="h6" sx={{ color: '#877449', fontWeight: '600' }}>
+                    <Typography variant="h6" sx={{ color: '#5B9BB5', fontWeight: '600' }}>
                       {pagination.totalPages}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
@@ -284,17 +284,17 @@ export default function RescheduleRequestsPage() {
                       <Grid container spacing={3}>
                         <Grid item xs={12} md={8}>
                           <Box sx={{ mb: 2 }}>
-                            <Typography variant="h6" sx={{ color: '#877449', mb: 1 }}>
+                            <Typography variant="h6" sx={{ color: '#5B9BB5', mb: 1 }}>
                               Patient Information
                             </Typography>
                             <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
-                              <Person sx={{ mr: 1, color: '#877449', fontSize: 20 }} />
+                              <Person sx={{ mr: 1, color: '#5B9BB5', fontSize: 20 }} />
                               <Typography variant="body1">
                                 {request.userName || 'Name not available'}
                               </Typography>
                             </Box>
                             <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
-                              <Email sx={{ mr: 1, color: '#877449', fontSize: 20 }} />
+                              <Email sx={{ mr: 1, color: '#5B9BB5', fontSize: 20 }} />
                               <Typography variant="body2" color="text.secondary">
                                 {request.userEmail || 'Email not available'}
                               </Typography>
@@ -307,23 +307,23 @@ export default function RescheduleRequestsPage() {
                           </Box>
 
                           <Box sx={{ mb: 2 }}>
-                            <Typography variant="h6" sx={{ color: '#877449', mb: 1 }}>
+                            <Typography variant="h6" sx={{ color: '#5B9BB5', mb: 1 }}>
                               Current Appointment
                             </Typography>
                             <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
-                              <CalendarToday sx={{ mr: 1, color: '#877449', fontSize: 20 }} />
+                              <CalendarToday sx={{ mr: 1, color: '#5B9BB5', fontSize: 20 }} />
                               <Typography variant="body2">
                                 {request.date}
                               </Typography>
                             </Box>
                             <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
-                              <AccessTime sx={{ mr: 1, color: '#877449', fontSize: 20 }} />
+                              <AccessTime sx={{ mr: 1, color: '#5B9BB5', fontSize: 20 }} />
                               <Typography variant="body2">
                                 {request.time || 'Time not specified'}
                               </Typography>
                             </Box>
                             <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                              <Schedule sx={{ mr: 1, color: '#877449', fontSize: 20 }} />
+                              <Schedule sx={{ mr: 1, color: '#5B9BB5', fontSize: 20 }} />
                               <Typography variant="body2">
                                 {request.type || 'consultation'} • {request.length || 'Duration not specified'}
                               </Typography>
@@ -333,7 +333,7 @@ export default function RescheduleRequestsPage() {
 
                         <Grid item xs={12} md={4}>
                           <Box sx={{ textAlign: { xs: 'left', md: 'right' } }}>
-                            <Typography variant="h6" sx={{ color: '#877449', mb: 2 }}>
+                            <Typography variant="h6" sx={{ color: '#5B9BB5', mb: 2 }}>
                               Request Details
                             </Typography>
                             <Chip
@@ -358,14 +358,14 @@ export default function RescheduleRequestsPage() {
                                 variant="contained"
                                 size="small"
                                 sx={{
-                                  backgroundColor: '#877449',
+                                  backgroundColor: '#5B9BB5',
                                   color: 'white',
                                   textTransform: 'none',
                                   fontWeight: '600',
                                   px: 2,
                                   py: 1,
                                   '&:hover': {
-                                    backgroundColor: '#B8941F',
+                                    backgroundColor: '#3D7A94',
                                   }
                                 }}
                                 onClick={() => handleReBook(request)}
@@ -393,16 +393,16 @@ export default function RescheduleRequestsPage() {
                   size="large"
                   sx={{
                     '& .MuiPaginationItem-root': {
-                      color: '#877449',
+                      color: '#5B9BB5',
                       '&.Mui-selected': {
-                        backgroundColor: '#877449',
+                        backgroundColor: '#5B9BB5',
                         color: 'white',
                         '&:hover': {
-                          backgroundColor: '#B8941F',
+                          backgroundColor: '#3D7A94',
                         }
                       },
                       '&:hover': {
-                        backgroundColor: 'rgba(135, 116, 73, 0.04)',
+                        backgroundColor: 'rgba(91, 155, 181, 0.04)',
                       }
                     }
                   }}

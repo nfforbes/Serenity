@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useUser } from '@auth0/nextjs-auth0/client';
 import Header from '../../components/Header';
 import PageTitle from '../../components/PageTitle';
@@ -14,9 +14,6 @@ import {
   Tabs,
   Tab,
   Divider,
-  List,
-  ListItem,
-  ListItemText,
   Grid,
   CardMedia,
   CardActionArea,
@@ -30,6 +27,8 @@ import {
   Pagination,
   Button,
   Stack,
+  Alert,
+  Link as MuiLink,
 } from '@mui/material';
 import {
   PlayArrow,
@@ -39,9 +38,15 @@ import {
   ChevronRight,
 } from '@mui/icons-material';
 
+const accent = '#5B9BB5';
+
 export default function MembershipPage() {
   const [activeTab, setActiveTab] = useState(0);
   const { user } = useUser();
+  const [tabs, setTabs] = useState([]);
+  const [contentLoading, setContentLoading] = useState(true);
+  const [contentError, setContentError] = useState(null);
+
   const [videos, setVideos] = useState([]);
   const [videosLoading, setVideosLoading] = useState(false);
   const [videosError, setVideosError] = useState(null);
@@ -58,15 +63,34 @@ export default function MembershipPage() {
 
   useConsultationAccess();
 
-  const handleTabChange = (_, newValue) => {
-    setActiveTab(newValue);
-  };
+  const loadContent = useCallback(async () => {
+    setContentLoading(true);
+    setContentError(null);
+    try {
+      const res = await fetch('/api/membership/area');
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to load membership area');
+      setTabs(data.content?.tabs || []);
+      setActiveTab(0);
+    } catch (err) {
+      setContentError(err.message);
+    } finally {
+      setContentLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    if (activeTab === 2 && user) {
+    if (user) loadContent();
+  }, [user, loadContent]);
+
+  const current = tabs[activeTab];
+
+  useEffect(() => {
+    if (current?.showVideoLibrary && user) {
       fetchVideos(currentPage);
     }
-  }, [activeTab, currentPage, user]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab, currentPage, user, current?.showVideoLibrary, current?.id]);
 
   const fetchVideos = async (page = 1) => {
     try {
@@ -94,6 +118,11 @@ export default function MembershipPage() {
     } finally {
       setVideosLoading(false);
     }
+  };
+
+  const handleTabChange = (_, newValue) => {
+    setActiveTab(newValue);
+    setCurrentPage(1);
   };
 
   const handlePageChange = (_, value) => {
@@ -137,6 +166,170 @@ export default function MembershipPage() {
     });
   };
 
+  const renderVideoLibrary = () => (
+    <Box sx={{ mt: 2 }}>
+      <Divider sx={{ my: 3 }} />
+      <Box sx={{ mb: 3 }}>
+        <Typography variant="h6" sx={{ color: accent }}>
+          <VideoLibrary sx={{ mr: 1, verticalAlign: 'middle' }} />
+          Video Library
+        </Typography>
+        {pagination.totalVideos > 0 && (
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+            Showing {(currentPage - 1) * pageSize + 1} -{' '}
+            {Math.min(currentPage * pageSize, pagination.totalVideos)} of{' '}
+            {pagination.totalVideos} videos
+          </Typography>
+        )}
+      </Box>
+
+      {videosError && (
+        <Paper sx={{ p: 2, mb: 2, backgroundColor: '#EBF4F8' }}>
+          <Typography variant="body2" color="error">
+            {videosError}
+          </Typography>
+        </Paper>
+      )}
+
+      {videosLoading ? (
+        <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
+          <CircularProgress />
+        </Box>
+      ) : videos.length === 0 ? (
+        <Paper sx={{ p: 3, textAlign: 'center', backgroundColor: '#EBF4F8' }}>
+          <Typography variant="body1" color="text.secondary">
+            No videos available at this time.
+          </Typography>
+        </Paper>
+      ) : (
+        <Grid container spacing={2}>
+          {videos.map((video) => (
+            <Grid item xs={12} sm={6} md={4} key={video.id}>
+              <Card
+                sx={{
+                  height: '100%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  backgroundColor: '#ffffff',
+                  border: '1px solid rgba(91, 155, 181, 0.35)',
+                }}
+              >
+                <CardActionArea
+                  onClick={() => handleVideoClick(video)}
+                  sx={{
+                    flexGrow: 1,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    position: 'relative',
+                  }}
+                >
+                  <Box sx={{ position: 'relative', width: '100%' }}>
+                    {video.thumbnail ? (
+                      <CardMedia
+                        component="img"
+                        height="180"
+                        image={video.thumbnail}
+                        alt={video.name}
+                        sx={{ objectFit: 'cover', width: '100%' }}
+                      />
+                    ) : (
+                      <Box
+                        sx={{
+                          height: 180,
+                          bgcolor: 'grey.900',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          width: '100%',
+                        }}
+                      >
+                        <PlayArrow sx={{ fontSize: 56, color: 'grey.600' }} />
+                      </Box>
+                    )}
+                    <Box
+                      sx={{
+                        position: 'absolute',
+                        top: 8,
+                        right: 8,
+                        bgcolor: 'rgba(0, 0, 0, 0.7)',
+                        borderRadius: 1,
+                        px: 1,
+                        py: 0.5,
+                        display: 'flex',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <PlayArrow sx={{ color: 'white', fontSize: 20 }} />
+                    </Box>
+                  </Box>
+                  <CardContent sx={{ flexGrow: 1 }}>
+                    <Typography
+                      variant="h6"
+                      component="h3"
+                      sx={{
+                        mb: 1,
+                        color: '#FFFFFF',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        display: '-webkit-box',
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: 'vertical',
+                      }}
+                    >
+                      {video.name.replace(/\.[^/.]+$/, '')}
+                    </Typography>
+                    <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mt: 1 }}>
+                      <Chip label={formatFileSize(video.size)} size="small" variant="outlined" />
+                      <Chip
+                        label={formatDate(video.lastModified)}
+                        size="small"
+                        variant="outlined"
+                      />
+                    </Box>
+                  </CardContent>
+                </CardActionArea>
+              </Card>
+            </Grid>
+          ))}
+        </Grid>
+      )}
+
+      {!videosLoading && videos.length > 0 && pagination.totalPages > 1 && (
+        <Box sx={{ display: 'flex', justifyContent: 'center', mt: 3 }}>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Button
+              variant="outlined"
+              startIcon={<ChevronLeft />}
+              onClick={handlePreviousPage}
+              disabled={!pagination.hasPreviousPage}
+            >
+              Previous
+            </Button>
+
+            <Pagination
+              count={pagination.totalPages}
+              page={currentPage}
+              onChange={handlePageChange}
+              color="primary"
+              size="large"
+              showFirstButton
+              showLastButton
+            />
+
+            <Button
+              variant="outlined"
+              endIcon={<ChevronRight />}
+              onClick={handleNextPage}
+              disabled={!pagination.hasNextPage}
+            >
+              Next
+            </Button>
+          </Stack>
+        </Box>
+      )}
+    </Box>
+  );
+
   return (
     <>
       <Header />
@@ -146,359 +339,154 @@ export default function MembershipPage() {
           subtitle="Exclusive resources and programs to support your long-term wellness journey."
         />
 
-        <Card sx={{ backgroundColor: '#1a1a1a' }}>
+        <Card sx={{ backgroundColor: '#F5FAFC' }}>
           <CardContent>
-            <Tabs
-              value={activeTab}
-              onChange={handleTabChange}
-              variant="scrollable"
-              scrollButtons="auto"
-              sx={{
-                mb: 2,
-                '& .MuiTabs-indicator': {
-                  backgroundColor: '#877449',
-                },
-                '& .MuiTab-root': {
-                  color: '#877449',
-                  fontWeight: 600,
-                  textTransform: 'none',
-                  '&.Mui-selected': {
-                    color: '#877449',
-                  },
-                },
-              }}
-            >
-              <Tab label="Partnerships" />
-              <Tab label="Referral Program" />
-              <Tab label="Tips and Advice" />
-            </Tabs>
-
-            <Divider sx={{ mb: 3 }} />
-
-            {activeTab === 0 && (
-              <Box>
-                <Typography variant="body1" sx={{ mb: 3, color: 'text.secondary' }}>
-                  As a member, you get access to preferred providers that complement your care plan and help you stay consistent between consultations.
-                </Typography>
-
-                <Box sx={{ mb: 3 }}>
-                  <Typography variant="h6" sx={{ color: '#877449', mb: 1 }}>
-                    Meal Prep and Delivery
-                  </Typography>
-                  <Typography variant="body1" sx={{ mb: 1.5, color: 'text.secondary' }}>
-                    Save time and reduce decision fatigue with trusted meal partners focused on portion-conscious, high-protein, nutrient-balanced options.
-                  </Typography>
-                  <List dense sx={{ pl: 1 }}>
-                    <ListItem sx={{ py: 0.5 }}>
-                      <ListItemText primary="Ready-to-eat and family-style plans for busy schedules" />
-                    </ListItem>
-                    <ListItem sx={{ py: 0.5 }}>
-                      <ListItemText primary="Menus aligned with weight management and blood sugar goals" />
-                    </ListItem>
-                    <ListItem sx={{ py: 0.5 }}>
-                      <ListItemText primary="Member-only offers and onboarding support where available" />
-                    </ListItem>
-                  </List>
-
-                  <Box
-                    sx={{
-                      mt: 2,
-                      p: 2,
-                      border: '1px solid #877449',
-                      borderRadius: 1,
-                    }}
-                  >
-                    <Typography variant="body1" sx={{ color: '#877449', fontWeight: 600 }}>
-                      NutriMotion: serving Kingston, St. Andrew and Portmore
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: '#877449', mt: 0.5 }}>
-                      @nutri.motion
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: '#877449', mt: 0.5 }}>
-                      Contact: Malik 876-428-2339
-                    </Typography>
-                  </Box>
-
-                  <Box
-                    sx={{
-                      mt: 2,
-                      p: 2,
-                      border: '1px solid #877449',
-                      borderRadius: 1,
-                    }}
-                  >
-                    <Typography variant="body1" sx={{ color: '#877449', fontWeight: 600 }}>
-                      Pirates Dock Bar & Grill: serving Westmoreland
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: '#877449', mt: 0.5 }}>
-                      @piratesdock
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: '#877449', mt: 0.5 }}>
-                      Contact: Gary 876-572-4902
-                    </Typography>
-                  </Box>
-                </Box>
-
-                <Box>
-                  <Typography variant="h6" sx={{ color: '#877449', mb: 1 }}>
-                    Fitness/Personal Trainer (Coming Soon)
-                  </Typography>
-                  <Typography variant="body1" sx={{ mb: 1.5, color: 'text.secondary' }}>
-                    Build strength, improve energy, and preserve lean mass with trainers who understand lifestyle medicine and sustainable progress.
-                  </Typography>
-                  <List dense sx={{ pl: 1 }}>
-                    <ListItem sx={{ py: 0.5 }}>
-                      <ListItemText primary="Beginner-friendly and low-impact coaching options" />
-                    </ListItem>
-                    <ListItem sx={{ py: 0.5 }}>
-                      <ListItemText primary="Home, gym, and virtual session formats" />
-                    </ListItem>
-                    <ListItem sx={{ py: 0.5 }}>
-                      <ListItemText primary="Programs tailored to your current goals and mobility level" />
-                    </ListItem>
-                  </List>
-                </Box>
+            {contentLoading ? (
+              <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
+                <CircularProgress sx={{ color: accent }} />
               </Box>
-            )}
+            ) : contentError ? (
+              <Alert severity="error">{contentError}</Alert>
+            ) : tabs.length === 0 ? (
+              <Alert severity="info">Membership content is not available yet.</Alert>
+            ) : (
+              <>
+                <Tabs
+                  value={activeTab}
+                  onChange={handleTabChange}
+                  variant="scrollable"
+                  scrollButtons="auto"
+                  sx={{
+                    mb: 2,
+                    '& .MuiTabs-indicator': {
+                      backgroundColor: accent,
+                    },
+                    '& .MuiTab-root': {
+                      color: accent,
+                      fontWeight: 600,
+                      textTransform: 'none',
+                      '&.Mui-selected': {
+                        color: accent,
+                      },
+                    },
+                  }}
+                >
+                  {tabs.map((tab) => (
+                    <Tab key={tab.id} label={tab.label} />
+                  ))}
+                </Tabs>
 
-            {activeTab === 1 && (
-              <Box>
-                <Typography variant="h5" sx={{ color: '#877449', mb: 1 }}>
-                The Svelte Circle: “Your personalized path to lasting results.”
-                </Typography>
-                <Typography variant="body1" sx={{ color: 'text.secondary', mb: 2 }}>
-                  Referral program details:
-                </Typography>
+                <Divider sx={{ mb: 3 }} />
 
-                <Box sx={{ display: 'grid', gap: 2 }}>
-                  <Box
-                    sx={{
-                      p: 2,
-                      border: '1px solid #877449',
-                      borderRadius: 1,
-                    }}
-                  >
-                    <Typography variant="h6" sx={{ color: '#877449', mb: 1 }}>
-                      Svelte Select
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: 'text.secondary', paddingBottom: 2.0 }}>
-                      Successful referral of 1 client  
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: 'text.secondary', mb: 0.5 }}>
-                      - JMD$5500 account credit applied to a medication refill or sample meal option.
-                    </Typography>
-                  </Box>
+                {current && (
+                  <Box>
+                    {current.description && (
+                      <Typography
+                        variant="body1"
+                        sx={{ mb: 3, color: 'text.secondary', whiteSpace: 'pre-wrap' }}
+                      >
+                        {current.description}
+                      </Typography>
+                    )}
 
-                  <Box
-                    sx={{
-                      p: 2,
-                      border: '1px solid #877449',
-                      borderRadius: 1,
-                    }}
-                  >
-                    <Typography variant="h6" sx={{ color: '#877449', mb: 1 }}>
-                      Svelte Signature
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: 'text.secondary', paddingBottom: 2.0, mb: 0.5 }}>
-                      Successful referral of 3 clients 
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: 'text.secondary', mb: 0.5 }}>  
-                      - Svelte Select benefits.
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                      - Complimentary full day meal prep sample.
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                      - Early access to new programs, formulations, or services.
-                    </Typography>
-                  </Box>
+                    {(current.sections || []).map((section) => (
+                      <Box key={section.id} sx={{ mb: 4 }}>
+                        {section.title ? (
+                          <Typography variant="h6" sx={{ color: accent, mb: 1 }}>
+                            {section.title}
+                          </Typography>
+                        ) : null}
+                        {section.description ? (
+                          <Typography
+                            variant="body1"
+                            sx={{ mb: 1.5, color: 'text.secondary', whiteSpace: 'pre-wrap' }}
+                          >
+                            {section.description}
+                          </Typography>
+                        ) : null}
 
-                  <Box
-                    sx={{
-                      p: 2,
-                      border: '1px solid #877449',
-                      borderRadius: 1,
-                    }}
-                  >
-                    <Typography variant="h6" sx={{ color: '#877449', mb: 1 }}>
-                      Svelte Signature Plus
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: 'text.secondary', paddingBottom: 2.0, mb: 0.5 }}>
-                      Successful referral of 6 clients
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: 'text.secondary', mb: 0.5 }}>
-                      - Svelte Signature benefits.
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                      - 5% monthly treatment discount (ongoing while status is maintained).
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                      - Special perks for friends - 50% discount on consult fee.
-                    </Typography>
-                  </Box>
-                </Box>
-              </Box>
-            )}
-
-            {activeTab === 2 && (
-              <Box>
-                <Typography variant="h5" sx={{ color: '#877449', mb: 1 }}>
-                  Tips and Advice
-                </Typography>
-                <Typography variant="body1" sx={{ color: 'text.secondary', mb: 2 }}>
-                  Small, repeatable habits drive the biggest long-term wins.
-                </Typography>                
-
-                <Divider sx={{ my: 3 }} />
-
-                <Box sx={{ mb: 3 }}>
-                  <Typography variant="h6" sx={{ color: '#877449' }}>
-                    <VideoLibrary sx={{ mr: 1, verticalAlign: 'middle' }} />
-                    Video Library
-                  </Typography>
-                  {pagination.totalVideos > 0 && (
-                    <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-                      Showing {((currentPage - 1) * pageSize) + 1} - {Math.min(currentPage * pageSize, pagination.totalVideos)} of {pagination.totalVideos} videos
-                    </Typography>
-                  )}
-                </Box>
-
-                {videosError && (
-                  <Paper sx={{ p: 2, mb: 2, backgroundColor: '#2A2A2A' }}>
-                    <Typography variant="body2" color="error">
-                      {videosError}
-                    </Typography>
-                  </Paper>
-                )}
-
-                {videosLoading ? (
-                  <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
-                    <CircularProgress />
-                  </Box>
-                ) : videos.length === 0 ? (
-                  <Paper sx={{ p: 3, textAlign: 'center', backgroundColor: '#2A2A2A' }}>
-                    <Typography variant="body1" color="text.secondary">
-                      No videos available at this time.
-                    </Typography>
-                  </Paper>
-                ) : (
-                  <Grid container spacing={2}>
-                    {videos.map((video) => (
-                      <Grid item xs={12} sm={6} md={4} key={video.id}>
-                        <Card
+                        <Box
                           sx={{
-                            height: '100%',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            backgroundColor: '#000000',
-                            border: '1px solid rgba(135, 116, 73, 0.35)',
+                            display: 'grid',
+                            gap: 2,
+                            gridTemplateColumns: {
+                              xs: '1fr',
+                              sm: (section.items || []).some((i) => i.imageUrl)
+                                ? 'repeat(auto-fill, minmax(240px, 1fr))'
+                                : '1fr',
+                            },
                           }}
                         >
-                          <CardActionArea
-                            onClick={() => handleVideoClick(video)}
-                            sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', position: 'relative' }}
-                          >
-                            <Box sx={{ position: 'relative', width: '100%' }}>
-                              {video.thumbnail ? (
-                                <CardMedia
-                                  component="img"
-                                  height="180"
-                                  image={video.thumbnail}
-                                  alt={video.name}
-                                  sx={{ objectFit: 'cover', width: '100%' }}
-                                />
-                              ) : (
-                                <Box
-                                  sx={{
-                                    height: 180,
-                                    bgcolor: 'grey.900',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    width: '100%',
-                                  }}
-                                >
-                                  <PlayArrow sx={{ fontSize: 56, color: 'grey.600' }} />
-                                </Box>
-                              )}
+                          {(section.items || []).map((item) => {
+                            const body = (
                               <Box
                                 sx={{
-                                  position: 'absolute',
-                                  top: 8,
-                                  right: 8,
-                                  bgcolor: 'rgba(0, 0, 0, 0.7)',
+                                  p: 2,
+                                  border: '1px solid #5B9BB5',
                                   borderRadius: 1,
-                                  px: 1,
-                                  py: 0.5,
+                                  height: '100%',
+                                  bgcolor: '#fff',
                                   display: 'flex',
-                                  alignItems: 'center',
+                                  flexDirection: 'column',
+                                  gap: 1,
                                 }}
                               >
-                                <PlayArrow sx={{ color: 'white', fontSize: 20 }} />
+                                {item.imageUrl ? (
+                                  <Box
+                                    component="img"
+                                    src={item.imageUrl}
+                                    alt={item.title}
+                                    sx={{
+                                      width: '100%',
+                                      height: 160,
+                                      objectFit: 'cover',
+                                      borderRadius: 1,
+                                    }}
+                                  />
+                                ) : null}
+                                {item.title ? (
+                                  <Typography
+                                    variant="body1"
+                                    sx={{ color: accent, fontWeight: 600 }}
+                                  >
+                                    {item.title}
+                                  </Typography>
+                                ) : null}
+                                {item.description ? (
+                                  <Typography
+                                    variant="body2"
+                                    sx={{ color: 'text.secondary', whiteSpace: 'pre-wrap' }}
+                                  >
+                                    {item.description}
+                                  </Typography>
+                                ) : null}
                               </Box>
-                            </Box>
-                            <CardContent sx={{ flexGrow: 1 }}>
-                              <Typography
-                                variant="h6"
-                                component="h3"
-                                sx={{
-                                  mb: 1,
-                                  color: '#FFFFFF',
-                                  overflow: 'hidden',
-                                  textOverflow: 'ellipsis',
-                                  display: '-webkit-box',
-                                  WebkitLineClamp: 2,
-                                  WebkitBoxOrient: 'vertical',
-                                }}
-                              >
-                                {video.name.replace(/\.[^/.]+$/, '')}
-                              </Typography>
-                              <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mt: 1 }}>
-                                <Chip label={formatFileSize(video.size)} size="small" variant="outlined" />
-                                <Chip label={formatDate(video.lastModified)} size="small" variant="outlined" />
-                              </Box>
-                            </CardContent>
-                          </CardActionArea>
-                        </Card>
-                      </Grid>
+                            );
+
+                            if (item.linkUrl) {
+                              return (
+                                <MuiLink
+                                  key={item.id}
+                                  href={item.linkUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  underline="none"
+                                  sx={{ display: 'block', color: 'inherit' }}
+                                >
+                                  {body}
+                                </MuiLink>
+                              );
+                            }
+                            return <Box key={item.id}>{body}</Box>;
+                          })}
+                        </Box>
+                      </Box>
                     ))}
-                  </Grid>
-                )}
 
-                {!videosLoading && videos.length > 0 && pagination.totalPages > 1 && (
-                  <Box sx={{ display: 'flex', justifyContent: 'center', mt: 3 }}>
-                    <Stack direction="row" spacing={2} alignItems="center">
-                      <Button
-                        variant="outlined"
-                        startIcon={<ChevronLeft />}
-                        onClick={handlePreviousPage}
-                        disabled={!pagination.hasPreviousPage}
-                      >
-                        Previous
-                      </Button>
-
-                      <Pagination
-                        count={pagination.totalPages}
-                        page={currentPage}
-                        onChange={handlePageChange}
-                        color="primary"
-                        size="large"
-                        showFirstButton
-                        showLastButton
-                      />
-
-                      <Button
-                        variant="outlined"
-                        endIcon={<ChevronRight />}
-                        onClick={handleNextPage}
-                        disabled={!pagination.hasNextPage}
-                      >
-                        Next
-                      </Button>
-                    </Stack>
+                    {current.showVideoLibrary ? renderVideoLibrary() : null}
                   </Box>
                 )}
-              </Box>
+              </>
             )}
           </CardContent>
         </Card>

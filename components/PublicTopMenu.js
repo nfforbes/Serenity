@@ -16,17 +16,16 @@ import {
 import MenuIcon from '@mui/icons-material/Menu';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 
-const GLP1_SUBMENU = [
-  { label: 'Ozempic / semaglutide', href: '/ozempic-semaglutide' },
-  { label: 'Mounjaro / tirzepatide', href: '/mounjaro-tirzepatide' },
-  { label: 'Svelte Sustain', href: '/svelte-sustain' },
-  { label: 'Weight loss injections', href: '/weight-loss-injections' },
-];
+import { MENTAL_HEALTH_NAV_SUBMENU } from '../lib/mental-health-pages';
 
 const MENU_ITEMS = [
   { label: 'Home', href: '/' },
   { label: 'Info', href: '/info' },
-  { label: 'GLP-1', href: '/glp-1-weight-loss', submenu: GLP1_SUBMENU },
+  {
+    label: 'Mental health',
+    href: '/mental-health',
+    submenu: MENTAL_HEALTH_NAV_SUBMENU,
+  },
   { label: 'Testimonials', href: '/testimonials' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
@@ -35,7 +34,7 @@ const MENU_ITEMS = [
 ];
 
 const navItemSx = {
-  color: '#000000',
+  color: '#ffffff',
   fontWeight: '600',
   cursor: 'pointer',
   '&:hover': { textDecoration: 'underline' },
@@ -43,7 +42,7 @@ const navItemSx = {
 
 export default function PublicTopMenu({ currentPath = '' }) {
   const [open, setOpen] = useState(false);
-  const [glpMenuAnchor, setGlpMenuAnchor] = useState(null);
+  const [topicMenuAnchor, setTopicMenuAnchor] = useState(null);
   const { user } = useUser();
 
   const currentLabel = useMemo(
@@ -64,7 +63,7 @@ export default function PublicTopMenu({ currentPath = '' }) {
           left: 0,
           right: 0,
           height: 48,
-          backgroundColor: '#877449',
+          backgroundColor: '#5B9BB5',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -99,33 +98,33 @@ export default function PublicTopMenu({ currentPath = '' }) {
                 </Typography>
                 <IconButton
                   size="small"
-                  aria-label={`${item.label} medication topics`}
+                  aria-label={`${item.label} topics`}
                   aria-haspopup="true"
-                  aria-expanded={Boolean(glpMenuAnchor)}
+                  aria-expanded={Boolean(topicMenuAnchor)}
                   onClick={(e) => {
                     e.stopPropagation();
-                    setGlpMenuAnchor(glpMenuAnchor ? null : e.currentTarget);
+                    setTopicMenuAnchor(topicMenuAnchor ? null : e.currentTarget);
                   }}
                   sx={{
-                    color: '#000',
+                    color: '#ffffff',
                     p: 0,
                     ml: -0.25,
-                    '&:hover': { backgroundColor: 'rgba(0,0,0,0.06)' },
+                    '&:hover': { backgroundColor: 'rgba(255,255,255,0.15)' },
                   }}
                 >
                   <ArrowDropDownIcon sx={{ fontSize: 22 }} />
                 </IconButton>
                 <Menu
-                  anchorEl={glpMenuAnchor}
-                  open={Boolean(glpMenuAnchor)}
-                  onClose={() => setGlpMenuAnchor(null)}
+                  anchorEl={topicMenuAnchor}
+                  open={Boolean(topicMenuAnchor)}
+                  onClose={() => setTopicMenuAnchor(null)}
                   anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
                   transformOrigin={{ vertical: 'top', horizontal: 'left' }}
                   PaperProps={{
                     sx: {
                       mt: 0.5,
-                      backgroundColor: '#faf6ef',
-                      border: '1px solid #877449',
+                      backgroundColor: '#F0F7FA',
+                      border: '1px solid #5B9BB5',
                       minWidth: 220,
                     },
                   }}
@@ -134,7 +133,7 @@ export default function PublicTopMenu({ currentPath = '' }) {
                     <MenuItem
                       key={sub.href}
                       onClick={() => {
-                        setGlpMenuAnchor(null);
+                        setTopicMenuAnchor(null);
                         goTo(sub.href);
                       }}
                       sx={{ color: '#000', fontWeight: 600, fontSize: '0.875rem' }}
@@ -169,9 +168,9 @@ export default function PublicTopMenu({ currentPath = '' }) {
           }}
         >
           <IconButton onClick={() => setOpen(true)} size="small" aria-label="Open menu">
-            <MenuIcon sx={{ color: '#000' }} />
+            <MenuIcon sx={{ color: '#ffffff' }} />
           </IconButton>
-          <Typography variant="body2" sx={{ color: '#000', fontWeight: 700 }}>
+          <Typography variant="body2" sx={{ color: '#ffffff', fontWeight: 700 }}>
             {currentLabel}
           </Typography>
           <Box sx={{ width: 32 }} />
@@ -188,7 +187,7 @@ export default function PublicTopMenu({ currentPath = '' }) {
                     selected={currentPath === item.href}
                     onClick={() => goTo(item.href)}
                   >
-                    <ListItemText primary={item.label} secondary="Program overview" />
+                    <ListItemText primary={item.label} secondary="Topic overview" />
                   </ListItemButton>
                   {item.submenu.map((sub) => (
                     <ListItemButton

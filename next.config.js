@@ -1,8 +1,42 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   experimental: {
-    // Smaller server/client graphs; avoids flaky missing vendor-chunks like `@mui.js` after interrupted dev compiles
-    optimizePackageImports: ['@mui/material', '@mui/icons-material', '@mui/x-date-pickers'],
+    // Do not include @mui/x-date-pickers — v8 dropped the esm/ tree that optimizePackageImports expects
+    optimizePackageImports: ['@mui/material', '@mui/icons-material'],
+  },
+  async redirects() {
+    return [
+      {
+        source: '/glp-1-weight-loss',
+        destination: '/mental-health',
+        permanent: true,
+      },
+      {
+        source: '/ozempic-semaglutide',
+        destination: '/depression',
+        permanent: true,
+      },
+      {
+        source: '/mounjaro-tirzepatide',
+        destination: '/bipolar-disorder',
+        permanent: true,
+      },
+      {
+        source: '/weight-loss-injections',
+        destination: '/anxiety',
+        permanent: true,
+      },
+      {
+        source: '/serenity-sustain',
+        destination: '/schizophrenia',
+        permanent: true,
+      },
+      {
+        source: '/svelte-sustain',
+        destination: '/schizophrenia',
+        permanent: true,
+      },
+    ];
   },
   images: {
     formats: ['image/avif', 'image/webp'],

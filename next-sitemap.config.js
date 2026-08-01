@@ -9,7 +9,7 @@
  * @type {import('next-sitemap').IConfig}
  */
 module.exports = {
-  siteUrl: 'https://svelte.lukariagroup.com',
+  siteUrl: 'https://serenity.lukariagroup.com',
   generateRobotsTxt: false, // robots.txt is managed manually in public/
 
   // Exclude authenticated, admin, and non-public routes
@@ -53,9 +53,12 @@ module.exports = {
   transform: async (config, path) => {
     const overrides = {
       '/': { priority: 1.0, changefreq: 'weekly' },
-      '/glp-1-weight-loss': { priority: 0.95, changefreq: 'monthly' },
-      '/ozempic-semaglutide': { priority: 0.9, changefreq: 'monthly' },
-      '/mounjaro-tirzepatide': { priority: 0.9, changefreq: 'monthly' },
+      '/mental-health': { priority: 0.95, changefreq: 'monthly' },
+      '/depression': { priority: 0.9, changefreq: 'monthly' },
+      '/anxiety': { priority: 0.9, changefreq: 'monthly' },
+      '/bipolar-disorder': { priority: 0.9, changefreq: 'monthly' },
+      '/schizophrenia': { priority: 0.9, changefreq: 'monthly' },
+      '/suicide-prevention': { priority: 0.9, changefreq: 'monthly' },
       '/info': { priority: 0.9, changefreq: 'monthly' },
       '/faq': { priority: 0.85, changefreq: 'monthly' },
       '/about': { priority: 0.85, changefreq: 'monthly' },

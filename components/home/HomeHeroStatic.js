@@ -1,34 +1,39 @@
 import Image from 'next/image';
+import BookingLink from '../BookingLink';
+import { getSiteBranding } from '../../lib/site-branding';
 import styles from './home-static.module.css';
 
 const PORTRAIT = '/images/Kadria business.webp';
 
 /** Server component — ships in RSC payload for faster LCP */
-export default function HomeHeroStatic() {
+export default async function HomeHeroStatic() {
+  let tagline = 'Find clarity and support with Serenity by LuKaria';
+  try {
+    const branding = await getSiteBranding();
+    if (branding?.tagline) tagline = branding.tagline;
+  } catch {
+    /* keep default */
+  }
+
   return (
     <section className={`${styles.hero} home-snap-section`}>
       <div className={styles.heroCopy}>
         <h1 className={styles.heroH1}>
-          Medically Supervised Weight Loss delivered to you virtually.
+          Physician-guided mental health care, delivered virtually.
         </h1>
         <p className={styles.heroLead}>
-          Effective, physician-guided weight loss, including the use of GLP-1 medications (Semaglutide/Ozempic and Tirzepatide/Mounjaro). No waiting rooms, no pharmacies—structured virtual care on your terms.
+          Compassionate support for depression, anxiety, bipolar disorder, schizophrenia,
+          and suicide prevention resources—with confidential virtual consultations across
+          Jamaica. Structured care on your terms.
         </p>
-        <a
-          className={styles.heroCta}
-          href="https://calendly.com/kadriaf-lukariagroup/30min"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Start Your Svelte Journey
-        </a>
+        <BookingLink className={styles.heroCta}>Start Your Serenity Journey</BookingLink>
         <span className={styles.heroCaption}>Free no obligation consultation</span>
-        <p className={styles.heroTag}>Lose Weight & Feel Your Best with Svelte by LuKaria</p>
+        <p className={styles.heroTag}>{tagline}</p>
       </div>
       <div className={styles.heroImageWrap}>
         <Image
           src={PORTRAIT}
-          alt="Dr. Kadria Fairclough, physician for medical weight loss in Jamaica"
+          alt="Dr. Kadria Fairclough, physician for mental health care in Jamaica"
           width={400}
           height={400}
           loading="lazy"

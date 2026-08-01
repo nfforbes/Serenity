@@ -6,15 +6,12 @@ import path from 'path';
 import { parseVideosJsonFromForm, sanitizeStoredVideos } from '../../../../lib/blog-videos';
 import { resolveBlogPostObjectId } from '../../../../lib/blog-resolve';
 import { allocateUniqueSlug } from '../../../../lib/blog-slug';
+import { BLOG_STATUS, isPublishedBlogPost } from '../../../../lib/blog-status';
+import { hasAdminOrDoctorRole, hasAdminRole } from '../../../../lib/api-auth';
 
 function parsePostKind(formData) {
   const raw = String(formData.get('postKind') || '').trim().toLowerCase();
   return raw === 'video' ? 'video' : 'article';
-}
-
-function isDoctorOrAdmin(session) {
-  const groups = session?.user?.groups || session?.user?.['https://lukariagroup.com/roles'] || [];
-  return groups.includes('Admin') || groups.includes('Doctor');
 }
 
 export async function GET(request, { params }) {
@@ -29,6 +26,17 @@ export async function GET(request, { params }) {
     if (!post) {
       return NextResponse.json({ error: 'Post not found' }, { status: 404 });
     }
+
+    if (!isPublishedBlogPost(post)) {
+      const session = await getSession();
+      const canManage =
+        session?.user &&
+        (hasAdminOrDoctorRole(session.user) || session.user.sub === post.authorId);
+      if (!canManage) {
+        return NextResponse.json({ error: 'Post not found' }, { status: 404 });
+      }
+    }
+
     return NextResponse.json(post);
   } catch (error) {
     console.error('Blog GET error:', error);
@@ -39,7 +47,7 @@ export async function GET(request, { params }) {
 export async function PUT(request, { params }) {
   try {
     const session = await getSession();
-    if (!session?.user || !isDoctorOrAdmin(session)) {
+    if (!session?.user || !hasAdminOrDoctorRole(session.user)) {
       return NextResponse.json({ error: 'Unauthorized. Doctor or Admin required.' }, { status: 403 });
     }
 
@@ -69,14 +77,25 @@ export async function PUT(request, { params }) {
     }
 
     const existing = await db.collection('blogPosts').findOne({ _id: postId });
+    const isAdmin = hasAdminRole(session.user);
+    const now = new Date();
     const update = {
       title,
       content,
-      updatedAt: new Date(),
+      updatedAt: now,
       postKind,
       videos,
       videoUrl: videos[0]?.url ?? null,
     };
+
+    // Doctor edits need re-approval; Admin edits stay/become published
+    if (isAdmin) {
+      update.status = BLOG_STATUS.PUBLISHED;
+      if (!existing?.publishedAt) update.publishedAt = now;
+    } else {
+      update.status = BLOG_STATUS.PENDING;
+      update.publishedAt = null;
+    }
 
     let assignedSlug = null;
     if (existing && !existing.slug) {
@@ -102,7 +121,11 @@ export async function PUT(request, { params }) {
       return NextResponse.json({ error: 'Post not found' }, { status: 404 });
     }
     const publicSlug = assignedSlug || existing?.slug || null;
-    return NextResponse.json({ success: true, slug: publicSlug });
+    return NextResponse.json({
+      success: true,
+      slug: publicSlug,
+      status: update.status,
+    });
   } catch (error) {
     console.error('Blog PUT error:', error);
     return NextResponse.json({ error: 'Failed to update post' }, { status: 500 });
@@ -112,7 +135,7 @@ export async function PUT(request, { params }) {
 export async function DELETE(request, { params }) {
   try {
     const session = await getSession();
-    if (!session?.user || !isDoctorOrAdmin(session)) {
+    if (!session?.user || !hasAdminOrDoctorRole(session.user)) {
       return NextResponse.json({ error: 'Unauthorized. Doctor or Admin required.' }, { status: 403 });
     }
 

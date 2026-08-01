@@ -208,6 +208,8 @@ export default function UserDetailPage() {
   const [savingProfile, setSavingProfile] = useState(false);
   const [currentWeek, setCurrentWeek] = useState(1);
   const [viewingConsentForm, setViewingConsentForm] = useState(null);
+  const [customConsentForms, setCustomConsentForms] = useState([]);
+  const [customConsentFormsLoading, setCustomConsentFormsLoading] = useState(false);
 
   // Access control - only Admin and Doctor can access
   useAdminAccess();
@@ -293,6 +295,14 @@ export default function UserDetailPage() {
   useEffect(() => {
     if (tabValue === 1 && userId) { // Consent Forms tab index
       dispatch(fetchAdminConsentFormsAction({ userId }));
+      setCustomConsentFormsLoading(true);
+      fetch(`/api/admin/consent-forms/${encodeURIComponent(userId)}/custom`)
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.success) setCustomConsentForms(data.forms || []);
+        })
+        .catch((err) => console.error('Failed to load custom consents:', err))
+        .finally(() => setCustomConsentFormsLoading(false));
     }
   }, [tabValue, dispatch, userId]);
 
@@ -702,7 +712,7 @@ export default function UserDetailPage() {
                     shrink: true,
                   }}
                   InputProps={{
-                    startAdornment: <CalendarToday sx={{ mr: 1, color: '#877449' }} />
+                    startAdornment: <CalendarToday sx={{ mr: 1, color: '#5B9BB5' }} />
                   }}
                 />
               </Grid>
@@ -1142,6 +1152,56 @@ export default function UserDetailPage() {
     setViewingConsentForm({ formType, formData });
   };
 
+  const reloadCustomConsentForms = async () => {
+    if (!userId) return;
+    setCustomConsentFormsLoading(true);
+    try {
+      const res = await fetch(`/api/admin/consent-forms/${encodeURIComponent(userId)}/custom`);
+      const data = await res.json();
+      if (data.success) setCustomConsentForms(data.forms || []);
+    } catch (err) {
+      console.error('Failed to reload custom consents:', err);
+    } finally {
+      setCustomConsentFormsLoading(false);
+    }
+  };
+
+  const handleToggleCustomForm = async (templateId, available) => {
+    try {
+      const res = await fetch(`/api/admin/consent-forms/${encodeURIComponent(userId)}/custom`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ templateId, available }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to update');
+      await reloadCustomConsentForms();
+    } catch (err) {
+      console.error(err);
+      alert(err.message);
+    }
+  };
+
+  const handleUnlockCustomForm = async (templateId, complete) => {
+    try {
+      const res = await fetch(`/api/admin/consent-forms/${encodeURIComponent(userId)}/custom`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ templateId, complete }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to update');
+      await reloadCustomConsentForms();
+    } catch (err) {
+      console.error(err);
+      alert(err.message);
+    }
+  };
+
+  const handleViewCustomForm = (formData) => {
+    setViewingConsentForm({ formType: 'custom', formData });
+  };
+
   // Handle closing the consent form viewer
   const handleCloseConsentFormViewer = () => {
     setViewingConsentForm(null);
@@ -1301,7 +1361,7 @@ export default function UserDetailPage() {
             onClick={() => router.push('/admin')}
             sx={{ mt: 2 }}
           >
-            Back to Admin Panel
+            Back to User Management
           </Button>
         </Container>
       </>
@@ -1404,10 +1464,10 @@ export default function UserDetailPage() {
                 disabled={enablingAccount}
                 sx={{
                   textTransform: 'none',
-                  backgroundColor: dbConsultationOccurred ? '#f44336' : '#877449',
+                  backgroundColor: dbConsultationOccurred ? '#f44336' : '#5B9BB5',
                   color: '#fff',
                   '&:hover': {
-                    backgroundColor: dbConsultationOccurred ? '#d32f2f' : '#B8941F',
+                    backgroundColor: dbConsultationOccurred ? '#d32f2f' : '#3D7A94',
                   },
                   '&.Mui-disabled': {
                     backgroundColor: '#555',
@@ -1423,7 +1483,7 @@ export default function UserDetailPage() {
               <Button
                 variant="contained"
                 color="primary"
-                startIcon={<Event sx={{ color: '#877449' }} />}
+                startIcon={<Event sx={{ color: '#5B9BB5' }} />}
                 onClick={() => {
                   console.log('📅 Loading appointment details for reschedule');
                   console.log('DB Profile:', dbProfile);
@@ -1568,7 +1628,7 @@ export default function UserDetailPage() {
             <CardContent>
               <Box sx={{ mb: 3, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                  <CalendarToday sx={{ fontSize: 30, mr: 2, color: '#877449' }} />
+                  <CalendarToday sx={{ fontSize: 30, mr: 2, color: '#5B9BB5' }} />
                   <Box>
                     <Typography variant="h5" gutterBottom color="primary">
                       {dbProfile?.isScheduled ? 'Reschedule' : 'Schedule'} Appointment
@@ -1686,9 +1746,9 @@ export default function UserDetailPage() {
                       disabled={isBooking || !appointmentData.date || !appointmentData.time}
                       sx={{ 
                         textTransform: 'none',
-                        backgroundColor: '#877449',
+                        backgroundColor: '#5B9BB5',
                         '&:hover': {
-                          backgroundColor: '#B8941F',
+                          backgroundColor: '#3D7A94',
                         }
                       }}
                     >
@@ -1751,9 +1811,9 @@ export default function UserDetailPage() {
                       onClick={handleEditProfile}
                       sx={{ 
                         textTransform: 'none',
-                        backgroundColor: '#877449',
+                        backgroundColor: '#5B9BB5',
                         '&:hover': {
-                          backgroundColor: '#B8941F',
+                          backgroundColor: '#3D7A94',
                         }
                       }}
                     >
@@ -1781,7 +1841,7 @@ export default function UserDetailPage() {
                           <Typography variant="body2">{adminProfile?.profile?.homeAddress || 'Not provided'}</Typography>
                         </Box>
                         <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                          <CalendarToday sx={{ mr: 1, color: '#877449' }} />
+                          <CalendarToday sx={{ mr: 1, color: '#5B9BB5' }} />
                           <Typography variant="body2">
                             Born: {adminProfile?.profile?.dateOfBirth ? adminProfile?.profile?.dateOfBirth : 'Not provided'}
                           </Typography>
@@ -2021,9 +2081,9 @@ export default function UserDetailPage() {
                         disabled={savingProfile}
                         sx={{ 
                           textTransform: 'none',
-                          backgroundColor: '#877449',
+                          backgroundColor: '#5B9BB5',
                           '&:hover': {
-                            backgroundColor: '#B8941F',
+                            backgroundColor: '#3D7A94',
                           }
                         }}
                       >
@@ -2089,6 +2149,11 @@ export default function UserDetailPage() {
                   onUnlockConsentForm={handleUnlockConsentForm}
                   onViewConsentForm={handleViewConsentForm}
                   formatDateTime={formatDateTime}
+                  customForms={customConsentForms}
+                  customFormsLoading={customConsentFormsLoading}
+                  onToggleCustomForm={handleToggleCustomForm}
+                  onUnlockCustomForm={handleUnlockCustomForm}
+                  onViewCustomForm={handleViewCustomForm}
                 />
               </Box>
             )}

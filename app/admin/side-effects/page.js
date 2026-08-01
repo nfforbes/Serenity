@@ -237,7 +237,7 @@ export default function AdminSideEffectsPage() {
       <Container maxWidth="lg" sx={{ py: 4 }}>
         <Box sx={{ mb: 4 }}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-            <Typography variant="h4" sx={{ color: '#877449', fontWeight: '600' }}>
+            <Typography variant="h4" sx={{ color: '#5B9BB5', fontWeight: '600' }}>
               Side Effects Reports
             </Typography>
             <Button
@@ -246,18 +246,18 @@ export default function AdminSideEffectsPage() {
               onClick={handleRefresh}
               disabled={loading}
               sx={{ 
-                borderColor: '#877449', 
-                color: '#877449',
+                borderColor: '#5B9BB5', 
+                color: '#5B9BB5',
                 '&:hover': {
-                  borderColor: '#B8941F',
-                  backgroundColor: 'rgba(135, 116, 73, 0.04)'
+                  borderColor: '#3D7A94',
+                  backgroundColor: 'rgba(91, 155, 181, 0.04)'
                 }
               }}
             >
               Refresh
             </Button>
           </Box>
-          <Divider sx={{ borderColor: '#877449' }} />
+          <Divider sx={{ borderColor: '#5B9BB5' }} />
         </Box>
 
         {error && (
@@ -277,7 +277,7 @@ export default function AdminSideEffectsPage() {
               <Grid container spacing={2}>
                 <Grid item xs={12} sm={3}>
                   <Box textAlign="center">
-                    <Typography variant="h6" sx={{ color: '#877449', fontWeight: '600' }}>
+                    <Typography variant="h6" sx={{ color: '#5B9BB5', fontWeight: '600' }}>
                       {pagination.totalCount}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
@@ -287,7 +287,7 @@ export default function AdminSideEffectsPage() {
                 </Grid>
                 <Grid item xs={12} sm={3}>
                   <Box textAlign="center">
-                    <Typography variant="h6" sx={{ color: '#877449', fontWeight: '600' }}>
+                    <Typography variant="h6" sx={{ color: '#5B9BB5', fontWeight: '600' }}>
                       {reports.filter(r => getSideEffectsCount(r) > 0).length}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
@@ -297,7 +297,7 @@ export default function AdminSideEffectsPage() {
                 </Grid>
                 <Grid item xs={12} sm={3}>
                   <Box textAlign="center">
-                    <Typography variant="h6" sx={{ color: '#877449', fontWeight: '600' }}>
+                    <Typography variant="h6" sx={{ color: '#5B9BB5', fontWeight: '600' }}>
                       {pagination.currentPage}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
@@ -307,7 +307,7 @@ export default function AdminSideEffectsPage() {
                 </Grid>
                 <Grid item xs={12} sm={3}>
                   <Box textAlign="center">
-                    <Typography variant="h6" sx={{ color: '#877449', fontWeight: '600' }}>
+                    <Typography variant="h6" sx={{ color: '#5B9BB5', fontWeight: '600' }}>
                       {pagination.totalPages}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
@@ -331,11 +331,11 @@ export default function AdminSideEffectsPage() {
                       <Grid container spacing={3} alignItems="center">
                         <Grid item xs={12} md={8}>
                           <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                            <Avatar sx={{ mr: 2, backgroundColor: '#877449' }}>
+                            <Avatar sx={{ mr: 2, backgroundColor: '#5B9BB5' }}>
                               <Person />
                             </Avatar>
                             <Box>
-                              <Typography variant="h6" sx={{ color: '#877449' }}>
+                              <Typography variant="h6" sx={{ color: '#5B9BB5' }}>
                                 {report.userInfo?.name || 'Unknown Patient'}
                               </Typography>
                               <Typography variant="body2" color="text.secondary">
@@ -347,13 +347,13 @@ export default function AdminSideEffectsPage() {
                           <Grid container spacing={2}>
                             <Grid item xs={12} sm={6}>
                               <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
-                                <Email sx={{ mr: 1, color: '#877449', fontSize: 20 }} />
+                                <Email sx={{ mr: 1, color: '#5B9BB5', fontSize: 20 }} />
                                 <Typography variant="body2">
                                   {report.userInfo?.email || 'No email'}
                                 </Typography>
                               </Box>
                               <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
-                                <Phone sx={{ mr: 1, color: '#877449', fontSize: 20 }} />
+                                <Phone sx={{ mr: 1, color: '#5B9BB5', fontSize: 20 }} />
                                 <Typography variant="body2">
                                   {report.userInfo?.phone || 'No phone'}
                                 </Typography>
@@ -361,13 +361,13 @@ export default function AdminSideEffectsPage() {
                             </Grid>
                             <Grid item xs={12} sm={6}>
                               <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
-                                <CalendarToday sx={{ mr: 1, color: '#877449', fontSize: 20 }} />
+                                <CalendarToday sx={{ mr: 1, color: '#5B9BB5', fontSize: 20 }} />
                                 <Typography variant="body2">
                                   Submitted: {formatDate(report.createdAt)}
                                 </Typography>
                               </Box>
                               <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                                <LocationOn sx={{ mr: 1, color: '#877449', fontSize: 20 }} />
+                                <LocationOn sx={{ mr: 1, color: '#5B9BB5', fontSize: 20 }} />
                                 <Typography variant="body2">
                                   {report.userInfo?.parish || 'No parish'}
                                 </Typography>
@@ -398,9 +398,9 @@ export default function AdminSideEffectsPage() {
                               startIcon={<Visibility />}
                               onClick={() => handleViewDetails(report)}
                               sx={{
-                                backgroundColor: '#877449',
+                                backgroundColor: '#5B9BB5',
                                 '&:hover': {
-                                  backgroundColor: '#B8941F'
+                                  backgroundColor: '#3D7A94'
                                 }
                               }}
                             >
@@ -426,16 +426,16 @@ export default function AdminSideEffectsPage() {
                   size="large"
                   sx={{
                     '& .MuiPaginationItem-root': {
-                      color: '#877449',
+                      color: '#5B9BB5',
                       '&.Mui-selected': {
-                        backgroundColor: '#877449',
+                        backgroundColor: '#5B9BB5',
                         color: 'white',
                         '&:hover': {
-                          backgroundColor: '#B8941F',
+                          backgroundColor: '#3D7A94',
                         }
                       },
                       '&:hover': {
-                        backgroundColor: 'rgba(135, 116, 73, 0.04)',
+                        backgroundColor: 'rgba(91, 155, 181, 0.04)',
                       }
                     }
                   }}
@@ -453,11 +453,11 @@ export default function AdminSideEffectsPage() {
                 startIcon={<Close />}
                 onClick={handleBackToList}
                 sx={{ 
-                  borderColor: '#877449', 
-                  color: '#877449',
+                  borderColor: '#5B9BB5', 
+                  color: '#5B9BB5',
                   '&:hover': {
-                    borderColor: '#B8941F',
-                    backgroundColor: 'rgba(135, 116, 73, 0.04)'
+                    borderColor: '#3D7A94',
+                    backgroundColor: 'rgba(91, 155, 181, 0.04)'
                   }
                 }}
               >
@@ -504,7 +504,7 @@ export default function AdminSideEffectsPage() {
 
                 {/* Patient Information */}
                 <Paper sx={{ p: 3, backgroundColor: '#f8f9fa' }}>
-                  <Typography variant="h5" sx={{ color: '#877449', mb: 3, fontWeight: '600' }}>
+                  <Typography variant="h5" sx={{ color: '#5B9BB5', mb: 3, fontWeight: '600' }}>
                     Patient Information
                   </Typography>
                   <Grid container spacing={3}>
@@ -533,7 +533,7 @@ export default function AdminSideEffectsPage() {
 
                 {/* Side Effects */}
                 <Paper sx={{ p: 3 }}>
-                  <Typography variant="h5" sx={{ color: '#877449', mb: 3, fontWeight: '600' }}>
+                  <Typography variant="h5" sx={{ color: '#5B9BB5', mb: 3, fontWeight: '600' }}>
                     Reported Side Effects
                   </Typography>
                   {selectedReport.sideEffects && selectedReport.sideEffects.length > 0 ? (
@@ -558,7 +558,7 @@ export default function AdminSideEffectsPage() {
                   
                   {selectedReport.otherSideEffect && (
                     <Box sx={{ mt: 3 }}>
-                      <Typography variant="h6" sx={{ color: '#877449', mb: 1 }}>
+                      <Typography variant="h6" sx={{ color: '#5B9BB5', mb: 1 }}>
                         Other Side Effect:
                       </Typography>
                       <Typography variant="h6">
@@ -570,12 +570,12 @@ export default function AdminSideEffectsPage() {
 
                 {/* Additional Information */}
                 <Paper sx={{ p: 3 }}>
-                  <Typography variant="h5" sx={{ color: '#877449', mb: 3, fontWeight: '600' }}>
+                  <Typography variant="h5" sx={{ color: '#5B9BB5', mb: 3, fontWeight: '600' }}>
                     Additional Information
                   </Typography>
                   
                   <Box sx={{ mb: 3 }}>
-                    <Typography variant="h6" sx={{ color: '#877449', mb: 1 }}>
+                    <Typography variant="h6" sx={{ color: '#5B9BB5', mb: 1 }}>
                       Appetite Suppressed:
                     </Typography>
                     <Typography variant="h6">
@@ -584,7 +584,7 @@ export default function AdminSideEffectsPage() {
                   </Box>
 
                   <Box sx={{ mb: 3 }}>
-                    <Typography variant="h6" sx={{ color: '#877449', mb: 1 }}>
+                    <Typography variant="h6" sx={{ color: '#5B9BB5', mb: 1 }}>
                       Treatment Concerns:
                     </Typography>
                     <Typography variant="h6">
@@ -599,7 +599,7 @@ export default function AdminSideEffectsPage() {
 
                   {selectedReport.requestDoctorContact && (
                     <Box sx={{ mb: 3 }}>
-                      <Typography variant="h6" sx={{ color: '#877449', mb: 1 }}>
+                      <Typography variant="h6" sx={{ color: '#5B9BB5', mb: 1 }}>
                         Doctor Contact Requested:
                       </Typography>
                       <Chip label="Yes" color="warning" size="large" />
@@ -614,7 +614,7 @@ export default function AdminSideEffectsPage() {
 
                 {/* Report Metadata */}
                 <Paper sx={{ p: 3, backgroundColor: '#f8f9fa' }}>
-                  <Typography variant="h5" sx={{ color: '#877449', mb: 3, fontWeight: '600' }}>
+                  <Typography variant="h5" sx={{ color: '#5B9BB5', mb: 3, fontWeight: '600' }}>
                     Report Information
                   </Typography>
                   <Grid container spacing={3}>

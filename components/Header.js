@@ -2,10 +2,8 @@
 
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { useState, useEffect } from 'react';
-import { usePathname } from 'next/navigation';
 import { useAppDispatch } from '../store/hooks';
 import { fetchProfile } from '../store/slices/profileSlice';
-import PublicTopMenu from './PublicTopMenu';
 import {
   AppBar,
   Toolbar,
@@ -17,62 +15,42 @@ import {
 } from '@mui/material';
 import { LogoutOutlined, Person } from '@mui/icons-material';
 
-const BANNER_HEIGHT = 48;
 const APP_BAR_HEIGHT = 64;
-const HEADER_TOTAL_HEIGHT = BANNER_HEIGHT + APP_BAR_HEIGHT;
 
 export default function Header() {
   const { user, isLoading } = useUser();
   const [mounted, setMounted] = useState(false);
-  const pathname = usePathname();
   const dispatch = useAppDispatch();
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // Load profile when user is authenticated
   useEffect(() => {
     if (user && mounted) {
-      console.log('🔄 Header: User authenticated, loading profile...');
       dispatch(fetchProfile());
     }
   }, [user, mounted, dispatch]);
 
-  // Check if navigation drawer should be visible
-  const isNavigationVisible = () => {
-    if (!mounted || isLoading) return false;
-    if (pathname === '/' && !user) return false;
-    if (pathname === '/schedule') {
-      // Check Redux store instead of localStorage
-      return false; // Navigation hidden on schedule page until completion
-    }
-    return true;
-  };
-
   return (
-    <>
-      <PublicTopMenu currentPath={pathname || ''} />
-
-      {/* Main app bar - fixed below banner */}
-      <AppBar
-        position="fixed"
-        elevation={1}
+    <AppBar
+      position="sticky"
+      elevation={1}
+      sx={{
+        top: 0,
+        backgroundColor: '#ffffff',
+        borderBottom: '1px solid rgba(91, 155, 181, 0.2)',
+        zIndex: 1100,
+      }}
+    >
+      <Toolbar
         sx={{
-          top: BANNER_HEIGHT,
-          backgroundColor: '#000000',
-          borderBottom: '1px solid rgba(255,255,255,0.1)',
-          zIndex: 1000,
+          justifyContent: 'space-between',
+          px: 3,
+          minHeight: { xs: 56, sm: APP_BAR_HEIGHT },
         }}
       >
-        <Toolbar sx={{ justifyContent: 'space-between', px: 3, minHeight: { xs: 56, sm: APP_BAR_HEIGHT } }}>
-        {/* Logo and Title on the left - always rendered */}
-        <Box sx={{ 
-          display: 'flex', 
-          alignItems: 'center', 
-          gap: 2,
-          marginLeft: isNavigationVisible() ? '30px' : '0px'
-        }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
           <Box
             component="img"
             src="/images/LuKaria_logo_small.png"
@@ -81,63 +59,55 @@ export default function Header() {
               width: 48,
               height: 48,
               objectFit: 'contain',
-              display: { xs: 'none', sm: 'block' }
+              display: { xs: 'none', sm: 'block' },
             }}
           />
-          <Typography variant="h5" component="span" className="Svelte_logo">
-            Svelte
+          <Typography variant="h5" component="span" className="Serenity_logo">
+            Serenity
           </Typography>
-          <Typography variant="body1" component="span" className="svelte_post_script">
+          <Typography variant="body1" component="span" className="serenity_post_script">
             by LuKaria
           </Typography>
         </Box>
-        
-        {/* User info on the right - always render container, content varies */}
+
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, minHeight: 32 }}>
           {!mounted || isLoading ? (
-            <CircularProgress size={24} sx={{ color: '#877449' }} />
+            <CircularProgress size={24} sx={{ color: '#5B9BB5' }} />
           ) : user ? (
             <>
-              <Avatar
-                src={user.picture}
-                alt={user.name}
-                sx={{ width: 32, height: 32 }}
-              >
+              <Avatar src={user.picture} alt={user.name} sx={{ width: 32, height: 32 }}>
                 <Person />
               </Avatar>
-              <Typography variant="body2" sx={{ display: { xs: 'none', sm: 'block' }, color: '#877449' }}>
+              <Typography
+                variant="body2"
+                sx={{ display: { xs: 'none', sm: 'block' }, color: '#5B9BB5' }}
+              >
                 {user.name}
               </Typography>
               <Button
                 variant="outlined"
                 startIcon={<LogoutOutlined />}
                 href={`${process.env.AUTH0_BASE_URL}/api/auth/logout`}
-                sx={{ 
+                sx={{
                   textTransform: 'none',
-                  borderColor: '#877449',
-                  color: '#877449',
+                  borderColor: '#5B9BB5',
+                  color: '#5B9BB5',
                   minWidth: { xs: 'auto', sm: '64px' },
                   px: { xs: 1, sm: 2 },
                   '&:hover': {
-                    borderColor: '#877449',
-                    backgroundColor: 'rgba(212, 175, 55, 0.1)',
-                  }
+                    borderColor: '#5B9BB5',
+                    backgroundColor: 'rgba(91, 155, 181, 0.1)',
+                  },
                 }}
               >
-                <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
-                  Log Out
-                </Box>
+                <Box sx={{ display: { xs: 'none', sm: 'block' } }}>Log Out</Box>
               </Button>
             </>
           ) : (
-            <CircularProgress size={24} sx={{ color: '#877449' }} />
+            <CircularProgress size={24} sx={{ color: '#5B9BB5' }} />
           )}
         </Box>
       </Toolbar>
-      </AppBar>
-
-      {/* Spacer so page content starts below the fixed header */}
-      <Box sx={{ height: HEADER_TOTAL_HEIGHT }} />
-    </>
+    </AppBar>
   );
 }

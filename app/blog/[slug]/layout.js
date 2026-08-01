@@ -4,17 +4,17 @@ import { getPublicBlogCanonicalUrl } from '../../../lib/blog-url';
 export async function generateMetadata({ params }) {
   const { slug: segment } = await params;
   if (!segment) {
-    return { title: 'Blog | Svelte by LuKaria' };
+    return { title: 'Blog | Serenity by LuKaria' };
   }
   try {
     const post = await getBlogPostBySegment(segment);
     if (!post) {
-      return { title: 'Blog Post | Svelte by LuKaria' };
+      return { title: 'Blog Post | Serenity by LuKaria' };
     }
     const title = `${post.title} | Blog`;
     const desc =
       (post.content || '').replace(/\s+/g, ' ').trim().slice(0, 160) ||
-      'Blog post from Svelte by LuKaria';
+      'Blog post from Serenity by LuKaria';
     const url = getPublicBlogCanonicalUrl(post);
     return {
       title,
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
         title,
         description: desc,
         url,
-        siteName: 'Svelte by LuKaria',
+        siteName: 'Serenity by LuKaria',
         locale: 'en_JM',
         type: 'article',
       },
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }) {
       },
     };
   } catch {
-    return { title: 'Blog | Svelte by LuKaria' };
+    return { title: 'Blog | Serenity by LuKaria' };
   }
 }
 

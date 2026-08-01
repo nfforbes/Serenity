@@ -76,12 +76,12 @@ function* fetchUsersSaga() {
       
       // Handle different error cases
       let errorMessage = 'Failed to fetch users';
-      if (data && data.error) {
-        errorMessage = data.error;
-      } else if (data && data.details) {
+      if (data && data.details) {
         errorMessage = data.details;
+      } else if (data && data.error) {
+        errorMessage = data.error;
       } else if (response.status === 500) {
-        errorMessage = 'Auth0 Management API configuration error - check your credentials';
+        errorMessage = 'Failed to load users from the database';
       } else {
         errorMessage = `HTTP ${response.status}: ${response.statusText}`;
       }
@@ -105,10 +105,12 @@ function* fetchUsersSaga() {
     let errorMessage = error.message;
     if (error.message.includes('Auth0')) {
       errorMessage = 'Auth0 Management API is not properly configured. Please check your environment variables.';
+    } else if (error.message.includes('querySrv') || error.message.includes('ECONNREFUSED')) {
+      errorMessage = 'Cannot reach MongoDB. Check MONGODB_URI and your network connection.';
     } else if (error.message.includes('Failed to fetch')) {
       errorMessage = 'Unable to connect to the server. Please check your network connection.';
     } else if (error.message.includes('500')) {
-      errorMessage = 'Server error - Auth0 Management API configuration issue.';
+      errorMessage = 'Server error loading users from the database.';
     }
     
     yield put(setError(errorMessage));

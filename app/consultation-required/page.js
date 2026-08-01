@@ -37,11 +37,11 @@ export default function ConsultationRequiredPage() {
     <>
       <Header />
       <Container maxWidth="md" sx={{ mt: 4 }}>
-        <Paper elevation={3} sx={{ p: 4, backgroundColor: '#1a1a1a' }}>
+        <Paper elevation={3} sx={{ p: 4, backgroundColor: '#F5FAFC' }}>
           <Box sx={{ textAlign: 'center', mb: 3 }}>
-            <Schedule sx={{ fontSize: 80, color: '#877449', mb: 2 }} />
+            <Schedule sx={{ fontSize: 80, color: '#5B9BB5', mb: 2 }} />
             
-            <Typography variant="h3" gutterBottom sx={{ color: '#877449', fontWeight: 'bold' }}>
+            <Typography variant="h3" gutterBottom sx={{ color: '#5B9BB5', fontWeight: 'bold' }}>
               Consultation Required
             </Typography>
             
@@ -57,13 +57,13 @@ export default function ConsultationRequiredPage() {
           </Alert>
 
           <Box sx={{ mb: 3 }}>
-            <Typography variant="h6" sx={{ color: '#877449', mb: 2 }}>
+            <Typography variant="h6" sx={{ color: '#5B9BB5', mb: 2 }}>
               What happens during your consultation:
             </Typography>
             <List>
               <ListItem>
                 <ListItemIcon>
-                  <CheckCircle sx={{ color: '#877449' }} />
+                  <CheckCircle sx={{ color: '#5B9BB5' }} />
                 </ListItemIcon>
                 <ListItemText 
                   primary="Review of your medical history and goals"
@@ -72,7 +72,7 @@ export default function ConsultationRequiredPage() {
               </ListItem>
               <ListItem>
                 <ListItemIcon>
-                  <CheckCircle sx={{ color: '#877449' }} />
+                  <CheckCircle sx={{ color: '#5B9BB5' }} />
                 </ListItemIcon>
                 <ListItemText 
                   primary="Discussion of treatment options and medications"
@@ -81,7 +81,7 @@ export default function ConsultationRequiredPage() {
               </ListItem>
               <ListItem>
                 <ListItemIcon>
-                  <CheckCircle sx={{ color: '#877449' }} />
+                  <CheckCircle sx={{ color: '#5B9BB5' }} />
                 </ListItemIcon>
                 <ListItemText 
                   primary="Creation of your personalized weight loss plan"
@@ -90,7 +90,7 @@ export default function ConsultationRequiredPage() {
               </ListItem>
               <ListItem>
                 <ListItemIcon>
-                  <CheckCircle sx={{ color: '#877449' }} />
+                  <CheckCircle sx={{ color: '#5B9BB5' }} />
                 </ListItemIcon>
                 <ListItemText 
                   primary="Access to all tracking and monitoring tools"
@@ -101,7 +101,7 @@ export default function ConsultationRequiredPage() {
           </Box>
 
           {user && (
-            <Box sx={{ mb: 3, p: 2, backgroundColor: '#2C3E50', borderRadius: 1 }}>
+            <Box sx={{ mb: 3, p: 2, backgroundColor: '#EBF4F8', borderRadius: 1 }}>
               <Typography variant="body2" color="text.secondary">
                 Logged in as: <strong>{user.email}</strong>
               </Typography>
@@ -114,13 +114,13 @@ export default function ConsultationRequiredPage() {
               startIcon={<Home />}
               onClick={() => router.push('/dashboard')}
               sx={{
-                borderColor: '#877449',
-                color: '#877449',
+                borderColor: '#5B9BB5',
+                color: '#5B9BB5',
                 px: 3,
                 py: 1.5,
                 '&:hover': {
-                  borderColor: '#877449',
-                  backgroundColor: 'rgba(135, 116, 73, 0.1)',
+                  borderColor: '#5B9BB5',
+                  backgroundColor: 'rgba(91, 155, 181, 0.1)',
                 }
               }}
             >

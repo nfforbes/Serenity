@@ -15,13 +15,13 @@ export default function PublicTopBar() {
         left: 0,
         right: 0,
         height: 64,
-        backgroundColor: '#000000',
+        backgroundColor: '#ffffff',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         px: 3,
         zIndex: 1000,
-        borderBottom: '1px solid rgba(255,255,255,0.1)',
+        borderBottom: '1px solid rgba(91, 155, 181, 0.2)',
       }}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
@@ -36,17 +36,17 @@ export default function PublicTopBar() {
             display: { xs: 'none', sm: 'block' },
           }}
         />
-        <Typography variant="h5" component="span" className="Svelte_logo">
-          Svelte
+        <Typography variant="h5" component="span" className="Serenity_logo">
+          Serenity
         </Typography>
-        <Typography variant="body1" component="span" className="svelte_post_script">
+        <Typography variant="body1" component="span" className="serenity_post_script">
           by LuKaria
         </Typography>
       </Box>
 
       <Box sx={{ display: 'flex', alignItems: 'center' }}>
         {isLoading ? (
-          <CircularProgress size={24} sx={{ color: '#877449' }} />
+          <CircularProgress size={24} sx={{ color: '#5B9BB5' }} />
         ) : !user ? (
           <Button
             onClick={() => (window.location.href = '/api/auth/login')}
@@ -54,11 +54,11 @@ export default function PublicTopBar() {
             startIcon={<Login />}
             sx={{
               textTransform: 'none',
-              backgroundColor: '#36454F',
-              color: '#877449',
+              backgroundColor: '#5B9BB5',
+              color: '#ffffff',
               minWidth: { xs: 'auto', sm: '64px' },
               px: { xs: 1, sm: 2 },
-              '&:hover': { backgroundColor: '#2C3E50' },
+              '&:hover': { backgroundColor: '#3D7A94' },
             }}
           >
             Sign-up/Login
@@ -69,13 +69,13 @@ export default function PublicTopBar() {
             variant="outlined"
             sx={{
               textTransform: 'none',
-              borderColor: '#877449',
-              color: '#877449',
+              borderColor: '#5B9BB5',
+              color: '#5B9BB5',
               minWidth: { xs: 'auto', sm: '64px' },
               px: { xs: 1, sm: 2 },
               '&:hover': {
-                borderColor: '#877449',
-                backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                borderColor: '#5B9BB5',
+                backgroundColor: 'rgba(91, 155, 181, 0.1)',
               },
             }}
           >

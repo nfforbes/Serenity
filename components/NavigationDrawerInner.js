@@ -1,10 +1,16 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { useAppSelector } from '../store/hooks';
 import { canAccessPage } from '../hooks/useAccessControl';
+import { hasAnyRole, rolesFromAuth0User } from '../lib/roles';
+import {
+  useNavigationDrawer,
+  DRAWER_WIDTH_EXPANDED,
+  DRAWER_WIDTH_COLLAPSED,
+} from './NavigationDrawerContext';
 import {
   Drawer,
   List,
@@ -16,9 +22,11 @@ import {
   Divider,
   Box,
   Typography,
+  Tooltip,
 } from '@mui/material';
 import {
-  Menu as MenuIcon,
+  ChevronLeft,
+  ChevronRight,
   Dashboard,
   Person,
   MedicalServices,
@@ -26,272 +34,223 @@ import {
   Restaurant,
   Medication,
   AdminPanelSettings,
-  PushPin,
-  PushPinOutlined,
   Description,
   Schedule,
   Report,
   Groups,
   Article,
+  Settings,
+  EventAvailable,
+  Science,
+  CreditCard,
+  ReceiptLong,
+  CalendarMonth,
 } from '@mui/icons-material';
 
-const DRAWER_WIDTH = 240;
-
 export default function NavigationDrawerInner() {
-  const [open, setOpen] = useState(false);
-  const [pinned, setPinned] = useState(false);
   const [mounted, setMounted] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
   const { user, isLoading } = useUser();
+  const { expanded, toggleExpanded } = useNavigationDrawer();
 
-  const scheduleCompleted = useAppSelector((state) => state.appointment.isScheduleCompleted);
   const profileState = useAppSelector((state) => state.profile);
-
-  useEffect(() => {
-    if (user) {
-      console.log('NavigationDrawer - User object:', user);
-      console.log('NavigationDrawer - User groups (https://lukariagroup.com/roles):', user['https://lukariagroup.com/roles']);
-      console.log('NavigationDrawer - User groups (groups):', user.groups);
-    }
-  }, [user]);
-
-  useEffect(() => {
-    console.log('📋 NavigationDrawer - Profile State:', {
-      isLoaded: profileState.isLoaded,
-      hasProfile: !!profileState.profile,
-      profileData: profileState.profile,
-      consultationOccurred: profileState.profile?.user_metadata?.consultationOccurred,
-    });
-  }, [profileState]);
+  const sessionRoles = user?.roles || user?.groups || rolesFromAuth0User(user) || [];
+  const isDoctor = hasAnyRole(sessionRoles, ['Doctor']);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  const handleDrawerToggle = () => {
-    setOpen(!open);
-  };
-
-  const handlePinToggle = () => {
-    const newPinnedState = !pinned;
-    setPinned(newPinnedState);
-
-    if (newPinnedState) {
-      setOpen(true);
-    }
-  };
-
   const navigationItems = [
     ...(canAccessPage(user, 'basic', profileState.profile)
       ? [
-          {
-            text: 'Dashboard',
-            icon: <Dashboard />,
-            path: '/dashboard',
-          },
-          {
-            text: 'Profile',
-            icon: <Person />,
-            path: '/profile',
-          },
-          {
-            text: 'Consent Forms',
-            icon: <Description />,
-            path: '/consent-forms',
-          },
+          { text: 'Dashboard', icon: <Dashboard />, path: '/dashboard' },
+          { text: 'Profile', icon: <Person />, path: '/profile' },
+          { text: 'Appointments', icon: <Schedule />, path: '/appointments' },
+          { text: 'Lab Results', icon: <Science />, path: '/lab-results' },
+          { text: 'Pay', icon: <CreditCard />, path: '/checkout' },
+          { text: 'Consent Forms', icon: <Description />, path: '/consent-forms' },
         ]
       : []),
-
     ...(canAccessPage(user, 'consultation', profileState.profile)
       ? [
-          {
-            text: 'Membership Area',
-            icon: <Groups />,
-            path: '/membership',
-          },
-          {
-            text: 'Side Effects',
-            icon: <MedicalServices />,
-            path: '/side-effects',
-          },
-          {
-            text: 'Weight Logging',
-            icon: <Scale />,
-            path: '/weight-logging',
-          },
-          {
-            text: 'Medication Tracker',
-            icon: <Medication />,
-            path: '/medication-tracker',
-          },
-          {
-            text: 'Meal Tracker',
-            icon: <Restaurant />,
-            path: '/meal-tracker',
-          },
+          { text: 'Membership Area', icon: <Groups />, path: '/membership' },
+          { text: 'Side Effects', icon: <MedicalServices />, path: '/side-effects' },
+          { text: 'Weight Logging', icon: <Scale />, path: '/weight-logging' },
+          { text: 'Medication Tracker', icon: <Medication />, path: '/medication-tracker' },
+          { text: 'Meal Tracker', icon: <Restaurant />, path: '/meal-tracker' },
         ]
       : []),
-
+    ...(isDoctor
+      ? [
+          { text: 'My Calendar', icon: <CalendarMonth />, path: '/doctor/calendar' },
+          { text: 'My Public Profile', icon: <Person />, path: '/doctor/profile' },
+        ]
+      : []),
     ...(canAccessPage(user, 'admin', profileState.profile)
       ? [
-          {
-            text: 'Administration',
-            icon: <AdminPanelSettings />,
-            path: '/admin',
-          },
-          {
-            text: 'Manage Blog',
-            icon: <Article />,
-            path: '/blog',
-          },
-          {
-            text: 'Reschedule Requests',
-            icon: <Schedule />,
-            path: '/admin/reschedule-requests',
-          },
-          {
-            text: 'Side Effects Reports',
-            icon: <Report />,
-            path: '/admin/side-effects',
-          },
+          { text: 'User Management', icon: <AdminPanelSettings />, path: '/admin' },
+          { text: 'Invoices', icon: <ReceiptLong />, path: '/admin/invoices' },
+          { text: 'All Appointments', icon: <EventAvailable />, path: '/admin/appointments' },
+          { text: 'Consent Templates', icon: <Description />, path: '/admin/consent-templates' },
+          { text: 'Manage Blog', icon: <Article />, path: '/admin/blog' },
+          { text: 'Reschedule Requests', icon: <Schedule />, path: '/admin/reschedule-requests' },
+          { text: 'Side Effects Reports', icon: <Report />, path: '/admin/side-effects' },
+          { text: 'System Settings', icon: <Settings />, path: '/admin/settings' },
         ]
       : []),
   ];
 
   const handleNavigation = (path) => {
     router.push(path);
-    if (!pinned) {
-      setOpen(false);
-    }
   };
 
-  if (!mounted) {
+  if (!mounted || isLoading) {
     return null;
   }
 
-  if (isLoading) {
-    return null;
-  }
-
-  if (pathname === '/schedule' && !scheduleCompleted) {
-    return null;
-  }
+  const drawerWidth = expanded ? DRAWER_WIDTH_EXPANDED : DRAWER_WIDTH_COLLAPSED;
 
   return (
-    <>
-      <IconButton
-        color="inherit"
-        aria-label="toggle drawer"
-        edge="start"
-        onClick={handleDrawerToggle}
+    <Drawer
+      variant="permanent"
+      open
       sx={{
-        position: 'fixed',
-        top: 16,
-        left: 16,
-        zIndex: (theme) => theme.zIndex.drawer + 1,
-        backgroundColor: '#000000',
-        color: '#877449',
-        boxShadow: 2,
-        '&:hover': {
-          backgroundColor: 'rgba(212, 175, 55, 0.1)',
+        width: drawerWidth,
+        flexShrink: 0,
+        alignSelf: 'stretch',
+        height: '100vh',
+        whiteSpace: 'nowrap',
+        boxSizing: 'border-box',
+        transition: (theme) =>
+          theme.transitions.create('width', {
+            easing: theme.transitions.easing.sharp,
+            duration: theme.transitions.duration.enteringScreen,
+          }),
+        '& .MuiDrawer-paper': {
+          width: drawerWidth,
+          boxSizing: 'border-box',
+          position: 'relative',
+          height: '100%',
+          overflowX: 'hidden',
+          overflowY: 'auto',
+          backgroundColor: '#ffffff',
+          borderRight: '1px solid rgba(91, 155, 181, 0.25)',
+          transition: (theme) =>
+            theme.transitions.create('width', {
+              easing: theme.transitions.easing.sharp,
+              duration: theme.transitions.duration.enteringScreen,
+            }),
         },
       }}
-      >
-        <MenuIcon />
-      </IconButton>
-
-      <Drawer
-        variant="temporary"
-        open={open}
-        onClose={pinned ? undefined : handleDrawerToggle}
-        ModalProps={{
-          keepMounted: true,
-          hideBackdrop: pinned,
-        }}
+    >
+      <Box
         sx={{
-          display: { xs: 'block' },
-          ...(pinned && { pointerEvents: 'none' }),
-          '& .MuiDrawer-paper': {
-            boxSizing: 'border-box',
-            width: DRAWER_WIDTH,
-            backgroundColor: '#000000',
-            borderRight: '1px solid',
-            borderColor: 'divider',
-            ...(pinned && { pointerEvents: 'auto' }),
-          },
+          px: expanded ? 2 : 1,
+          py: 1.5,
+          backgroundColor: '#F5FAFC',
+          color: '#5B9BB5',
+          minHeight: 64,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: expanded ? 'space-between' : 'center',
+          borderBottom: '1px solid rgba(91, 155, 181, 0.2)',
         }}
       >
-        <Box
-          sx={{
-            p: 2,
-            backgroundColor: '#000000',
-            color: '#877449',
-            minHeight: 64,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}
-        >
-          <Typography variant="h6" component="div" className="Svelte_logo" sx={{ marginLeft: '20px' }}>
-            Svelte
+        {expanded && (
+          <Typography
+            variant="h6"
+            component="div"
+            className="Serenity_logo"
+            sx={{ fontSize: '1.6rem !important', lineHeight: 1 }}
+          >
+            Serenity
           </Typography>
+        )}
+        <Tooltip title={expanded ? 'Collapse menu' : 'Expand menu'} placement="right">
           <IconButton
             color="inherit"
-            aria-label={pinned ? 'unpin drawer' : 'pin drawer'}
-            onClick={handlePinToggle}
+            aria-label={expanded ? 'collapse drawer' : 'expand drawer'}
+            onClick={toggleExpanded}
             size="small"
+            sx={{ color: '#5B9BB5' }}
           >
-            {pinned ? <PushPin /> : <PushPinOutlined />}
+            {expanded ? <ChevronLeft /> : <ChevronRight />}
           </IconButton>
-        </Box>
+        </Tooltip>
+      </Box>
 
-        <Divider />
+      <Divider />
 
-        <List sx={{ pt: 2 }}>
-          {navigationItems.map((item) => (
-            <ListItem key={item.text} disablePadding>
-              <ListItemButton
-                onClick={() => handleNavigation(item.path)}
-                selected={pathname === item.path}
-                sx={{
-                  mx: 1,
-                  borderRadius: 1,
-                  '&.Mui-selected': {
-                    backgroundColor: 'rgba(212, 175, 55, 0.2)',
-                    color: '#877449',
-                    '&:hover': {
-                      backgroundColor: 'rgba(212, 175, 55, 0.3)',
-                    },
-                    '& .MuiListItemIcon-root': {
-                      color: '#877449',
-                    },
-                  },
+      <List sx={{ pt: 1, px: expanded ? 0 : 0.5 }}>
+        {navigationItems.map((item) => {
+          const selected = pathname === item.path;
+          const button = (
+            <ListItemButton
+              onClick={() => handleNavigation(item.path)}
+              selected={selected}
+              sx={{
+                minHeight: 48,
+                justifyContent: expanded ? 'initial' : 'center',
+                px: expanded ? 2 : 1.25,
+                mx: expanded ? 1 : 0.5,
+                borderRadius: 1,
+                '&.Mui-selected': {
+                  backgroundColor: 'rgba(91, 155, 181, 0.2)',
+                  color: '#5B9BB5',
                   '&:hover': {
-                    backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                    backgroundColor: 'rgba(91, 155, 181, 0.3)',
                   },
+                  '& .MuiListItemIcon-root': {
+                    color: '#5B9BB5',
+                  },
+                },
+                '&:hover': {
+                  backgroundColor: 'rgba(91, 155, 181, 0.1)',
+                },
+              }}
+            >
+              <ListItemIcon
+                sx={{
+                  minWidth: 0,
+                  mr: expanded ? 2 : 0,
+                  justifyContent: 'center',
+                  color: '#5B9BB5',
                 }}
               >
-                <ListItemIcon
-                  sx={{
-                    minWidth: 40,
-                    color: '#877449',
-                  }}
-                >
-                  {item.icon}
-                </ListItemIcon>
-                <ListItemText
-                  primary={item.text}
-                  primaryTypographyProps={{
-                    fontWeight: pathname === item.path ? 'bold' : 'normal',
-                    color: '#877449',
-                  }}
-                />
-              </ListItemButton>
+                {item.icon}
+              </ListItemIcon>
+              <ListItemText
+                primary={item.text}
+                sx={{
+                  opacity: expanded ? 1 : 0,
+                  display: expanded ? 'block' : 'none',
+                }}
+                primaryTypographyProps={{
+                  fontWeight: selected ? 'bold' : 'normal',
+                  color: '#5B9BB5',
+                  noWrap: true,
+                }}
+              />
+            </ListItemButton>
+          );
+
+          return (
+            <ListItem key={item.text} disablePadding sx={{ display: 'block' }}>
+              {expanded ? (
+                button
+              ) : (
+                <Tooltip title={item.text} placement="right" enterDelay={200}>
+                  <Box component="span" sx={{ display: 'block' }}>
+                    {button}
+                  </Box>
+                </Tooltip>
+              )}
             </ListItem>
-          ))}
-        </List>
-      </Drawer>
-    </>
+          );
+        })}
+      </List>
+    </Drawer>
   );
 }

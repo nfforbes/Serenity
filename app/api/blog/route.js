@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+﻿import { NextResponse } from 'next/server';
 import { getSession } from '@auth0/nextjs-auth0';
 import { getDatabase } from '../../../lib/mongodb';
 import { ObjectId } from 'mongodb';
@@ -6,15 +6,19 @@ import { writeFile, mkdir } from 'fs/promises';
 import path from 'path';
 import { parseVideosJsonFromForm, sanitizeStoredVideos } from '../../../lib/blog-videos';
 import { allocateUniqueSlug } from '../../../lib/blog-slug';
+import { BLOG_STATUS, publishedBlogFilter } from '../../../lib/blog-status';
+import { hasAdminOrDoctorRole, hasAdminRole } from '../../../lib/api-auth';
+import { rolesFromAuth0User, normalizeRoles } from '../../../lib/roles';
 
 function parsePostKind(formData) {
   const raw = String(formData.get('postKind') || '').trim().toLowerCase();
   return raw === 'video' ? 'video' : 'article';
 }
 
-function isDoctorOrAdmin(session) {
-  const groups = session?.user?.groups || session?.user?.['https://lukariagroup.com/roles'] || [];
-  return groups.includes('Admin') || groups.includes('Doctor');
+function sessionUserRoles(session) {
+  const user = session?.user;
+  if (!user) return [];
+  return normalizeRoles(user.roles || user.groups || rolesFromAuth0User(user));
 }
 
 export async function GET(request) {
@@ -22,9 +26,9 @@ export async function GET(request) {
     const db = await getDatabase();
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');
+    const manage = searchParams.get('manage') === '1';
 
     if (id) {
-      // Get single post
       const post = await db.collection('blogPosts').findOne({ _id: new ObjectId(id) });
       if (!post) {
         return NextResponse.json({ error: 'Post not found' }, { status: 404 });
@@ -32,9 +36,22 @@ export async function GET(request) {
       return NextResponse.json(post);
     }
 
-    // List all posts (newest first)
-    const posts = await db.collection('blogPosts')
-      .find({})
+    if (manage) {
+      const session = await getSession();
+      if (!session?.user || !hasAdminOrDoctorRole(session.user)) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
+      }
+      const posts = await db
+        .collection('blogPosts')
+        .find({})
+        .sort({ createdAt: -1 })
+        .toArray();
+      return NextResponse.json(posts);
+    }
+
+    const posts = await db
+      .collection('blogPosts')
+      .find(publishedBlogFilter())
       .sort({ createdAt: -1 })
       .toArray();
 
@@ -48,7 +65,7 @@ export async function GET(request) {
 export async function POST(request) {
   try {
     const session = await getSession();
-    if (!session?.user || !isDoctorOrAdmin(session)) {
+    if (!session?.user || !hasAdminOrDoctorRole(session.user)) {
       return NextResponse.json({ error: 'Unauthorized. Doctor or Admin required.' }, { status: 403 });
     }
 
@@ -82,6 +99,10 @@ export async function POST(request) {
       imageUrl = `/images/blog/${filename}`;
     }
 
+    const isAdmin = hasAdminRole(session.user);
+    const now = new Date();
+    const status = isAdmin ? BLOG_STATUS.PUBLISHED : BLOG_STATUS.PENDING;
+
     const db = await getDatabase();
     const coll = db.collection('blogPosts');
     const slug = await allocateUniqueSlug(coll, title);
@@ -94,9 +115,12 @@ export async function POST(request) {
       videoUrl: videos[0]?.url ?? null,
       slug,
       authorId: session.user.sub,
-      authorName: session.user.name || 'Doctor',
-      createdAt: new Date(),
-      updatedAt: new Date(),
+      authorName: session.user.name || (isAdmin ? 'Admin' : 'Doctor'),
+      authorRoles: sessionUserRoles(session),
+      status,
+      publishedAt: isAdmin ? now : null,
+      createdAt: now,
+      updatedAt: now,
       comments: [],
     };
 
@@ -105,6 +129,7 @@ export async function POST(request) {
       success: true,
       id: result.insertedId.toString(),
       slug,
+      status,
     });
   } catch (error) {
     console.error('Blog POST error:', error);

@@ -14,41 +14,80 @@ import {
   Accordion,
   AccordionSummary,
   AccordionDetails,
-  Alert,
+  CircularProgress,
   Tabs,
   Tab,
 } from '@mui/material';
-import {
-  ExpandMore,
-  Login,
-} from '@mui/icons-material';
+import { ExpandMore, Login } from '@mui/icons-material';
+
+const accordionSx = {
+  backgroundColor: '#5B9BB5',
+  color: 'white',
+  '&:before': { display: 'none' },
+  '&.Mui-expanded': { margin: '0' },
+};
+
+const summarySx = {
+  backgroundColor: '#5B9BB5',
+  color: 'white',
+  '&:hover': { backgroundColor: '#3D7A94' },
+};
 
 export default function FaqPageClient() {
   const { user } = useUser();
   const searchParams = useSearchParams();
   const [expandedPanel, setExpandedPanel] = useState(false);
-  const [activeTab, setActiveTab] = useState(0); // Default to Mounjaro (index 0)
-  const handleAccordionChange = (panel) => (event, isExpanded) => {
+  const [activeTab, setActiveTab] = useState(0);
+  const [content, setContent] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/faq', { cache: 'no-store' });
+        const data = await res.json();
+        if (!cancelled) setContent(data.content || null);
+      } catch {
+        if (!cancelled) setContent(null);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!content?.tabs?.length) return;
+    const topic = (
+      searchParams.get('topic') ||
+      searchParams.get('glp') ||
+      ''
+    ).toLowerCase();
+    if (!topic) return;
+    const idx = content.tabs.findIndex((tab) => {
+      const aliases = tab.topicAliases || tab.glpAliases || [];
+      return aliases.some((a) => a === topic);
+    });
+    if (idx >= 0) setActiveTab(idx);
+  }, [searchParams, content]);
+
+  const handleAccordionChange = (panel) => (_event, isExpanded) => {
     setExpandedPanel(isExpanded ? panel : false);
   };
 
-  const handleTabChange = (event, newValue) => {
+  const handleTabChange = (_event, newValue) => {
     setActiveTab(newValue);
     setExpandedPanel(false);
   };
 
-  useEffect(() => {
-    const glp = (searchParams.get('glp') || '').toLowerCase();
-    if (glp === 'semaglutide' || glp === 'ozempic') {
-      setActiveTab(1);
-    } else if (glp === 'tirzepatide' || glp === 'mounjaro') {
-      setActiveTab(0);
-    }
-  }, [searchParams]);
+  const tabs = content?.tabs || [];
+  const active = tabs[activeTab] || null;
 
   return (
     <>
-      {/* Google Analytics */}
       {process.env.NEXT_PUBLIC_GA_ID && (
         <>
           <Script
@@ -72,31 +111,35 @@ export default function FaqPageClient() {
         </>
       )}
       <SEO
-        title="GLP-1 Weight Loss FAQ Jamaica — Tirzepatide & Semaglutide Questions"
-        description="Answers to common questions about GLP-1 weight loss in Jamaica — Tirzepatide, Semaglutide, Ozempic, Mounjaro. Learn how doctor-guided virtual care works at Svelte by LuKaria."
-        keywords="GLP-1 weight loss FAQ Jamaica, Tirzepatide questions, Semaglutide FAQ, Ozempic Mounjaro Jamaica, medical weight loss FAQ, doctor-guided care, Dr. Kadria Fairclough"
+        title={
+          content?.seoTitle ||
+          'Mental Health FAQ Jamaica — Common Questions'
+        }
+        description={
+          content?.seoDescription ||
+          'Answers to common questions about virtual mental health care in Jamaica—consultations, depression, anxiety, and how Serenity by LuKaria supports patients.'
+        }
+        keywords="mental health FAQ Jamaica, depression anxiety questions, virtual mental health FAQ, doctor-guided care FAQ, Dr. Kadria Fairclough"
         canonical="https://www.lukariagroup.com/faq"
       />
       <PublicTopMenu currentPath="/faq" />
 
-      {/* Top Navigation Bar */}
       <Box
-        sx={{ 
+        sx={{
           position: 'fixed',
           top: 48,
           left: 0,
           right: 0,
           height: 64,
-          backgroundColor: '#000000',
+          backgroundColor: '#ffffff',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           px: 3,
           zIndex: 1000,
-          borderBottom: '1px solid rgba(255,255,255,0.1)'
+          borderBottom: '1px solid rgba(91, 155, 181, 0.2)',
         }}
       >
-        {/* Logo and Title on the left */}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
           <Box
             component="img"
@@ -108,476 +151,198 @@ export default function FaqPageClient() {
               width: 48,
               height: 48,
               objectFit: 'contain',
-              display: { xs: 'none', sm: 'block' }
+              display: { xs: 'none', sm: 'block' },
             }}
           />
-          <Typography variant="h5" component="span" className="Svelte_logo">
-            Svelte
+          <Typography variant="h5" component="span" className="Serenity_logo">
+            Serenity
           </Typography>
-          <Typography variant="body1" component="span" className="svelte_post_script">
+          <Typography variant="body1" component="span" className="serenity_post_script">
             by LuKaria
           </Typography>
         </Box>
-                    
-        {/* Login Button on the right */}
+
         <Box sx={{ display: 'flex', alignItems: 'center' }}>
           {!user && (
             <Box
-              onClick={() => window.location.href = '/api/auth/login'}
+              onClick={() => {
+                window.location.href = '/api/auth/login';
+              }}
               sx={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: 1,
                 px: 2,
                 py: 1,
-                backgroundColor: '#36454F',
-                color: '#877449',
+                backgroundColor: '#5B9BB5',
+                color: '#ffffff',
                 borderRadius: 1,
                 cursor: 'pointer',
                 textTransform: 'none',
                 minWidth: { xs: 'auto', sm: '64px' },
                 '&:hover': {
-                  backgroundColor: '#2C3E50',
-                }
+                  backgroundColor: '#3D7A94',
+                },
               }}
             >
               <Login sx={{ fontSize: 20 }} />
-              <Box>
-                Sign-up/Login
-              </Box>
+              <Box>Sign-up/Login</Box>
             </Box>
           )}
         </Box>
       </Box>
 
-      {/* Main Content */}
       <Box sx={{ backgroundColor: '#FFFFFF', minHeight: '100vh', py: 4 }}>
         <Container maxWidth="lg" sx={{ mt: 16, mb: 4 }}>
-          <Card sx={{ backgroundColor: '#000000', p: 4 }}>
-            <Typography 
-              variant="h3" 
-              component="h1" 
-              gutterBottom 
-              textAlign="center" 
+          <Card sx={{ backgroundColor: '#ffffff', p: 4 }}>
+            <Typography
+              variant="h3"
+              component="h1"
+              gutterBottom
+              textAlign="center"
               color="primary"
               sx={{
                 fontSize: { xs: '1.5rem', sm: '2.5rem' },
                 fontWeight: 600,
                 mb: 2,
-                color: '#877449'
+                color: '#5B9BB5',
               }}
             >
-              Frequently Asked Questions
+              {content?.pageTitle || 'Frequently Asked Questions'}
             </Typography>
 
-            <Typography
-              variant="body1"
-              component="div"
-              sx={{
-                color: '#e0e0e0',
-                lineHeight: 1.75,
-                mb: 4,
-                maxWidth: 900,
-                mx: 'auto',
-                textAlign: 'left',
-              }}
-            >
-              <Typography component="p" variant="body1" sx={{ color: '#e0e0e0', mb: 2 }}>
-                Welcome to the Svelte by LuKaria FAQ. Here we answer common questions about medically supervised weight loss in Jamaica,
-                GLP-1–based therapies (including brands you may have heard of, such as Mounjaro and medicines containing semaglutide), and how our
-                virtual, doctor-guided program works. This information is for general education only—it does not replace personalized medical advice.
-                Always follow the directions of your prescribing physician.
-              </Typography>
-              <Typography component="p" variant="body1" sx={{ color: '#e0e0e0', mb: 2 }}>
-                Dr. Kadria Fairclough and our team focus on safety, informed consent, and realistic expectations. Whether you are exploring
-                options for the first time or comparing programs, the sections below cover how consultations work, what to expect from treatment,
-                side effects to discuss with your doctor, and how telehealth fits into ongoing care. Use the tabs to jump between medication
-                topics, and expand any question for a concise answer. If you do not see your question listed, contact us—we are happy to help
-                during a scheduled visit.
-              </Typography>
-              <Typography component="p" variant="body1" sx={{ color: '#b0b0b0', fontSize: '0.9rem' }}>
-                <strong style={{ color: '#877449' }}>Note:</strong> Medication names and indications change; your clinician will recommend what is appropriate for your health profile and local availability.
-              </Typography>
-            </Typography>
-
-            {/* Tab Menu */}
-            <Box sx={{ maxWidth: 800, mx: 'auto', mb: 4 }}>
-              <Tabs
-                value={activeTab}
-                onChange={handleTabChange}
-                centered
-                sx={{
-                  '& .MuiTabs-indicator': {
-                    backgroundColor: '#877449',
-                  },
-                  '& .MuiTab-root': {
-                    color: '#877449',
-                    fontWeight: 600,
-                    '&.Mui-selected': {
-                      color: '#877449',
-                    },
-                  },
-                }}
-              >
-                <Tab label="Tirzepatide" />
-                <Tab label="Semaglutide" />
-              </Tabs>
-            </Box>
-
-            <Box sx={{ maxWidth: 800, mx: 'auto' }}>
-            {/* Tirzepatide Tab Content */}
-            {activeTab === 0 && (
-              <Box>
-<Accordion
-                  defaultExpanded={false}
-                  expanded={expandedPanel === 'mounjaro-what'}
-                  onChange={handleAccordionChange('mounjaro-what')}
-                  sx={{ 
-                    backgroundColor: '#36454F',
-                    color: 'white',
-                    '&:before': { display: 'none' },
-                    '&.Mui-expanded': { margin: '0' }
-                  }}
-                >
-                  <AccordionSummary
-                    expandIcon={<ExpandMore sx={{ color: '#877449' }} />}
-                    aria-controls="mounjaro-what-content"
-                    id="mounjaro-what-header"
-                    sx={{ 
-                      backgroundColor: '#36454F',
-                      color: 'white',
-                      '&:hover': { backgroundColor: '#2C3E50' }
-                    }}
-                  >
-                    <Typography variant="h6" sx={{ fontWeight: 600, color: '#877449' }}>
-                      What is Tirzepatide?
-                    </Typography>
-                  </AccordionSummary>
-                  <AccordionDetails sx={{ backgroundColor: '#36454F', color: 'white' }}>
-                    <Typography variant="body1" sx={{ lineHeight: 1.6, color: 'white' }}>
-                      Tirzepatide is a human-based glucagon-like peptide-1 receptor agonist and Glucose Dependent Insulinotropic Polypeptide (GIP) receptor agonist prescribed as an adjunct to a reduced calorie diet and increased physical activity for chronic weight management in adults with an initial body mass index (BMI) that is considered outside a healthy range.
-                    </Typography>
-                  </AccordionDetails>
-                </Accordion>
-
-                <Accordion
-                  defaultExpanded={false}
-                  expanded={expandedPanel === 'mounjaro-how-works'}
-                  onChange={handleAccordionChange('mounjaro-how-works')}
-                  sx={{ 
-                    backgroundColor: '#36454F',
-                    color: 'white',
-                    '&:before': { display: 'none' },
-                    '&.Mui-expanded': { margin: '0' }
-                  }}
-                >
-                  <AccordionSummary
-                    expandIcon={<ExpandMore sx={{ color: '#877449' }} />}
-                    aria-controls="mounjaro-how-works-content"
-                    id="mounjaro-how-works-header"
-                    sx={{ 
-                      backgroundColor: '#36454F',
-                      color: 'white',
-                      '&:hover': { backgroundColor: '#2C3E50' }
-                    }}
-                  >
-                    <Typography variant="h6" sx={{ fontWeight: 600, color: '#877449' }}>
-                      How does Tirzepatide Work?
-                    </Typography>
-                  </AccordionSummary>
-                  <AccordionDetails sx={{ backgroundColor: '#36454F', color: 'white' }}>
-                    <Typography variant="body1" sx={{ lineHeight: 1.6, color: 'white' }}>
-                      Tirzepatide works by regulating your blood sugar and decreasing how much food you eat. Tirzepatide also assists the body to store fat more efficiently.
-                    </Typography>
-                  </AccordionDetails>
-                </Accordion>
-
-                <Accordion
-                  defaultExpanded={false}
-                  expanded={expandedPanel === 'mounjaro-how-take'}
-                  onChange={handleAccordionChange('mounjaro-how-take')}
-                  sx={{ 
-                    backgroundColor: '#36454F',
-                    color: 'white',
-                    '&:before': { display: 'none' },
-                    '&.Mui-expanded': { margin: '0' }
-                  }}
-                >
-                  <AccordionSummary
-                    expandIcon={<ExpandMore sx={{ color: '#877449' }} />}
-                    aria-controls="mounjaro-how-take-content"
-                    id="mounjaro-how-take-header"
-                    sx={{ 
-                      backgroundColor: '#36454F',
-                      color: 'white',
-                      '&:hover': { backgroundColor: '#2C3E50' }
-                    }}
-                  >
-                    <Typography variant="h6" sx={{ fontWeight: 600, color: '#877449' }}>
-                      How Do I Take Tirzepatide?
-                    </Typography>
-                  </AccordionSummary>
-                  <AccordionDetails sx={{ backgroundColor: '#36454F', color: 'white' }}>
-                    <Typography variant="body1" sx={{ lineHeight: 1.6, color: 'white' }}>
-                      Tirzepatide is injected under the skin 1 time each week at any time of the day. It may be injected under the skin of the abdomen, thigh or back of the arm. You should alternate the injection site with each injection.
-                    </Typography>
-                  </AccordionDetails>
-                </Accordion>
-
-                <Accordion
-                  defaultExpanded={false}
-                  expanded={expandedPanel === 'mounjaro-weight-loss'}
-                  onChange={handleAccordionChange('mounjaro-weight-loss')}
-                  sx={{ 
-                    backgroundColor: '#36454F',
-                    color: 'white',
-                    '&:before': { display: 'none' },
-                    '&.Mui-expanded': { margin: '0' }
-                  }}
-                >
-                  <AccordionSummary
-                    expandIcon={<ExpandMore sx={{ color: '#877449' }} />}
-                    aria-controls="mounjaro-weight-loss-content"
-                    id="mounjaro-weight-loss-header"
-                    sx={{ 
-                      backgroundColor: '#36454F',
-                      color: 'white',
-                      '&:hover': { backgroundColor: '#2C3E50' }
-                    }}
-                  >
-                    <Typography variant="h6" sx={{ fontWeight: 600, color: '#877449' }}>
-                      How much weight can I lose while taking Tirzepatide?
-                    </Typography>
-                  </AccordionSummary>
-                  <AccordionDetails sx={{ backgroundColor: '#36454F', color: 'white' }}>
-                    <Typography variant="body1" sx={{ lineHeight: 1.6, color: 'white' }}>
-                      Individual results may vary. In studies with Tirzepatide adults were able to lose up to 22.5% of their body weight.
-                    </Typography>
-                  </AccordionDetails>
-                </Accordion>
-
-                <Accordion
-                  defaultExpanded={false}
-                  expanded={expandedPanel === 'mounjaro-side-effects'}
-                  onChange={handleAccordionChange('mounjaro-side-effects')}
-                  sx={{ 
-                    backgroundColor: '#36454F',
-                    color: 'white',
-                    '&:before': { display: 'none' },
-                    '&.Mui-expanded': { margin: '0' }
-                  }}
-                >
-                  <AccordionSummary
-                    expandIcon={<ExpandMore sx={{ color: '#877449' }} />}
-                    aria-controls="mounjaro-side-effects-content"
-                    id="mounjaro-side-effects-header"
-                    sx={{ 
-                      backgroundColor: '#36454F',
-                      color: 'white',
-                      '&:hover': { backgroundColor: '#2C3E50' }
-                    }}
-                  >
-                    <Typography variant="h6" sx={{ fontWeight: 600, color: '#877449' }}>
-                      What are the possible side effects of taking Tirzepatide?
-                    </Typography>
-                  </AccordionSummary>
-                  <AccordionDetails sx={{ backgroundColor: '#36454F', color: 'white' }}>
-                    <Typography variant="body1" sx={{ lineHeight: 1.6, color: 'white' }}>
-                      The most common side effects include nausea, diarrhea, vomiting, constipation, abdominal pain, headache, fatigue, dyspepsia, dizziness, abdominal distension, belching, hypoglycemia, flatulence, gastroenteritis, and gastroesophageal reflux disease.
-                    </Typography>
-                    <Typography variant="body1" sx={{ lineHeight: 1.6, mt: 2, color: 'white' }}>
-                      You may also experience common injection site reactions characterized by itching, burning at site of administration with or without thickening of the skin (welting).
-                    </Typography>
-                    <Typography variant="body1" sx={{ lineHeight: 1.6, mt: 2, fontWeight: 600, color: 'white' }}>
-                      More serious side effects are possible with use. Talk to your doctor about rare but serious side effects.
-                    </Typography>
-                  </AccordionDetails>
-                </Accordion>
-                
-                <Box sx={{ mt: 3, p: 2, backgroundColor: '#2C3E50', borderRadius: 1 }}>
-                  <Typography variant="body1" sx={{ color: '#877449', fontWeight: 600, textAlign: 'center' }}>
-                    Let your doctor know if you take birth control pills or are having a surgery or other procedure involving anaesthesia.
-                  </Typography>
-                </Box>
+            {loading ? (
+              <Box sx={{ textAlign: 'center', py: 6 }}>
+                <CircularProgress sx={{ color: '#5B9BB5' }} />
               </Box>
-            )}
-
-            {/* Semaglutide Tab Content */}
-            {activeTab === 1 && (
-              <Box>
-<Accordion
-                  defaultExpanded={false}
-                  expanded={expandedPanel === 'semaglutide-what'}
-                  onChange={handleAccordionChange('semaglutide-what')}
-                  sx={{ 
-                    backgroundColor: '#36454F',
-                    color: 'white',
-                    '&:before': { display: 'none' },
-                    '&.Mui-expanded': { margin: '0' }
+            ) : (
+              <>
+                <Typography
+                  variant="body1"
+                  component="div"
+                  sx={{
+                    color: '#2C3E50',
+                    lineHeight: 1.75,
+                    mb: 4,
+                    maxWidth: 900,
+                    mx: 'auto',
+                    textAlign: 'left',
                   }}
                 >
-                  <AccordionSummary
-                    expandIcon={<ExpandMore sx={{ color: '#877449' }} />}
-                    aria-controls="semaglutide-what-content"
-                    id="semaglutide-what-header"
-                    sx={{ 
-                      backgroundColor: '#36454F',
-                      color: 'white',
-                      '&:hover': { backgroundColor: '#2C3E50' }
-                    }}
-                  >
-                    <Typography variant="h6" sx={{ fontWeight: 600, color: '#877449' }}>
-                      What is Semaglutide?
+                  {(content?.introParagraphs || []).map((p, idx) => (
+                    <Typography
+                      key={`intro-${idx}`}
+                      component="p"
+                      variant="body1"
+                      sx={{ color: '#2C3E50', mb: 2 }}
+                    >
+                      {p}
                     </Typography>
-                  </AccordionSummary>
-                  <AccordionDetails sx={{ backgroundColor: '#36454F', color: 'white' }}>
-                    <Typography variant="body1" sx={{ lineHeight: 1.6, color: 'white' }}>
-                    Semaglutide is a human-based glucagon-like peptide-1 receptor agonist (GLP1- RA) prescribed as an adjunct to a reduced-calorie diet and increased physical activity for chronic weight management in adults with an initial body mass index (BMI) that is considered outside a healthy range.
+                  ))}
+                  {content?.note ? (
+                    <Typography
+                      component="p"
+                      variant="body1"
+                      sx={{ color: '#5A6A7A', fontSize: '0.9rem' }}
+                    >
+                      <strong style={{ color: '#5B9BB5' }}>Note:</strong> {content.note}
                     </Typography>
-                  </AccordionDetails>
-                </Accordion>
+                  ) : null}
+                </Typography>
 
-                <Accordion
-                  expanded={expandedPanel === 'semaglutide-how-works'}
-                  onChange={handleAccordionChange('semaglutide-how-works')}
-                  sx={{ 
-                    backgroundColor: '#36454F',
-                    color: 'white',
-                    '&:before': { display: 'none' },
-                    '&.Mui-expanded': { margin: '0' }
-                  }}
-                >
-                  <AccordionSummary
-                    expandIcon={<ExpandMore sx={{ color: '#877449' }} />}
-                    aria-controls="semaglutide-how-works-content"
-                    id="semaglutide-how-works-header"
-                    sx={{ 
-                      backgroundColor: '#36454F',
-                      color: 'white',
-                      '&:hover': { backgroundColor: '#2C3E50' }
-                    }}
-                  >
-                    <Typography variant="h6" sx={{ fontWeight: 600, color: '#877449' }}>
-                      How does Semaglutide Work?
-                    </Typography>
-                  </AccordionSummary>
-                  <AccordionDetails sx={{ backgroundColor: '#36454F', color: 'white' }}>
-                    <Typography variant="body1" sx={{ lineHeight: 1.6, color: 'white' }}>
-                    Semaglutide works by slowing gastric emptying time and stimulating the satiety center in the brain to reduce hunger and appetite.
-                    </Typography>
-                  </AccordionDetails>
-                </Accordion>
+                {tabs.length > 0 && (
+                  <Box sx={{ maxWidth: 800, mx: 'auto', mb: 4 }}>
+                    <Tabs
+                      value={Math.min(activeTab, tabs.length - 1)}
+                      onChange={handleTabChange}
+                      variant="scrollable"
+                      scrollButtons="auto"
+                      allowScrollButtonsMobile
+                      sx={{
+                        '& .MuiTabs-flexContainer': {
+                          justifyContent: { sm: 'center' },
+                        },
+                        '& .MuiTabs-indicator': {
+                          backgroundColor: '#5B9BB5',
+                        },
+                        '& .MuiTab-root': {
+                          color: '#5B9BB5',
+                          fontWeight: 600,
+                          '&.Mui-selected': {
+                            color: '#5B9BB5',
+                          },
+                        },
+                      }}
+                    >
+                      {tabs.map((tab) => (
+                        <Tab key={tab.id} label={tab.label} sx={{ textTransform: 'none' }} />
+                      ))}
+                    </Tabs>
+                  </Box>
+                )}
 
-                <Accordion
-                  expanded={expandedPanel === 'semaglutide-how-take'}
-                  onChange={handleAccordionChange('semaglutide-how-take')}
-                  sx={{ 
-                    backgroundColor: '#36454F',
-                    color: 'white',
-                    '&:before': { display: 'none' },
-                    '&.Mui-expanded': { margin: '0' }
-                  }}
-                >
-                  <AccordionSummary
-                    expandIcon={<ExpandMore sx={{ color: '#877449' }} />}
-                    aria-controls="semaglutide-how-take-content"
-                    id="semaglutide-how-take-header"
-                    sx={{ 
-                      backgroundColor: '#36454F',
-                      color: 'white',
-                      '&:hover': { backgroundColor: '#2C3E50' }
-                    }}
-                  >
-                    <Typography variant="h6" sx={{ fontWeight: 600, color: '#877449' }}>
-                      How Do I Take Semaglutide?
-                    </Typography>
-                  </AccordionSummary>
-                  <AccordionDetails sx={{ backgroundColor: '#36454F', color: 'white' }}>
-                    <Typography variant="body1" sx={{ lineHeight: 1.6, color: 'white' }}>
-                    Semaglutide is injected under the skin 1 time each week at any time of the day. It may be injected under the skin of the abdomen, thigh or back of the arm. You should alternate the injection site with each injection
-                    </Typography>
-                  </AccordionDetails>
-                </Accordion>
+                <Box sx={{ maxWidth: 800, mx: 'auto' }}>
+                  {active?.items?.map((item) => (
+                    <Accordion
+                      key={item.id}
+                      expanded={expandedPanel === item.id}
+                      onChange={handleAccordionChange(item.id)}
+                      sx={accordionSx}
+                    >
+                      <AccordionSummary
+                        expandIcon={<ExpandMore sx={{ color: '#ffffff' }} />}
+                        aria-controls={`${item.id}-content`}
+                        id={`${item.id}-header`}
+                        sx={summarySx}
+                      >
+                        <Typography variant="h6" sx={{ fontWeight: 600, color: '#ffffff' }}>
+                          {item.question}
+                        </Typography>
+                      </AccordionSummary>
+                      <AccordionDetails sx={{ backgroundColor: '#5B9BB5', color: 'white' }}>
+                        {String(item.answer || '')
+                          .split(/\n\s*\n/)
+                          .map((para) => para.trim())
+                          .filter(Boolean)
+                          .map((para, i) => (
+                            <Typography
+                              key={`${item.id}-p-${i}`}
+                              variant="body1"
+                              sx={{
+                                lineHeight: 1.6,
+                                color: 'white',
+                                mt: i === 0 ? 0 : 2,
+                                fontWeight:
+                                  i ===
+                                    String(item.answer || '')
+                                      .split(/\n\s*\n/)
+                                      .filter((p) => p.trim()).length -
+                                      1 &&
+                                  /serious side effects/i.test(para)
+                                    ? 600
+                                    : 400,
+                              }}
+                            >
+                              {para}
+                            </Typography>
+                          ))}
+                      </AccordionDetails>
+                    </Accordion>
+                  ))}
 
-                <Accordion
-                  defaultExpanded={false}
-                  expanded={expandedPanel === 'semaglutide-weight-loss'}
-                  onChange={handleAccordionChange('semaglutide-weight-loss')}
-                  sx={{ 
-                    backgroundColor: '#36454F',
-                    color: 'white',
-                    '&:before': { display: 'none' },
-                    '&.Mui-expanded': { margin: '0' }
-                  }}
-                >
-                  <AccordionSummary
-                    expandIcon={<ExpandMore sx={{ color: '#877449' }} />}
-                    aria-controls="semaglutide-weight-loss-content"
-                    id="semaglutide-weight-loss-header"
-                    sx={{ 
-                      backgroundColor: '#36454F',
-                      color: 'white',
-                      '&:hover': { backgroundColor: '#2C3E50' }
-                    }}
-                  >
-                    <Typography variant="h6" sx={{ fontWeight: 600, color: '#877449' }}>
-                      How much weight can I lose while taking Semaglutide?
-                    </Typography>
-                  </AccordionSummary>
-                  <AccordionDetails sx={{ backgroundColor: '#36454F', color: 'white' }}>
-                    <Typography variant="body1" sx={{ lineHeight: 1.6, color: 'white' }}>
-                    Individual results vary. In studies, adults taking Semaglutide lost up to 20% of their body weight.
-                    </Typography>
-                  </AccordionDetails>
-                </Accordion>
-
-                <Accordion
-                  defaultExpanded={false}
-                  expanded={expandedPanel === 'semaglutide-side-effects'}
-                  onChange={handleAccordionChange('semaglutide-side-effects')}
-                  sx={{ 
-                    backgroundColor: '#36454F',
-                    color: 'white',
-                    '&:before': { display: 'none' },
-                    '&.Mui-expanded': { margin: '0' }
-                  }}
-                >
-                  <AccordionSummary
-                    expandIcon={<ExpandMore sx={{ color: '#877449' }} />}
-                    aria-controls="semaglutide-side-effects-content"
-                    id="semaglutide-side-effects-header"
-                    sx={{ 
-                      backgroundColor: '#36454F',
-                      color: 'white',
-                      '&:hover': { backgroundColor: '#2C3E50' }
-                    }}
-                  >
-                    <Typography variant="h6" sx={{ fontWeight: 600, color: '#877449' }}>
-                      What are the possible side effects of taking Semaglutide?
-                    </Typography>
-                  </AccordionSummary>
-                  <AccordionDetails sx={{ backgroundColor: '#36454F', color: 'white' }}>
-                    <Typography variant="body1" sx={{ lineHeight: 1.6, color: 'white' }}>
-                      The most common side effects include nausea, diarrhea, vomiting, constipation, abdominal pain, headache, fatigue, dyspepsia, dizziness, abdominal distension, belching, hypoglycemia, flatulence, gastroenteritis, and gastroesophageal reflux disease.
-                    </Typography>
-                    <Typography variant="body1" sx={{ lineHeight: 1.6, mt: 2, color: 'white' }}>
-                      You may also experience common injection site reactions characterized by itching, burning at site of administration with or without thickening of the skin(welting).
-                    </Typography>
-                    <Typography variant="body1" sx={{ lineHeight: 1.6, mt: 2, fontWeight: 600, color: 'white' }}>
-                      More serious side effects are possible with use. Talk to your doctor about possible serious side effects.
-                    </Typography>
-                  </AccordionDetails>
-                </Accordion>
-                
-                <Box sx={{ mt: 3, p: 2, backgroundColor: '#2C3E50', borderRadius: 1 }}>
-                  <Typography variant="body1" sx={{ color: '#877449', fontWeight: 600, textAlign: 'center' }}>
-                    Let your doctor know if you take birth control pills or are having a surgery or other procedure involving anaesthesia. Let your doctor know if you are pregnant or breastfeeding.
-                  </Typography>
+                  {active?.footerNote ? (
+                    <Box sx={{ mt: 3, p: 2, backgroundColor: '#EBF4F8', borderRadius: 1 }}>
+                      <Typography
+                        variant="body1"
+                        sx={{ color: '#5B9BB5', fontWeight: 600, textAlign: 'center' }}
+                      >
+                        {active.footerNote}
+                      </Typography>
+                    </Box>
+                  ) : null}
                 </Box>
-              </Box>
+              </>
             )}
-
-            </Box>
           </Card>
         </Container>
       </Box>

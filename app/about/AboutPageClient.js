@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { useState } from 'react';
 import Script from 'next/script';
@@ -16,7 +17,7 @@ import {
   Tab,
   Button,
 } from '@mui/material';
-import { Login, Instagram, LinkedIn, Facebook } from '@mui/icons-material';
+import { Login, Instagram, LinkedIn, Facebook, ArrowForward } from '@mui/icons-material';
 
 const RICHIE_B_AUDIO_BASE = 'Audio from kadria';
 const RICHIE_B_AUDIO_MP3 = `/media/${encodeURIComponent(`${RICHIE_B_AUDIO_BASE}.mp3`)}`;
@@ -56,9 +57,9 @@ export default function AboutPageClient() {
         </>
       )}
       <SEO
-        title="About Us - Doctor-Guided Care"
-        description="Meet Dr. Kadria Fairclough. Medical weight loss Jamaica with doctor-guided care. Svelte by LuKaria offers GLP-1 weight loss, Ozempic, Mounjaro and Tirzepatide through virtual consultations."
-        keywords="Dr. Kadria Fairclough, medical weight loss Jamaica, doctor-guided care, GLP-1 weight loss, weight loss doctor Jamaica, virtual clinic Jamaica, obesity management, Ozempic, Mounjaro, Tirzepatide"
+        title="About Us - Doctor-Guided Mental Health Care"
+        description="Meet Dr. Kadria Fairclough. Serenity by LuKaria offers physician-guided virtual mental health care across Jamaica—compassionate support for mood, anxiety, and related concerns."
+        keywords="Dr. Kadria Fairclough, mental health Jamaica, doctor-guided mental health, virtual mental health Jamaica, depression anxiety care Jamaica, telehealth Jamaica"
         canonical="https://www.lukariagroup.com/about"
       />
       <PublicTopMenu currentPath="/about" />
@@ -71,13 +72,13 @@ export default function AboutPageClient() {
           left: 0,
           right: 0,
           height: 64,
-          backgroundColor: '#000000',
+          backgroundColor: '#ffffff',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           px: 3,
           zIndex: 1000,
-          borderBottom: '1px solid rgba(255,255,255,0.1)'
+          borderBottom: '1px solid rgba(91, 155, 181, 0.2)'
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
@@ -94,10 +95,10 @@ export default function AboutPageClient() {
               display: { xs: 'none', sm: 'block' }
             }}
           />
-          <Typography variant="h5" component="span" className="Svelte_logo">
-            Svelte
+          <Typography variant="h5" component="span" className="Serenity_logo">
+            Serenity
           </Typography>
-          <Typography variant="body1" component="span" className="svelte_post_script">
+          <Typography variant="body1" component="span" className="serenity_post_script">
             by LuKaria
           </Typography>
         </Box>
@@ -113,14 +114,14 @@ export default function AboutPageClient() {
                 gap: 1,
                 px: 2,
                 py: 1,
-                backgroundColor: '#36454F',
-                color: '#877449',
+                backgroundColor: '#5B9BB5',
+                color: '#ffffff',
                 borderRadius: 1,
                 cursor: 'pointer',
                 textTransform: 'none',
                 minWidth: { xs: 'auto', sm: '64px' },
                 '&:hover': {
-                  backgroundColor: '#2C3E50',
+                  backgroundColor: '#3D7A94',
                 }
               }}
             >
@@ -136,15 +137,23 @@ export default function AboutPageClient() {
       {/* Main Content */}
       <Container maxWidth="lg" sx={{ mt: 18, mb: 6 }}>
         <Box sx={{ textAlign: 'center', mb: 4 }}>
-          <Typography component="h1" variant="h3" gutterBottom sx={{ color: '#877449', fontFamily: 'sans-serif' }}>
-            About Svelte by LuKaria
+          <Typography component="h1" variant="h3" gutterBottom sx={{ color: '#5B9BB5', fontFamily: 'sans-serif' }}>
+            About Serenity by LuKaria
           </Typography>
+          <Button
+            component={Link}
+            href="/about/doctors"
+            endIcon={<ArrowForward />}
+            sx={{ textTransform: 'none', color: '#3D7A94', fontWeight: 600 }}
+          >
+            Our Doctors
+          </Button>
         </Box>
 
         <Grid container spacing={3}>
           {/* Tabs - Desktop (Left Side) */}
           <Grid item xs={12} md={3} sx={{ display: { xs: 'none', md: 'block' } }}>
-            <Paper elevation={2} sx={{ backgroundColor: '#1a1a1a', position: 'sticky', top: 120, height: 'fit-content' }}>
+            <Paper elevation={2} sx={{ backgroundColor: '#F5FAFC', position: 'sticky', top: 120, height: 'fit-content' }}>
               <Tabs
                 orientation="vertical"
                 value={activeTab}
@@ -152,19 +161,19 @@ export default function AboutPageClient() {
                 sx={{
                   minHeight: 'auto',
                   '& .MuiTab-root': {
-                    color: '#877449',
+                    color: '#5B9BB5',
                     alignItems: 'flex-start',
                     textAlign: 'left',
                     py: 2,
                     px: 2,
                     minHeight: 'auto',
                     '&.Mui-selected': {
-                      color: '#B8941F',
-                      backgroundColor: '#2C3E50',
+                      color: '#3D7A94',
+                      backgroundColor: '#EBF4F8',
                     },
                   },
                   '& .MuiTabs-indicator': {
-                    backgroundColor: '#877449',
+                    backgroundColor: '#5B9BB5',
                     width: 3,
                   },
                 }}
@@ -180,7 +189,7 @@ export default function AboutPageClient() {
 
           {/* Tabs - Mobile (Top) */}
           <Grid item xs={12} sx={{ display: { xs: 'block', md: 'none' } }}>
-            <Paper elevation={2} sx={{ backgroundColor: '#1a1a1a' }}>
+            <Paper elevation={2} sx={{ backgroundColor: '#F5FAFC' }}>
               <Tabs
                 value={activeTab}
                 onChange={handleTabChange}
@@ -188,13 +197,13 @@ export default function AboutPageClient() {
                 scrollButtons="auto"
                 sx={{
                   '& .MuiTab-root': {
-                    color: '#877449',
+                    color: '#5B9BB5',
                     '&.Mui-selected': {
-                      color: '#B8941F',
+                      color: '#3D7A94',
                     },
                   },
                   '& .MuiTabs-indicator': {
-                    backgroundColor: '#877449',
+                    backgroundColor: '#5B9BB5',
                   },
                 }}
               >
@@ -209,13 +218,13 @@ export default function AboutPageClient() {
 
           {/* Tab Content */}
           <Grid item xs={12} md={9}>
-            <Paper elevation={2} sx={{ p: 4, backgroundColor: '#1a1a1a', minHeight: 400 }}>
+            <Paper elevation={2} sx={{ p: 4, backgroundColor: '#F5FAFC', minHeight: 400 }}>
               {activeTab === 0 && (
                 <Box>
-                  <Typography variant="h4" gutterBottom sx={{ color: '#877449', fontWeight: '600' }}>
+                  <Typography variant="h4" gutterBottom sx={{ color: '#5B9BB5', fontWeight: '600' }}>
                     Meet Dr. Kadria Fairclough
                   </Typography>
-                  <Divider sx={{ mb: 3, borderColor: '#877449' }} />
+                  <Divider sx={{ mb: 3, borderColor: '#5B9BB5' }} />
                   <Box sx={{ display: 'flex', gap: 3, flexDirection: { xs: 'column', md: 'row' }, alignItems: { xs: 'center', md: 'flex-start' } }}>
                     <Box
                       sx={{
@@ -242,7 +251,7 @@ export default function AboutPageClient() {
                           objectFit: 'cover',
                         }}
                       />
-                      <Typography variant="caption" sx={{ color: '#877449', opacity: 0.95, textAlign: 'center', lineHeight: 1.5, px: 0.5 }}>
+                      <Typography variant="caption" sx={{ color: '#5B9BB5', opacity: 0.95, textAlign: 'center', lineHeight: 1.5, px: 0.5 }}>
                         Follow Dr. Fairclough on social media, and listen or watch selected interviews and appearances below.
                       </Typography>
                       <Box sx={{ display: 'flex', gap: 1.5, justifyContent: 'center' }}>
@@ -252,7 +261,7 @@ export default function AboutPageClient() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label="Dr. Kadria Fairclough Instagram profile"
-                          sx={{ color: '#877449', display: 'inline-flex', '&:hover': { color: '#B8941F' } }}
+                          sx={{ color: '#5B9BB5', display: 'inline-flex', '&:hover': { color: '#3D7A94' } }}
                         >
                           <Instagram />
                         </Box>
@@ -262,13 +271,13 @@ export default function AboutPageClient() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label="Dr. Kadria Fairclough LinkedIn profile"
-                          sx={{ color: '#877449', display: 'inline-flex', '&:hover': { color: '#B8941F' } }}
+                          sx={{ color: '#5B9BB5', display: 'inline-flex', '&:hover': { color: '#3D7A94' } }}
                         >
                           <LinkedIn />
                         </Box>
                       </Box>
                       <Box sx={{ width: '100%', mt: 0.5 }}>
-                        <Typography variant="caption" component="p" sx={{ color: '#877449', mb: 1, lineHeight: 1.5, textAlign: 'center' }}>
+                        <Typography variant="caption" component="p" sx={{ color: '#5B9BB5', mb: 1, lineHeight: 1.5, textAlign: 'center' }}>
                           Hear Dr. Fairclough on the Richie B Morning Show (December 20, 2024).
                         </Typography>
                         <Box
@@ -291,12 +300,12 @@ export default function AboutPageClient() {
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: 1,
-                          color: '#877449',
+                          color: '#5B9BB5',
                           textDecoration: 'none',
                           typography: 'caption',
                           textAlign: 'left',
                           lineHeight: 1.5,
-                          '&:hover': { color: '#B8941F', textDecoration: 'underline' },
+                          '&:hover': { color: '#3D7A94', textDecoration: 'underline' },
                         }}
                         aria-label="Watch Dr. Fairclough speaking for Massy Pharmaceuticals Jamaica on Facebook"
                       >
@@ -305,31 +314,31 @@ export default function AboutPageClient() {
                       </Box>
                     </Box>
                     <Box sx={{ flex: 1, minWidth: 0 }}>
-                       <Typography variant="body1" sx={{ color: '#877449', lineHeight: 1.8, mb: 2 }}>
-                         Dr. Kadria Fairclough is a Jamaican physician, mother, and advocate for healthier living who understands firsthand the challenges many individuals face with weight management and metabolic health. Born and raised right here in Jamaica, she has witnessed the impact of obesity, diabetes, hypertension, and other metabolic conditions not only among her patients, but within her own family as well.
+                       <Typography variant="body1" sx={{ color: '#5B9BB5', lineHeight: 1.8, mb: 2 }}>
+                         Dr. Kadria Fairclough is a Jamaican physician, mother, and advocate for mental wellbeing who understands firsthand the challenges many people face with depression, anxiety, and related concerns. Born and raised right here in Jamaica, she has seen how untreated mental health conditions affect not only her patients, but families and communities across the island.
                        </Typography>
-                       <Typography variant="body1" sx={{ color: '#877449', lineHeight: 1.8, mb: 2 }}>
-                         Family has always been at the centre of Dr. Fairclough's life. As a mother to a son, she understands the importance of being healthy enough to fully participate in life's most meaningful moments. She does not take that role for granted and is passionate about helping others improve their health so they can enjoy more quality time with the people they love.
+                       <Typography variant="body1" sx={{ color: '#5B9BB5', lineHeight: 1.8, mb: 2 }}>
+                         Family has always been at the centre of Dr. Fairclough's life. As a mother to a son, she understands the importance of being well enough—emotionally and mentally—to fully participate in life's most meaningful moments. She does not take that role for granted and is passionate about helping others find stability and hope so they can enjoy more quality time with the people they love.
                        </Typography>
-                       <Typography variant="body1" sx={{ color: '#877449', lineHeight: 1.8, mb: 2 }}>
-                         This personal connection to metabolic health inspired Dr. Fairclough to establish Svelte by LuKaria, a medical weight management practice dedicated to helping patients achieve sustainable weight loss, improve metabolic health, and transform their body composition through evidence-based care. Her goal extends beyond helping patients lose weight; she is committed to helping them build healthier bodies, reduce their risk of chronic disease, increase longevity, and regain confidence in themselves.
+                       <Typography variant="body1" sx={{ color: '#5B9BB5', lineHeight: 1.8, mb: 2 }}>
+                         This commitment to compassionate care inspired Dr. Fairclough to establish Serenity by LuKaria, a physician-guided virtual mental health practice dedicated to supporting patients with depression, anxiety, bipolar disorder, schizophrenia-related concerns, and suicide prevention education. Her goal extends beyond symptom relief; she is committed to helping people rebuild confidence, strengthen coping skills, and reconnect with the lives they want to live.
                        </Typography>
-                       <Typography variant="body1" sx={{ color: '#877449', lineHeight: 1.8, mb: 2 }}>
-                         Dr. Fairclough believes that every patient deserves compassionate, individualized care free from judgment or stigma. She is deeply committed to patient education and informed decision-making, empowering patients with the knowledge and tools they need to make lasting changes to their health.
+                       <Typography variant="body1" sx={{ color: '#5B9BB5', lineHeight: 1.8, mb: 2 }}>
+                         Dr. Fairclough believes that every patient deserves compassionate, individualized care free from judgment or stigma. She is deeply committed to patient education and informed decision-making, empowering people with the knowledge and support they need for lasting mental wellbeing. If you or someone you love is in immediate danger, call Jamaica's emergency services at 119.
                        </Typography>
-                       <Typography variant="body1" sx={{ color: '#877449', lineHeight: 1.8, mb: 2 }}>
-                         With years of Canadian telehealth experience and credentials including MBBS and LMCC, Dr. Fairclough provides Jamaica-focused virtual care through medically supervised treatment plans and ongoing support tailored to each patient's unique needs and goals.
+                       <Typography variant="body1" sx={{ color: '#5B9BB5', lineHeight: 1.8, mb: 2 }}>
+                         With years of Canadian telehealth experience and credentials including MBBS and LMCC, Dr. Fairclough provides Jamaica-focused virtual mental health care through physician-guided treatment plans and ongoing support tailored to each patient's unique needs and goals.
                        </Typography>
-                       <Typography variant="body1" sx={{ color: '#877449', lineHeight: 1.8 }}>
-                         Through Svelte by LuKaria, Dr. Fairclough is helping Jamaicans take control of their health, improve their metabolic wellness, and create a future where they can live longer, healthier, and more fulfilling lives with their families.
+                       <Typography variant="body1" sx={{ color: '#5B9BB5', lineHeight: 1.8 }}>
+                         Through Serenity by LuKaria, Dr. Fairclough is helping Jamaicans access confidential mental health support and create a future where they can live fuller, healthier, and more fulfilling lives with their families.
                        </Typography>
                     </Box>
                   </Box>
                   <Box sx={{ mt: 4 }}>
-                    <Typography variant="h5" gutterBottom sx={{ color: '#877449', fontWeight: '600' }}>
+                    <Typography variant="h5" gutterBottom sx={{ color: '#5B9BB5', fontWeight: '600' }}>
                       Qualifications
                     </Typography>
-                    <Divider sx={{ mb: 3, borderColor: '#877449' }} />
+                    <Divider sx={{ mb: 3, borderColor: '#5B9BB5' }} />
                     <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, justifyContent: 'center' }}>
 
                       {/* 1 — MBBS, UWI (tallest — portrait) */}
@@ -340,13 +349,13 @@ export default function AboutPageClient() {
                           alt="MBBS, Bachelor of Medicine and Bachelor of Surgery — University of the West Indies"
                           sx={{ width: '100%', height: 'auto', borderRadius: 2, boxShadow: '0 2px 8px rgba(0,0,0,0.4)' }}
                         />
-                        <Typography variant="caption" sx={{ color: '#877449', mt: 1, textAlign: 'center', fontWeight: 600 }}>
+                        <Typography variant="caption" sx={{ color: '#5B9BB5', mt: 1, textAlign: 'center', fontWeight: 600 }}>
                           MBBS — Bachelor of Medicine &amp; Surgery
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#877449', opacity: 0.7, textAlign: 'center' }}>
+                        <Typography variant="caption" sx={{ color: '#5B9BB5', opacity: 0.7, textAlign: 'center' }}>
                           University of the West Indies
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#877449', opacity: 0.55, textAlign: 'center' }}>
+                        <Typography variant="caption" sx={{ color: '#5B9BB5', opacity: 0.55, textAlign: 'center' }}>
                           Issued: July 2007
                         </Typography>
                       </Box>
@@ -359,13 +368,13 @@ export default function AboutPageClient() {
                           alt="Medical Council of Jamaica — Annual Practising Certificate 2026"
                           sx={{ width: '100%', height: 'auto', borderRadius: 2, boxShadow: '0 2px 8px rgba(0,0,0,0.4)' }}
                         />
-                        <Typography variant="caption" sx={{ color: '#877449', mt: 1, textAlign: 'center', fontWeight: 600 }}>
+                        <Typography variant="caption" sx={{ color: '#5B9BB5', mt: 1, textAlign: 'center', fontWeight: 600 }}>
                           Annual Practising Certificate
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#877449', opacity: 0.7, textAlign: 'center' }}>
+                        <Typography variant="caption" sx={{ color: '#5B9BB5', opacity: 0.7, textAlign: 'center' }}>
                           Medical Council of Jamaica
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#877449', opacity: 0.55, textAlign: 'center' }}>
+                        <Typography variant="caption" sx={{ color: '#5B9BB5', opacity: 0.55, textAlign: 'center' }}>
                           Valid: Jan 2026 – Dec 2026
                         </Typography>
                       </Box>
@@ -378,13 +387,13 @@ export default function AboutPageClient() {
                           alt="Metabolic Health Essentials Course — Vively Health, 2024"
                           sx={{ width: '100%', height: 'auto', borderRadius: 2, boxShadow: '0 2px 8px rgba(0,0,0,0.4)' }}
                         />
-                        <Typography variant="caption" sx={{ color: '#877449', mt: 1, textAlign: 'center', fontWeight: 600 }}>
+                        <Typography variant="caption" sx={{ color: '#5B9BB5', mt: 1, textAlign: 'center', fontWeight: 600 }}>
                           Metabolic Health Essentials
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#877449', opacity: 0.7, textAlign: 'center' }}>
+                        <Typography variant="caption" sx={{ color: '#5B9BB5', opacity: 0.7, textAlign: 'center' }}>
                           Vively Health (12-hour course)
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#877449', opacity: 0.55, textAlign: 'center' }}>
+                        <Typography variant="caption" sx={{ color: '#5B9BB5', opacity: 0.55, textAlign: 'center' }}>
                           Issued: 2024
                         </Typography>
                       </Box>
@@ -397,13 +406,13 @@ export default function AboutPageClient() {
                           alt="LMCC — Licentiate of the Medical Council of Canada, 2022"
                           sx={{ width: '100%', height: 'auto', borderRadius: 2, boxShadow: '0 2px 8px rgba(0,0,0,0.4)' }}
                         />
-                        <Typography variant="caption" sx={{ color: '#877449', mt: 1, textAlign: 'center', fontWeight: 600 }}>
+                        <Typography variant="caption" sx={{ color: '#5B9BB5', mt: 1, textAlign: 'center', fontWeight: 600 }}>
                           LMCC — Licentiate of the Medical Council of Canada
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#877449', opacity: 0.7, textAlign: 'center' }}>
+                        <Typography variant="caption" sx={{ color: '#5B9BB5', opacity: 0.7, textAlign: 'center' }}>
                           Medical Council of Canada
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#877449', opacity: 0.55, textAlign: 'center' }}>
+                        <Typography variant="caption" sx={{ color: '#5B9BB5', opacity: 0.55, textAlign: 'center' }}>
                           Issued: February 2022
                         </Typography>
                       </Box>
@@ -416,13 +425,13 @@ export default function AboutPageClient() {
                           alt="Combined Foundation & Advanced Botox and Dermal Filler Course — Derma Institute, 2025"
                           sx={{ width: '100%', height: 'auto', borderRadius: 2, boxShadow: '0 2px 8px rgba(0,0,0,0.4)' }}
                         />
-                        <Typography variant="caption" sx={{ color: '#877449', mt: 1, textAlign: 'center', fontWeight: 600 }}>
+                        <Typography variant="caption" sx={{ color: '#5B9BB5', mt: 1, textAlign: 'center', fontWeight: 600 }}>
                           Foundation &amp; Advanced Botox &amp; Dermal Filler
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#877449', opacity: 0.7, textAlign: 'center' }}>
+                        <Typography variant="caption" sx={{ color: '#5B9BB5', opacity: 0.7, textAlign: 'center' }}>
                           Derma Institute — 24 CPD Points
                         </Typography>
-                        <Typography variant="caption" sx={{ color: '#877449', opacity: 0.55, textAlign: 'center' }}>
+                        <Typography variant="caption" sx={{ color: '#5B9BB5', opacity: 0.55, textAlign: 'center' }}>
                           Issued: 20 July 2025
                         </Typography>
                       </Box>
@@ -434,45 +443,45 @@ export default function AboutPageClient() {
 
               {activeTab === 1 && (
                 <Box>
-                  <Typography variant="h4" gutterBottom sx={{ color: '#877449', fontWeight: '600' }}>
+                  <Typography variant="h4" gutterBottom sx={{ color: '#5B9BB5', fontWeight: '600' }}>
                     MISSION
                   </Typography>
-                  <Divider sx={{ mb: 3, borderColor: '#877449' }} />
-                  <Typography variant="body1" sx={{ color: '#877449', lineHeight: 1.8 }}>
-                    Svelte by LuKaria is a modern, virtual medical weight loss clinic dedicated to helping you become the healthiest version of yourself. We specialize in safe, clinically-proven weight loss using GLP-1 medications, delivered through a convenient, accessible online platform—so you can take control of your health on your terms.
+                  <Divider sx={{ mb: 3, borderColor: '#5B9BB5' }} />
+                  <Typography variant="body1" sx={{ color: '#5B9BB5', lineHeight: 1.8 }}>
+                    Serenity by LuKaria is a modern, virtual mental health clinic dedicated to helping you feel steadier, safer, and more like yourself. We offer physician-guided care for depression, anxiety, bipolar disorder, schizophrenia-related concerns, and suicide prevention education—delivered through a convenient, confidential online platform so you can seek support on your terms.
                   </Typography>
                 </Box>
               )}
 
               {activeTab === 2 && (
                 <Box>
-                  <Typography variant="h4" gutterBottom sx={{ color: '#877449', fontWeight: '600' }}>
+                  <Typography variant="h4" gutterBottom sx={{ color: '#5B9BB5', fontWeight: '600' }}>
                     Our Vision
                   </Typography>
-                  <Divider sx={{ mb: 3, borderColor: '#877449' }} />
-                  <Typography variant="body1" sx={{ color: '#877449', lineHeight: 1.8 }}>
-                    At Svelte by LuKaria, we believe that everyone deserves the opportunity to live a healthier, more vibrant life. Excess weight is more than just a number—it's a major risk factor for chronic illnesses such as diabetes, heart disease, and joint disorders. Our mission is to reduce those risks by making sustainable, medically supervised weight loss simple, personalized, and accessible—no matter where you are.
+                  <Divider sx={{ mb: 3, borderColor: '#5B9BB5' }} />
+                  <Typography variant="body1" sx={{ color: '#5B9BB5', lineHeight: 1.8 }}>
+                    At Serenity by LuKaria, we believe that everyone deserves the opportunity to live with greater peace of mind. Mental health challenges can affect relationships, work, and everyday wellbeing—and no one should face them alone. Our vision is to make compassionate, physician-guided virtual mental health care simple, personalized, and accessible across Jamaica—no matter where you are.
                   </Typography>
                 </Box>
               )}
 
               {activeTab === 3 && (
                 <Box>
-                  <Typography variant="h4" gutterBottom sx={{ color: '#877449', fontWeight: '600' }}>
+                  <Typography variant="h4" gutterBottom sx={{ color: '#5B9BB5', fontWeight: '600' }}>
                     Our Approach
                   </Typography>
-                  <Divider sx={{ mb: 3, borderColor: '#877449' }} />
-                  <Typography variant="body1" sx={{ color: '#877449', lineHeight: 1.8, mb: 2 }}>
-                    We combine evidence-based medicine with cutting-edge telehealth technology to deliver weight loss solutions that fit into your life. Using GLP-1 medications—proven to support appetite control and metabolic health—our team creates individualized treatment plans designed to help you shed weight safely and effectively, with ongoing support every step of the way.
+                  <Divider sx={{ mb: 3, borderColor: '#5B9BB5' }} />
+                  <Typography variant="body1" sx={{ color: '#5B9BB5', lineHeight: 1.8, mb: 2 }}>
+                    We combine evidence-based medicine with telehealth technology to deliver mental health care that fits into your life. Our team creates individualized plans for mood, anxiety, and related concerns—with education, medication when appropriate, and ongoing support every step of the way. In a crisis, please contact emergency services at 119.
                   </Typography>
-                  <Typography variant="body1" sx={{ color: '#877449', lineHeight: 1.8, mb: 2 }}>
+                  <Typography variant="body1" sx={{ color: '#5B9BB5', lineHeight: 1.8, mb: 2 }}>
                     Our virtual model removes the barriers of traditional healthcare, offering you:
                   </Typography>
-                  <Typography variant="body1" component="div" sx={{ color: '#877449', lineHeight: 1.8 }}>
+                  <Typography variant="body1" component="div" sx={{ color: '#5B9BB5', lineHeight: 1.8 }}>
                     <ul>
                       <li>Convenient online consultations</li>
-                      <li>Personalized prescription plans</li>
-                      <li>Continuous medical support and monitoring</li>
+                      <li>Personalized treatment plans</li>
+                      <li>Continuous physician support and follow-up</li>
                       <li>Discreet, home-based care</li>
                     </ul>
                   </Typography>
@@ -481,20 +490,20 @@ export default function AboutPageClient() {
 
               {activeTab === 4 && (
                 <Box>
-                  <Typography variant="h4" gutterBottom sx={{ color: '#877449', fontWeight: '600' }}>
+                  <Typography variant="h4" gutterBottom sx={{ color: '#5B9BB5', fontWeight: '600' }}>
                     Why Choose Us?
                   </Typography>
-                  <Divider sx={{ mb: 3, borderColor: '#877449' }} />
-                  <Typography variant="body1" component="div" sx={{ color: '#877449', lineHeight: 1.8, mb: 3 }}>
+                  <Divider sx={{ mb: 3, borderColor: '#5B9BB5' }} />
+                  <Typography variant="body1" component="div" sx={{ color: '#5B9BB5', lineHeight: 1.8, mb: 3 }}>
                     <ul>
-                      <li>Science-first, patient-centered care</li>
-                      <li>GLP-1 medications tailored to your needs</li>
+                      <li>Science-first, patient-centered mental health care</li>
+                      <li>Support for depression, anxiety, bipolar disorder, and schizophrenia-related concerns</li>
                       <li>Fully virtual, no waiting rooms or long commutes</li>
-                      <li>Support from a physician who truly understands the challenges of weight loss</li>
+                      <li>Care from a physician who understands the challenges of seeking mental health support</li>
                     </ul>
                   </Typography>
-                  <Typography variant="body1" sx={{ color: '#877449', lineHeight: 1.8, fontStyle: 'italic' }}>
-                    At Svelte by LuKaria, we're not just helping you lose weight—we're helping you reclaim your health, your confidence, and your future.
+                  <Typography variant="body1" sx={{ color: '#5B9BB5', lineHeight: 1.8, fontStyle: 'italic' }}>
+                    At Serenity by LuKaria, we're not just treating symptoms—we're helping you reclaim your wellbeing, your confidence, and your future.
                   </Typography>
                 </Box>
               )}

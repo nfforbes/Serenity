@@ -66,7 +66,7 @@ const ConsentFormViewer = ({
               Before and after photographs are important proofs of the success of your program. Many patients who are contemplating whether a weight loss program might be right for them find photographs useful. Images, including before and after photos, may be used for patient education and for advertising.
             </Typography>
             <Typography variant="body2" color="text.secondary" paragraph>
-              Svelte by LuKaria will only use your photographs if you have given permission to do so. Names are not used, and identifying factors are masked when requested. These photos are stored in a secure server in compliance with Jamaica's Data Protection Act. They will be accessed by clinic staff and will not be sold or transferred to any other entity for purposes that have not been agreed to.
+              Serenity by LuKaria will only use your photographs if you have given permission to do so. Names are not used, and identifying factors are masked when requested. These photos are stored in a secure server in compliance with Jamaica's Data Protection Act. They will be accessed by clinic staff and will not be sold or transferred to any other entity for purposes that have not been agreed to.
             </Typography>
           </Box>
         );
@@ -115,6 +115,22 @@ const ConsentFormViewer = ({
               • You are diabetic and/or taking any medications related to lowering your blood sugar levels without speaking with your endocrinologist
               • You have a history of Pancreatitis<br />
               • You are allergic to Semaglutide or any other GLP-1 agonist such as: Adlyxin®, Byeta®, Bydureon®, Rybelsus®,Trulicity®, Victoza®, or Wegovy®<br />
+            </Typography>
+          </Box>
+        );
+
+      case 'custom':
+        return (
+          <Box>
+            <Typography variant="h6" gutterBottom>
+              {formData.name || formData.nameSnapshot || 'Custom Consent Form'}
+            </Typography>
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ whiteSpace: 'pre-wrap' }}
+            >
+              {formData.bodyText || formData.bodyTextSnapshot || ''}
             </Typography>
           </Box>
         );

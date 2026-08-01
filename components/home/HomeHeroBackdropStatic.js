@@ -2,19 +2,19 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import { useBookingUrl, DEFAULT_BOOKING_URL } from '../../hooks/useBookingUrl';
 import styles from './home-static.module.css';
 
 const IMAGES = [
-  '/images/weightloss3_16x9.webp',
-  '/images/weightloss1_16x9.webp',
-  '/images/weightloss2_16x9.webp',
+  '/images/mental-health-slide-1.png',
+  '/images/mental-health-slide-2.png',
+  '/images/mental-health-slide-3.png',
 ];
 
-const CALENDLY_URL = 'https://calendly.com/kadriaf-lukariagroup/30min';
-
-/** Full-viewport opener — background photo carousel, Svelte wordmark + tagline. */
+/** Full-viewport opener — background photo carousel, Serenity wordmark + tagline. */
 export default function HomeHeroBackdropStatic() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const { bookingUrl } = useBookingUrl();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -26,14 +26,14 @@ export default function HomeHeroBackdropStatic() {
   return (
     <section
       className={`${styles.heroBackdrop} home-snap-section`}
-      aria-label="Svelte by LuKaria — weight loss for Jamaica"
+      aria-label="Serenity by LuKaria — mental health care for Jamaica"
     >
       <div className={styles.heroBackdropImgHolder}>
         {IMAGES.map((src, idx) => (
           <Image
             key={src}
             src={src}
-            alt={`Weight loss program slide ${idx + 1}`}
+            alt={`Mental health care slide ${idx + 1}`}
             fill
             priority={idx === 0}
             sizes="100vw"
@@ -62,15 +62,15 @@ export default function HomeHeroBackdropStatic() {
 
       <a
         className={styles.heroBackdropCta}
-        href={CALENDLY_URL}
+        href={bookingUrl || DEFAULT_BOOKING_URL}
         target="_blank"
         rel="noopener noreferrer"
       >
         Free consultation
       </a>
       <div className={styles.heroBackdropContent}>
-        <p className={styles.heroBackdropSvelte}>Svelte</p>
-        <p className={styles.heroBackdropTagline}>Weight loss built for Jamaica</p>
+        <p className={styles.heroBackdropSerenity}>Serenity</p>
+        <p className={styles.heroBackdropTagline}>Mental health care for Jamaica</p>
       </div>
     </section>
   );

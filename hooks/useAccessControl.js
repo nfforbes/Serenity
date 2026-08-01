@@ -4,52 +4,23 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { useAppSelector } from '../store/hooks';
+import { hasAnyRole, rolesFromAuth0User } from '../lib/roles';
 
 /**
  * Access control rules for different pages
  */
 const ACCESS_RULES = {
-  // Basic access - Admin and Patient only
   BASIC_ACCESS: ['Admin', 'Patient'],
-  
-  // Requires consultation - Admin and Patient with consultationOccurred
   CONSULTATION_REQUIRED: ['Admin', 'Patient'],
-  
-  // Admin portal - Admin and Doctor only
   ADMIN_PORTAL: ['Admin', 'Doctor'],
 };
 
-/**
- * Check if user has any of the required groups
- */
-function hasRequiredGroup(userGroups, requiredGroups) {
-  if (!userGroups || !Array.isArray(userGroups)) return false;
-  
-  // Check for exact matches first
-  const exactMatch = requiredGroups.some(group => userGroups.includes(group));
-  if (exactMatch) return true;
-  
-  // Check for case-insensitive matches
-  const caseInsensitiveMatch = requiredGroups.some(requiredGroup => 
-    userGroups.some(userGroup => 
-      userGroup.toLowerCase() === requiredGroup.toLowerCase()
-    )
-  );
-  
-  // Check for partial matches (e.g., "doctor group" contains "doctor")
-  const partialMatch = requiredGroups.some(requiredGroup => 
-    userGroups.some(userGroup => 
-      userGroup.toLowerCase().includes(requiredGroup.toLowerCase())
-    )
-  );
-  
-  
-  return exactMatch || caseInsensitiveMatch || partialMatch;
+function getSessionRoles(user) {
+  return user?.roles || user?.groups || rolesFromAuth0User(user) || [];
 }
 
 /**
  * Hook to protect pages with basic access (Admin and Patient)
- * Used for: Dashboard, Profile, Consent Forms
  */
 export function useBasicAccess() {
   const { user, isLoading } = useUser();
@@ -57,9 +28,7 @@ export function useBasicAccess() {
 
   useEffect(() => {
     if (!isLoading && user) {
-      const userGroups = user.groups || user['https://lukariagroup.com/roles'] || [];
-      
-      if (!hasRequiredGroup(userGroups, ACCESS_RULES.BASIC_ACCESS)) {
+      if (!hasAnyRole(getSessionRoles(user), ACCESS_RULES.BASIC_ACCESS)) {
         router.push('/unauthorized');
       }
     }
@@ -70,8 +39,6 @@ export function useBasicAccess() {
 
 /**
  * Hook to protect pages requiring consultation
- * Used for: Side Effects, Weight Logging, Medication Tracker, Meal Tracker
- * Requires: Admin OR (Patient with consultationOccurred)
  */
 export function useConsultationAccess() {
   const { user, isLoading } = useUser();
@@ -80,20 +47,20 @@ export function useConsultationAccess() {
 
   useEffect(() => {
     if (!isLoading && user) {
-      const userGroups = user.groups || user['https://lukariagroup.com/roles'] || [];
-      
-      // Check multiple sources for consultationOccurred (prefer MongoDB profile)
-      const consultationOccurred = profileState.profile?.user_metadata?.consultationOccurred ||
-                                   user.user_metadata?.consultationOccurred || 
-                                   user['https://lukariagroup.com/user_metadata']?.consultationOccurred ||
-                                   false;
-      
-      const isAdmin = userGroups.includes('Admin');
-      const isPatientWithConsultation = userGroups.includes('Patient') && consultationOccurred;
-      
-      // Admin has full access, Patient needs consultation
+      const userGroups = getSessionRoles(user);
+
+      const consultationOccurred =
+        profileState.profile?.user_metadata?.consultationOccurred ||
+        user.user_metadata?.consultationOccurred ||
+        user['https://lukariagroup.com/user_metadata']?.consultationOccurred ||
+        false;
+
+      const isAdmin = hasAnyRole(userGroups, ['Admin']);
+      const isPatientWithConsultation =
+        hasAnyRole(userGroups, ['Patient']) && consultationOccurred;
+
       if (profileState?.profile && !isAdmin && !isPatientWithConsultation && !consultationOccurred) {
-        if (userGroups.includes('Patient') && !consultationOccurred) {
+        if (hasAnyRole(userGroups, ['Patient']) && !consultationOccurred) {
           router.push('/consultation-required');
         } else {
           router.push('/unauthorized');
@@ -106,9 +73,7 @@ export function useConsultationAccess() {
 }
 
 /**
- * Hook to protect admin portal pages
- * Used for: Administration
- * Requires: Admin or Doctor
+ * Hook to protect User Management / admin portal pages
  */
 export function useAdminAccess() {
   const { user, isLoading } = useUser();
@@ -116,9 +81,7 @@ export function useAdminAccess() {
 
   useEffect(() => {
     if (!isLoading && user) {
-      const userGroups = user.groups || user['https://lukariagroup.com/roles'] || [];
-      
-      if (!hasRequiredGroup(userGroups, ACCESS_RULES.ADMIN_PORTAL)) {
+      if (!hasAnyRole(getSessionRoles(user), ACCESS_RULES.ADMIN_PORTAL)) {
         router.push('/unauthorized');
       }
     }
@@ -132,30 +95,30 @@ export function useAdminAccess() {
  */
 export function canAccessPage(user, pageType, profileData = null) {
   if (!user) return false;
-  
-  const userGroups = user.groups || user['https://lukariagroup.com/roles'] || [];
-  
-  // Check multiple sources (prefer MongoDB profile if available)
-  const consultationOccurred = profileData?.user_metadata?.consultationOccurred ||
-                               user.user_metadata?.consultationOccurred || 
-                               user['https://lukariagroup.com/user_metadata']?.consultationOccurred ||
-                               false;
 
+  const userGroups = getSessionRoles(user);
+
+  const consultationOccurred =
+    profileData?.user_metadata?.consultationOccurred ||
+    user.user_metadata?.consultationOccurred ||
+    user['https://lukariagroup.com/user_metadata']?.consultationOccurred ||
+    false;
 
   switch (pageType) {
     case 'basic':
-      return hasRequiredGroup(userGroups, ACCESS_RULES.BASIC_ACCESS);
-    
-    case 'consultation':
-      const isAdmin = userGroups.includes('Admin');
-      const isPatientWithConsultation = userGroups.includes('Patient') && consultationOccurred;
+      return hasAnyRole(userGroups, ACCESS_RULES.BASIC_ACCESS);
+
+    case 'consultation': {
+      const isAdmin = hasAnyRole(userGroups, ['Admin']);
+      const isPatientWithConsultation =
+        hasAnyRole(userGroups, ['Patient']) && consultationOccurred;
       return isAdmin || isPatientWithConsultation;
-    
+    }
+
     case 'admin':
-      return hasRequiredGroup(userGroups, ACCESS_RULES.ADMIN_PORTAL);
-    
+      return hasAnyRole(userGroups, ACCESS_RULES.ADMIN_PORTAL);
+
     default:
       return false;
   }
 }
-

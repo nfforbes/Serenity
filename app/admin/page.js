@@ -2,6 +2,7 @@
 
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { useAdminAccess } from '../../hooks/useAccessControl';
+import { hasAnyRole } from '../../lib/roles';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useSelector, useDispatch } from 'react-redux';
@@ -11,10 +12,8 @@ import {
   setStatusFilter,
   setPage,
   setRowsPerPage,
-  setSort,
   setSelectedUser,
   setEditDialogOpen,
-  resetFilters,
 } from '../../store/slices/adminSlice';
 import {
   Container,
@@ -36,12 +35,6 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
   TablePagination,
   FormControl,
   InputLabel,
@@ -49,41 +42,64 @@ import {
   MenuItem,
   InputAdornment,
   Tooltip,
-  Badge,
   Divider,
+  FormGroup,
+  FormControlLabel,
+  Checkbox,
 } from '@mui/material';
 import {
   AdminPanelSettings,
   Search,
   FilterList,
   Edit,
-  Block,
-  CheckCircle,
   Email,
   Person,
   CalendarToday,
-  MoreVert,
   Refresh,
+  Security,
+  PersonAdd,
+  EventAvailable,
 } from '@mui/icons-material';
+import DoctorCalendarDialog from '../../components/DoctorCalendarDialog';
+
+const ROLE_OPTIONS = ['Patient', 'Admin', 'Doctor'];
+
+const CARD_EVEN = '#ffffff';
+const CARD_ODD = '#EBF4F8';
 
 export default function AdminPage() {
   const { user, isLoading, error } = useUser();
   const router = useRouter();
   const dispatch = useDispatch();
-  
-  // Access control - only Admin and Doctor can access
+
   useAdminAccess();
   const [mounted, setMounted] = useState(false);
+  const [editRoles, setEditRoles] = useState([]);
+  const [savingRoles, setSavingRoles] = useState(false);
+  const [inviteOpen, setInviteOpen] = useState(false);
+  const [inviteEmail, setInviteEmail] = useState('');
+  const [inviteRoles, setInviteRoles] = useState(['Patient']);
+  const [inviting, setInviting] = useState(false);
+  const [inviteFeedback, setInviteFeedback] = useState(null);
+  const [calendarUser, setCalendarUser] = useState(null);
 
+  const isAuthorized =
+    user &&
+    hasAnyRole(
+      user.roles || user.groups || [],
+      ['Admin', 'Doctor']
+    );
+  const isAdminUser = Boolean(
+    user && hasAnyRole(user.roles || user.groups || [], ['Admin'])
+  );
+  const canConfigureDoctorCalendar = (targetUser) => {
+    if (!hasAnyRole(targetUser?.roles || targetUser?.groups || [], ['Doctor'])) {
+      return false;
+    }
+    if (isAdminUser) return true;
+    return targetUser?.user_id === user?.sub;
+  };
 
-
-  // Check if user is in doctor or admin group using processed custom claims
-  const isAuthorized = user && 
-  // Check processed custom claims first
-  (user?.groups && user.groups.some(item => item.toLowerCase() === "doctor" || item.toLowerCase() === "admin"));
-  
-  
-  // Get state from Redux store
   const {
     users,
     totalUsers,
@@ -101,7 +117,6 @@ export default function AdminPage() {
     editDialogOpen,
   } = useSelector((state) => state.admin);
 
-  // Ensure pagination values are always defined
   const safePage = page ?? 0;
   const safeRowsPerPage = rowsPerPage ?? 10;
   const safeTotalUsers = totalUsers ?? 0;
@@ -112,14 +127,17 @@ export default function AdminPage() {
     setMounted(true);
   }, []);
 
-  // Allow all authenticated users to access admin page
-  const isAdmin = true;
-
   useEffect(() => {
-    if (user && isAdmin) {
+    if (user && isAuthorized) {
       dispatch({ type: 'admin/fetchUsers' });
     }
-  }, [user, isAdmin, safePage, safeRowsPerPage, safeSearchTerm, safeStatusFilter, sort, dispatch]);
+  }, [user, isAuthorized, safePage, safeRowsPerPage, safeSearchTerm, safeStatusFilter, sort, dispatch]);
+
+  useEffect(() => {
+    if (selectedUser) {
+      setEditRoles(selectedUser.roles || selectedUser.groups || []);
+    }
+  }, [selectedUser]);
 
   const fetchUsers = () => {
     dispatch({ type: 'admin/fetchUsers' });
@@ -141,22 +159,84 @@ export default function AdminPage() {
     dispatch(setRowsPerPage(parseInt(event.target.value, 10)));
   };
 
-  const handleEditUser = (user) => {
-    dispatch(setSelectedUser(user));
+  const handleEditUser = (u) => {
+    dispatch(setSelectedUser(u));
     dispatch(setEditDialogOpen(true));
   };
 
-  const handleUpdateUser = async (updates) => {
-    dispatch({
-      type: 'admin/updateUser',
-      payload: {
-        userId: selectedUser.user_id,
-        updates,
-      },
-    });
+  const toggleEditRole = (role) => {
+    setEditRoles((prev) =>
+      prev.includes(role) ? prev.filter((r) => r !== role) : [...prev, role]
+    );
+  };
+
+  const handleSaveRoles = async () => {
+    if (!selectedUser?.user_id) return;
+    setSavingRoles(true);
+    try {
+      const response = await fetch('/api/admin/users', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          userId: selectedUser.user_id,
+          updates: { roles: editRoles },
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to update roles');
+      }
+      dispatch(setEditDialogOpen(false));
+      fetchUsers();
+    } catch (err) {
+      console.error(err);
+      alert(err.message);
+    } finally {
+      setSavingRoles(false);
+    }
+  };
+
+  const openInvite = () => {
+    setInviteEmail('');
+    setInviteRoles(['Patient']);
+    setInviteFeedback(null);
+    setInviteOpen(true);
+  };
+
+  const toggleInviteRole = (role) => {
+    setInviteRoles((prev) =>
+      prev.includes(role) ? prev.filter((r) => r !== role) : [...prev, role]
+    );
+  };
+
+  const handleInviteUser = async () => {
+    setInviting(true);
+    setInviteFeedback(null);
+    try {
+      const response = await fetch('/api/admin/users/invite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: inviteEmail.trim(),
+          roles: inviteRoles.length ? inviteRoles : ['Patient'],
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to invite user');
+      }
+      setInviteFeedback({ type: 'success', message: data.message || 'Invitation sent' });
+      fetchUsers();
+      setTimeout(() => setInviteOpen(false), 1200);
+    } catch (err) {
+      setInviteFeedback({ type: 'error', message: err.message });
+    } finally {
+      setInviting(false);
+    }
   };
 
   const formatDate = (dateString) => {
+    if (!dateString) return 'Never';
     return new Date(dateString).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'short',
@@ -166,27 +246,26 @@ export default function AdminPage() {
     });
   };
 
-  const getUserStatus = (user) => {
-    if (user.blocked) return { status: 'Blocked', color: 'error' };
-    if (user.email_verified) return { status: 'Verified', color: 'success' };
+  const getUserStatus = (u) => {
+    if (u.blocked) return { status: 'Blocked', color: 'error' };
+    if (u.email_verified) return { status: 'Verified', color: 'success' };
     return { status: 'Pending', color: 'warning' };
   };
 
-  if (isLoading) {
+  if (isLoading || !mounted) {
     return (
       <>
         <Header />
-        <Container maxWidth="lg" sx={{ mt: 8, textAlign: 'center' }}>
+        <Container maxWidth={false} sx={{ mt: 8, textAlign: 'center' }}>
           <CircularProgress />
           <Typography variant="h6" sx={{ mt: 2 }}>
-            Loading admin panel...
+            Loading user management...
           </Typography>
         </Container>
       </>
     );
   }
 
-  // Check authorization after loading
   if (!isAuthorized) {
     return (
       <>
@@ -197,12 +276,12 @@ export default function AdminPage() {
               Access Denied
             </Typography>
             <Typography variant="body1">
-              You do not have permission to access the administration panel. 
-              This area is restricted to doctors and administrators only.
+              You do not have permission to access User Management. This area is
+              restricted to doctors and administrators only.
             </Typography>
           </Alert>
-          <Button 
-            variant="contained" 
+          <Button
+            variant="contained"
             onClick={() => router.push('/dashboard')}
             sx={{ mt: 2 }}
           >
@@ -213,7 +292,7 @@ export default function AdminPage() {
     );
   }
 
-  if (errorMessage) {
+  if (errorMessage && (!users || users.length === 0)) {
     return (
       <>
         <Header />
@@ -225,16 +304,8 @@ export default function AdminPage() {
             <Typography variant="body1" gutterBottom>
               {errorMessage}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
-              This is likely due to Auth0 Management API configuration issues. 
-              Please check your environment variables and Auth0 setup.
-            </Typography>
           </Alert>
-          <Button 
-            variant="contained" 
-            onClick={() => window.location.reload()}
-            sx={{ mt: 2 }}
-          >
+          <Button variant="contained" onClick={fetchUsers} sx={{ mt: 2 }}>
             Retry
           </Button>
         </Container>
@@ -252,7 +323,7 @@ export default function AdminPage() {
               Access Denied
             </Typography>
             <Typography variant="h5" color="text.secondary" sx={{ mb: 4 }}>
-              Please log in to access the admin panel.
+              Please log in to access User Management.
             </Typography>
             <Button
               href="/api/auth/login"
@@ -269,63 +340,67 @@ export default function AdminPage() {
     );
   }
 
-
-  // Don't render until mounted to prevent hydration mismatch
-  if (!mounted) {
-    return (
-      <>
-        <Header />
-        <Container maxWidth="lg" sx={{ mt: 8, textAlign: 'center' }}>
-          <CircularProgress />
-          <Typography variant="h6" sx={{ mt: 2 }}>
-            Loading admin panel...
-          </Typography>
-        </Container>
-      </>
-    );
-  }
-
   return (
     <>
       <Header />
-      <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
-        {/* Header Section */}
-        <Paper elevation={2} sx={{ p: 3, mb: 4 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
+      <Box sx={{ width: '100%', px: { xs: 2, sm: 3 }, mt: 3, mb: 4 }}>
+        <Paper elevation={0} sx={{ p: 3, mb: 3, backgroundColor: '#F5FAFC', border: '1px solid rgba(91, 155, 181, 0.25)' }}>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: 2,
+            }}
+          >
             <Box sx={{ display: 'flex', alignItems: 'center' }}>
               <Avatar
-                sx={{ 
-                  width: 60, 
-                  height: 60, 
-                  mr: 3, 
-                  backgroundColor: 'primary.main' 
+                sx={{
+                  width: 56,
+                  height: 56,
+                  mr: 2,
+                  backgroundColor: '#5B9BB5',
                 }}
               >
-                <AdminPanelSettings sx={{ fontSize: 30 }} />
+                <AdminPanelSettings sx={{ fontSize: 28 }} />
               </Avatar>
               <Box>
-                <Typography 
-                  variant="h4" 
-                  gutterBottom 
-                  color="primary"
+                <Typography
+                  variant="h4"
+                  component="h1"
                   sx={{
-                    fontSize: { xs: '1.25rem', sm: '2.125rem' },
-                    fontWeight: 600
+                    fontSize: { xs: '1.35rem', sm: '2rem' },
+                    fontWeight: 600,
+                    color: '#3D7A94',
                   }}
                 >
-                  Administrative Panel
+                  User Management
                 </Typography>
-                <Typography variant="body1" color="text.secondary">
-                  User Management • Total Users: {totalUsers} • Start: {start} • Limit: {limit} • Length: {length}
+                <Typography variant="body2" color="text.secondary">
+                  {safeTotalUsers} user{safeTotalUsers === 1 ? '' : 's'} • Roles
+                  stored in MongoDB
                 </Typography>
               </Box>
             </Box>
-            <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
+            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+              <Button
+                variant="contained"
+                startIcon={<PersonAdd />}
+                onClick={openInvite}
+                sx={{
+                  textTransform: 'none',
+                  backgroundColor: '#5B9BB5',
+                  '&:hover': { backgroundColor: '#3D7A94' },
+                }}
+              >
+                Invite user
+              </Button>
               <Button
                 variant="outlined"
                 startIcon={<Refresh />}
                 onClick={fetchUsers}
-                sx={{ textTransform: 'none' }}
+                sx={{ textTransform: 'none', borderColor: '#5B9BB5', color: '#3D7A94' }}
               >
                 Refresh
               </Button>
@@ -333,14 +408,13 @@ export default function AdminPage() {
           </Box>
         </Paper>
 
-        {/* Filters */}
-        <Card sx={{ mb: 4 }}>
+        <Card elevation={0} sx={{ mb: 3, border: '1px solid rgba(91, 155, 181, 0.2)' }}>
           <CardContent>
-            <Grid container spacing={3} alignItems="center">
+            <Grid container spacing={2} alignItems="center">
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  placeholder="Search users by name, email, or nickname..."
+                  placeholder="Search by name, email, or user id..."
                   value={safeSearchTerm}
                   onChange={handleSearchChange}
                   InputProps={{
@@ -370,9 +444,14 @@ export default function AdminPage() {
               <Grid item xs={12} md={3}>
                 <Button
                   fullWidth
-                  variant="outlined"
+                  variant="contained"
                   startIcon={<FilterList />}
-                  sx={{ textTransform: 'none', height: '56px' }}
+                  sx={{
+                    textTransform: 'none',
+                    height: '56px',
+                    backgroundColor: '#5B9BB5',
+                    '&:hover': { backgroundColor: '#3D7A94' },
+                  }}
                   onClick={fetchUsers}
                 >
                   Apply Filters
@@ -382,146 +461,197 @@ export default function AdminPage() {
           </CardContent>
         </Card>
 
-        {/* Error Alert */}
         {errorMessage && (
-          <Alert severity="error" sx={{ mb: 4 }}>
+          <Alert severity="error" sx={{ mb: 2 }}>
             {errorMessage}
           </Alert>
         )}
 
-        {/* Users Table */}
-        <Card>
-          <CardContent sx={{ p: 0 }}>
-            <TableContainer>
-              <Table>
-                <TableHead>
-                  <TableRow>
-                    <TableCell>User</TableCell>
-                    <TableCell>Email</TableCell>
-                    <TableCell>Status</TableCell>
-                    <TableCell>Last Login</TableCell>
-                    <TableCell>Created</TableCell>
-                    <TableCell align="center">Actions</TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {loading ? (
-                    <TableRow>
-                      <TableCell colSpan={6} align="center" sx={{ py: 4 }}>
-                        <CircularProgress />
-                        <Typography variant="body2" sx={{ mt: 1 }}>
-                          Loading users...
-                        </Typography>
-                      </TableCell>
-                    </TableRow>
-                  ) : users.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={6} align="center" sx={{ py: 4 }}>
-                        <Typography variant="body2" color="text.secondary">
-                          No users found
-                        </Typography>
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    users.map((user) => {
-                      const userStatus = getUserStatus(user);
-                      return (
-                        <Tooltip title="Double-click to view user details" key={user.user_id}>
-                          <TableRow 
-                            hover
-                            onDoubleClick={() => router.push(`/admin/user/${user.user_id}`)}
-                            sx={{ cursor: 'pointer' }}
-                          >
-                          <TableCell>
-                            <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                              <Avatar
-                                src={user.picture}
-                                sx={{ width: 40, height: 40, mr: 2 }}
-                              >
-                                <Person />
-                              </Avatar>
-                              <Box>
-                                <Typography variant="body2" fontWeight="medium">
-                                  {user.name || user.nickname || 'No name'}
-                                </Typography>
-                                <Typography variant="caption" color="text.secondary">
-                                  ID: {user.user_id.slice(0, 8)}...
-                                </Typography>
-                              </Box>
-                            </Box>
-                          </TableCell>
-                          <TableCell>
-                            <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                              <Email sx={{ fontSize: 16, mr: 1, color: 'text.secondary' }} />
-                              <Typography variant="body2">
-                                {user.email}
-                              </Typography>
-                            </Box>
-                          </TableCell>
-                          <TableCell>
-                            <Chip
-                              label={userStatus.status}
-                              color={userStatus.color}
-                              size="small"
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <Typography variant="body2">
-                              {user.last_login ? formatDate(user.last_login) : 'Never'}
-                            </Typography>
-                          </TableCell>
-                          <TableCell>
-                            <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                              <CalendarToday sx={{ fontSize: 16, mr: 1, color: '#877449' }} />
-                              <Typography variant="body2">
-                                {formatDate(user.created_at)}
-                              </Typography>
-                            </Box>
-                          </TableCell>
-                          <TableCell align="center">
-                            <Tooltip title="Edit User">
-                              <IconButton
-                                size="small"
-                                onClick={() => handleEditUser(user)}
-                              >
-                                <Edit />
-                              </IconButton>
-                            </Tooltip>
-                          </TableCell>
-                          </TableRow>
-                        </Tooltip>
-                      );
-                    })
-                  )}
-                </TableBody>
-              </Table>
-            </TableContainer>
-            <TablePagination
-              component="div"
-              count={safeTotalUsers}
-              page={safePage}
-              onPageChange={handleChangePage}
-              rowsPerPage={safeRowsPerPage}
-              onRowsPerPageChange={handleChangeRowsPerPage}
-              rowsPerPageOptions={[5, 10, 25, 50]}
-              labelDisplayedRows={({ from, to, count }) => {                
-                return `${from}-${to} of ${count}`;
-              }}
-            />
-          </CardContent>
-        </Card>
+        <Box sx={{ width: '100%' }}>
+          {loading ? (
+            <Box sx={{ textAlign: 'center', py: 6 }}>
+              <CircularProgress />
+              <Typography variant="body2" sx={{ mt: 1 }}>
+                Loading users...
+              </Typography>
+            </Box>
+          ) : users.length === 0 ? (
+            <Paper sx={{ p: 4, textAlign: 'center' }}>
+              <Typography color="text.secondary">No users found</Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                Users appear here after they log in with Auth0.
+              </Typography>
+            </Paper>
+          ) : (
+            <Stack spacing={1.5} sx={{ width: '100%' }}>
+              {users.map((u, index) => {
+                const userStatus = getUserStatus(u);
+                const roles = u.roles || u.groups || [];
+                return (
+                  <Paper
+                    key={u.user_id}
+                    elevation={0}
+                    onDoubleClick={() =>
+                      router.push(`/admin/user/${encodeURIComponent(u.user_id)}`)
+                    }
+                    sx={{
+                      width: '100%',
+                      p: { xs: 2, sm: 2.5 },
+                      cursor: 'pointer',
+                      backgroundColor: index % 2 === 0 ? CARD_EVEN : CARD_ODD,
+                      border: '1px solid rgba(91, 155, 181, 0.2)',
+                      borderRadius: 2,
+                      transition: 'box-shadow 0.15s ease',
+                      '&:hover': {
+                        boxShadow: '0 4px 16px rgba(91, 155, 181, 0.18)',
+                      },
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        display: 'flex',
+                        flexDirection: { xs: 'column', md: 'row' },
+                        alignItems: { xs: 'flex-start', md: 'center' },
+                        gap: 2,
+                        width: '100%',
+                      }}
+                    >
+                      <Box sx={{ display: 'flex', alignItems: 'center', minWidth: 220, flex: 1 }}>
+                        <Avatar src={u.picture} sx={{ width: 48, height: 48, mr: 2 }}>
+                          <Person />
+                        </Avatar>
+                        <Box sx={{ minWidth: 0 }}>
+                          <Typography variant="subtitle1" fontWeight={600} noWrap>
+                            {u.name || u.nickname || 'No name'}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary" noWrap>
+                            {u.user_id}
+                          </Typography>
+                        </Box>
+                      </Box>
 
-        {/* Edit User Dialog */}
-        <Dialog open={editDialogOpen} onClose={() => dispatch(setEditDialogOpen(false))} maxWidth="sm" fullWidth>
-          <DialogTitle>Edit User</DialogTitle>
+                      <Box sx={{ display: 'flex', alignItems: 'center', flex: 1, minWidth: 180 }}>
+                        <Email sx={{ fontSize: 18, mr: 1, color: '#5B9BB5' }} />
+                        <Typography variant="body2" noWrap>
+                          {u.email || '—'}
+                        </Typography>
+                      </Box>
+
+                      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, flex: 1, minWidth: 160 }}>
+                        <Chip
+                          label={userStatus.status}
+                          color={userStatus.color}
+                          size="small"
+                        />
+                        {roles.length === 0 ? (
+                          <Chip label="No roles" size="small" variant="outlined" />
+                        ) : (
+                          roles.map((role) => (
+                            <Chip
+                              key={role}
+                              icon={<Security sx={{ fontSize: '14px !important' }} />}
+                              label={role}
+                              size="small"
+                              sx={{
+                                backgroundColor: 'rgba(91, 155, 181, 0.15)',
+                                color: '#3D7A94',
+                              }}
+                            />
+                          ))
+                        )}
+                      </Box>
+
+                      <Box sx={{ minWidth: 140 }}>
+                        <Typography variant="caption" color="text.secondary" display="block">
+                          Last login
+                        </Typography>
+                        <Typography variant="body2">
+                          {formatDate(u.last_login)}
+                        </Typography>
+                      </Box>
+
+                      <Box sx={{ display: 'flex', alignItems: 'center', minWidth: 150 }}>
+                        <CalendarToday sx={{ fontSize: 16, mr: 1, color: '#5B9BB5' }} />
+                        <Box>
+                          <Typography variant="caption" color="text.secondary" display="block">
+                            Created
+                          </Typography>
+                          <Typography variant="body2">
+                            {formatDate(u.created_at)}
+                          </Typography>
+                        </Box>
+                      </Box>
+
+                      <Tooltip title="Edit roles">
+                        <IconButton
+                          size="small"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleEditUser(u);
+                          }}
+                          sx={{ color: '#3D7A94' }}
+                        >
+                          <Edit />
+                        </IconButton>
+                      </Tooltip>
+                      {canConfigureDoctorCalendar(u) && (
+                        <Tooltip
+                          title={
+                            isAdminUser && u.user_id !== user?.sub
+                              ? 'Configure doctor calendar'
+                              : 'My calendar'
+                          }
+                        >
+                          <IconButton
+                            size="small"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setCalendarUser(u);
+                            }}
+                            sx={{ color: '#5B9BB5' }}
+                          >
+                            <EventAvailable />
+                          </IconButton>
+                        </Tooltip>
+                      )}
+                    </Box>
+                  </Paper>
+                );
+              })}
+            </Stack>
+          )}
+
+          <TablePagination
+            component="div"
+            count={safeTotalUsers}
+            page={safePage}
+            onPageChange={handleChangePage}
+            rowsPerPage={safeRowsPerPage}
+            onRowsPerPageChange={handleChangeRowsPerPage}
+            rowsPerPageOptions={[5, 10, 25, 50]}
+            labelDisplayedRows={({ from, to, count }) => `${from}-${to} of ${count}`}
+            sx={{ mt: 1 }}
+          />
+        </Box>
+
+        <Dialog
+          open={editDialogOpen}
+          onClose={() => dispatch(setEditDialogOpen(false))}
+          maxWidth="sm"
+          fullWidth
+        >
+          <DialogTitle>Edit User Roles</DialogTitle>
           <DialogContent>
             {selectedUser && (
-              <Stack spacing={3} sx={{ mt: 2 }}>
+              <Stack spacing={2.5} sx={{ mt: 1 }}>
                 <Box>
                   <Typography variant="subtitle2" gutterBottom>
-                    User ID
+                    User
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
+                    {selectedUser.name || selectedUser.nickname || selectedUser.email}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
                     {selectedUser.user_id}
                   </Typography>
                 </Box>
@@ -533,36 +663,105 @@ export default function AdminPage() {
                     {selectedUser.email}
                   </Typography>
                 </Box>
-                <Box>
-                  <Typography variant="subtitle2" gutterBottom>
-                    Name
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    {selectedUser.name || 'Not set'}
-                  </Typography>
-                </Box>
-                <Box>
-                  <Typography variant="subtitle2" gutterBottom>
-                    Status
-                  </Typography>
-                  <Chip
-                    label={getUserStatus(selectedUser).status}
-                    color={getUserStatus(selectedUser).color}
-                    size="small"
-                  />
-                </Box>
                 <Divider />
-                <Typography variant="body2" color="text.secondary">
-                  User editing functionality can be extended here. This is a basic view of user information.
-                </Typography>
+                <Box>
+                  <Typography variant="subtitle2" gutterBottom>
+                    Roles (select all that apply)
+                  </Typography>
+                  <FormGroup>
+                    {ROLE_OPTIONS.map((role) => (
+                      <FormControlLabel
+                        key={role}
+                        control={
+                          <Checkbox
+                            checked={editRoles.includes(role)}
+                            onChange={() => toggleEditRole(role)}
+                          />
+                        }
+                        label={role}
+                      />
+                    ))}
+                  </FormGroup>
+                </Box>
               </Stack>
             )}
           </DialogContent>
           <DialogActions>
-            <Button onClick={() => dispatch(setEditDialogOpen(false))}>Close</Button>
+            <Button onClick={() => dispatch(setEditDialogOpen(false))}>Cancel</Button>
+            <Button
+              variant="contained"
+              onClick={handleSaveRoles}
+              disabled={savingRoles || editRoles.length === 0}
+              sx={{ backgroundColor: '#5B9BB5', '&:hover': { backgroundColor: '#3D7A94' } }}
+            >
+              {savingRoles ? 'Saving…' : 'Save Roles'}
+            </Button>
           </DialogActions>
         </Dialog>
-      </Container>
+
+        <Dialog open={inviteOpen} onClose={() => !inviting && setInviteOpen(false)} maxWidth="sm" fullWidth>
+          <DialogTitle>Invite user</DialogTitle>
+          <DialogContent>
+            <Stack spacing={2.5} sx={{ mt: 1 }}>
+              <Typography variant="body2" color="text.secondary">
+                Creates an Auth0 account (if needed) and emails a set-password link using your
+                Invite email template and connected mailbox.
+              </Typography>
+              {inviteFeedback && (
+                <Alert severity={inviteFeedback.type}>{inviteFeedback.message}</Alert>
+              )}
+              <TextField
+                label="Email"
+                type="email"
+                value={inviteEmail}
+                onChange={(e) => setInviteEmail(e.target.value)}
+                fullWidth
+                required
+                autoFocus
+              />
+              <Box>
+                <Typography variant="subtitle2" gutterBottom>
+                  Roles
+                </Typography>
+                <FormGroup>
+                  {ROLE_OPTIONS.map((role) => (
+                    <FormControlLabel
+                      key={role}
+                      control={
+                        <Checkbox
+                          checked={inviteRoles.includes(role)}
+                          onChange={() => toggleInviteRole(role)}
+                        />
+                      }
+                      label={role}
+                    />
+                  ))}
+                </FormGroup>
+              </Box>
+            </Stack>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={() => setInviteOpen(false)} disabled={inviting}>
+              Cancel
+            </Button>
+            <Button
+              variant="contained"
+              onClick={handleInviteUser}
+              disabled={inviting || !inviteEmail.trim() || inviteRoles.length === 0}
+              sx={{ backgroundColor: '#5B9BB5', '&:hover': { backgroundColor: '#3D7A94' } }}
+            >
+              {inviting ? 'Sending…' : 'Send invite'}
+            </Button>
+          </DialogActions>
+        </Dialog>
+
+        <DoctorCalendarDialog
+          open={Boolean(calendarUser)}
+          user={calendarUser}
+          onClose={() => setCalendarUser(null)}
+          onSaved={() => fetchUsers()}
+        />
+      </Box>
     </>
   );
 }

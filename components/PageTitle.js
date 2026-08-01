@@ -7,13 +7,13 @@ import { Dashboard } from '@mui/icons-material';
 
 const backButtonSx = {
   textTransform: 'none',
-  borderColor: '#877449',
-  color: '#877449',
+  borderColor: '#5B9BB5',
+  color: '#5B9BB5',
   minWidth: { xs: 'auto', sm: 'auto' },
   px: { xs: 1, sm: 2 },
   '&:hover': {
-    borderColor: '#877449',
-    backgroundColor: 'rgba(212, 175, 55, 0.1)',
+    borderColor: '#5B9BB5',
+    backgroundColor: 'rgba(91, 155, 181, 0.1)',
   },
 };
 

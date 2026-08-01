@@ -1,4 +1,4 @@
-# Robots.txt for Svelte by LuKaria
+# Robots.txt for Serenity by LuKaria
 # Allow all search engines to crawl the site
 
 User-agent: *
@@ -29,7 +29,12 @@ Allow: /info
 Allow: /faq
 Allow: /contact
 Allow: /about
-Allow: /glp-1-weight-loss
+Allow: /mental-health
+Allow: /depression
+Allow: /anxiety
+Allow: /bipolar-disorder
+Allow: /schizophrenia
+Allow: /suicide-prevention
 Allow: /testimonials
 Allow: /blog
 Allow: /privacy-policy

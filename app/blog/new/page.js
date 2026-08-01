@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useUser } from '@auth0/nextjs-auth0/client';
+import Header from '../../../components/Header';
 import {
   Container,
   Typography,
@@ -28,7 +29,7 @@ export default function BlogNewChooserPage() {
   if (!user) {
     return (
       <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: 400 }}>
-        <CircularProgress sx={{ color: '#877449' }} />
+        <CircularProgress sx={{ color: '#5B9BB5' }} />
       </Box>
     );
   }
@@ -44,91 +45,96 @@ export default function BlogNewChooserPage() {
   }
 
   return (
-    <Container maxWidth="md" sx={{ mt: 14, mb: 6 }}>
-      <Typography variant="h4" sx={{ color: '#877449', mb: 1 }}>
-        New blog post
-      </Typography>
-      <Typography variant="body1" sx={{ color: '#877449', opacity: 0.95, mb: 4 }}>
-        Choose how you want to publish: a written article, or a video blog with embedded YouTube video(s). These are two different formats—not an optional add-on.
-      </Typography>
+    <>
+      <Header />
+      <Container maxWidth="md" sx={{ mt: 4, mb: 6 }}>
+        <Typography variant="h4" sx={{ color: '#5B9BB5', mb: 1 }}>
+          New blog post
+        </Typography>
+        <Typography variant="body1" sx={{ color: '#5B9BB5', opacity: 0.95, mb: 4 }}>
+          Choose how you want to publish: a written article, or a video blog with embedded YouTube
+          video(s). Doctor posts need Admin approval; Admin posts go live immediately.
+        </Typography>
 
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
-          gap: 3,
-        }}
-      >
-        <Paper
-          elevation={0}
-          variant="outlined"
+        <Box
           sx={{
-            p: 3,
-            borderColor: '#877449',
-            borderWidth: 2,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 2,
-            backgroundColor: '#1a1a1a',
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+            gap: 3,
           }}
         >
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <Article sx={{ fontSize: 40, color: '#877449' }} />
-            <Typography variant="h6" sx={{ color: '#877449', fontWeight: 700 }}>
-              Article
-            </Typography>
-          </Box>
-          <Typography variant="body2" sx={{ color: '#ccc', flexGrow: 1 }}>
-            Text-focused post with optional header image. Shown under &quot;Articles&quot; on the blog.
-          </Typography>
-          <Button
-            variant="contained"
-            fullWidth
-            href="/blog/new/article"
-            sx={{ backgroundColor: '#877449', color: '#000', '&:hover': { backgroundColor: '#B8941F' } }}
+          <Paper
+            elevation={0}
+            variant="outlined"
+            sx={{
+              p: 3,
+              borderColor: '#5B9BB5',
+              borderWidth: 2,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 2,
+              backgroundColor: '#F5FAFC',
+            }}
           >
-            Create article
-          </Button>
-        </Paper>
-
-        <Paper
-          elevation={0}
-          variant="outlined"
-          sx={{
-            p: 3,
-            borderColor: '#B8941F',
-            borderWidth: 2,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 2,
-            backgroundColor: '#1a1a1a',
-          }}
-        >
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <OndemandVideo sx={{ fontSize: 40, color: '#B8941F' }} />
-            <Typography variant="h6" sx={{ color: '#B8941F', fontWeight: 700 }}>
-              Video blog
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <Article sx={{ fontSize: 40, color: '#5B9BB5' }} />
+              <Typography variant="h6" sx={{ color: '#5B9BB5', fontWeight: 700 }}>
+                Article
+              </Typography>
+            </Box>
+            <Typography variant="body2" sx={{ color: '#666', flexGrow: 1 }}>
+              Text-focused post with optional header image. Shown under &quot;Articles&quot; on the blog.
             </Typography>
-          </Box>
-          <Typography variant="body2" sx={{ color: '#ccc', flexGrow: 1 }}>
-            Post built around one or more YouTube embeds plus supporting text. Shown under &quot;Video blogs&quot; on the blog.
-          </Typography>
-          <Button
-            variant="contained"
-            fullWidth
-            href="/blog/new/video"
-            sx={{ backgroundColor: '#B8941F', color: '#000', '&:hover': { backgroundColor: '#877449' } }}
-          >
-            Create video blog
-          </Button>
-        </Paper>
-      </Box>
+            <Button
+              variant="contained"
+              fullWidth
+              href="/blog/new/article"
+              sx={{ backgroundColor: '#5B9BB5', color: '#000', '&:hover': { backgroundColor: '#3D7A94' } }}
+            >
+              Create article
+            </Button>
+          </Paper>
 
-      <Box sx={{ mt: 3 }}>
-        <Button variant="text" onClick={() => router.push('/blog')} sx={{ color: '#877449' }}>
-          ← Back to blog
-        </Button>
-      </Box>
-    </Container>
+          <Paper
+            elevation={0}
+            variant="outlined"
+            sx={{
+              p: 3,
+              borderColor: '#3D7A94',
+              borderWidth: 2,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 2,
+              backgroundColor: '#F5FAFC',
+            }}
+          >
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <OndemandVideo sx={{ fontSize: 40, color: '#3D7A94' }} />
+              <Typography variant="h6" sx={{ color: '#3D7A94', fontWeight: 700 }}>
+                Video blog
+              </Typography>
+            </Box>
+            <Typography variant="body2" sx={{ color: '#666', flexGrow: 1 }}>
+              Post built around one or more YouTube embeds plus supporting text. Shown under
+              &quot;Video blogs&quot; on the blog.
+            </Typography>
+            <Button
+              variant="contained"
+              fullWidth
+              href="/blog/new/video"
+              sx={{ backgroundColor: '#3D7A94', color: '#000', '&:hover': { backgroundColor: '#5B9BB5' } }}
+            >
+              Create video blog
+            </Button>
+          </Paper>
+        </Box>
+
+        <Box sx={{ mt: 3 }}>
+          <Button variant="text" onClick={() => router.push('/admin/blog')} sx={{ color: '#5B9BB5' }}>
+            ← Back to Manage Blog
+          </Button>
+        </Box>
+      </Container>
+    </>
   );
 }

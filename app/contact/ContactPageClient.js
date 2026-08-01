@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { useUser } from '@auth0/nextjs-auth0/client';
 import Script from 'next/script';
 import SEO from '../../components/SEO';
@@ -9,7 +10,6 @@ import {
   Typography,
   Box,
   Card,
-  Alert,
 } from '@mui/material';
 import {
   Login,
@@ -20,10 +20,41 @@ import {
   Schedule,
   Star,
 } from '@mui/icons-material';
-import { LOCATIONS, OFFICE_HOURS_DISPLAY } from '../../lib/business';
+import { useSiteBranding } from '../../hooks/useSiteBranding';
 
 export default function ContactPageClient() {
   const { user } = useUser();
+  const {
+    phone,
+    phoneTel,
+    email,
+    emailHref,
+    whatsappHref,
+    address,
+  } = useSiteBranding();
+  const [locations, setLocations] = useState([]);
+  const [review, setReview] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/contact-page', { cache: 'no-store' });
+        const data = await res.json();
+        if (cancelled) return;
+        setLocations(Array.isArray(data.locations) ? data.locations : []);
+        setReview(data.review || null);
+      } catch {
+        if (!cancelled) {
+          setLocations([]);
+          setReview(null);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <>
@@ -51,9 +82,9 @@ export default function ContactPageClient() {
         </>
       )}
       <SEO
-        title="Contact Us | Medical Weight Loss Jamaica | Svelte by LuKaria"
-        description="Contact Svelte by LuKaria for medical weight loss Jamaica. Registered office Kingston. Doctor-guided GLP-1 weight loss, Ozempic, Mounjaro, Tirzepatide consultations and program enrollment."
-        keywords="contact weight loss clinic Jamaica, medical weight loss contact, GLP-1 weight loss consultation, doctor-guided care contact, telehealth Jamaica, patient care support, Dr. Kadria Fairclough"
+        title="Contact Us | Mental Health Care Jamaica | Serenity by LuKaria"
+        description="Contact Serenity by LuKaria for mental health care in Jamaica. Registered office Kingston. Ask about virtual consultations and program enrollment."
+        keywords="contact mental health clinic Jamaica, mental health consultation Jamaica, telehealth Jamaica contact, Dr. Kadria Fairclough"
         canonical="https://www.lukariagroup.com/contact"
       />
       {/* NAP for local SEO: full address only on this page (not homepage) */}
@@ -67,13 +98,13 @@ export default function ContactPageClient() {
           left: 0,
           right: 0,
           height: 64,
-          backgroundColor: '#000000',
+          backgroundColor: '#ffffff',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           px: 3,
           zIndex: 1000,
-          borderBottom: '1px solid rgba(255,255,255,0.1)'
+          borderBottom: '1px solid rgba(91, 155, 181, 0.2)'
         }}
       >
         {/* Logo and Title on the left */}
@@ -89,10 +120,10 @@ export default function ContactPageClient() {
               display: { xs: 'none', sm: 'block' }
             }}
           />
-          <Typography variant="h5" component="span" className="Svelte_logo">
-            Svelte
+          <Typography variant="h5" component="span" className="Serenity_logo">
+            Serenity
           </Typography>
-          <Typography variant="body1" component="span" className="svelte_post_script">
+          <Typography variant="body1" component="span" className="serenity_post_script">
             by LuKaria
           </Typography>
         </Box>
@@ -108,14 +139,14 @@ export default function ContactPageClient() {
                 gap: 1,
                 px: 2,
                 py: 1,
-                backgroundColor: '#36454F',
-                color: '#877449',
+                backgroundColor: '#5B9BB5',
+                color: '#ffffff',
                 borderRadius: 1,
                 cursor: 'pointer',
                 textTransform: 'none',
                 minWidth: { xs: 'auto', sm: '64px' },
                 '&:hover': {
-                  backgroundColor: '#2C3E50',
+                  backgroundColor: '#3D7A94',
                 }
               }}
             >
@@ -131,14 +162,14 @@ export default function ContactPageClient() {
       {/* Main Content */}
       <Box sx={{ backgroundColor: '#FFFFFF', minHeight: '100vh', py: 4 }}>
         <Container maxWidth="lg" sx={{ mt: 16, mb: 4 }}>
-          <Card sx={{ backgroundColor: '#000000', p: 4 }}>
+          <Card sx={{ backgroundColor: '#ffffff', p: 4 }}>
             <Typography 
               variant="h3" 
               component="h1" 
               gutterBottom 
               textAlign="center" 
               sx={{ 
-                color: '#877449',
+                color: '#5B9BB5',
                 fontSize: '2rem',
                 fontWeight: 400,
                 fontFamily: 'Tahoma, sans-serif',
@@ -149,78 +180,89 @@ export default function ContactPageClient() {
             </Typography>
 
             <Box sx={{ maxWidth: 600, mx: 'auto', textAlign: 'center' }}>
-            {LOCATIONS.map((loc, idx) => (
-              <Box key={idx} sx={{
-                backgroundColor: '#36454F',
+            {locations.map((loc) => (
+              <Box key={loc.id || loc.name} sx={{
+                backgroundColor: '#5B9BB5',
                 p: 2,
                 borderRadius: 2,
                 mb: 3,
                 textAlign: 'left',
               }}>
-                <Place sx={{ fontSize: 40, color: '#877449', mb: 1, display: 'block', mx: 'auto' }} />
-                <Typography variant="h5" sx={{ color: '#877449', fontWeight: 600, mb: 1, textAlign: 'center' }}>
+                <Place sx={{ fontSize: 40, color: '#5B9BB5', mb: 1, display: 'block', mx: 'auto' }} />
+                <Typography variant="h5" sx={{ color: '#5B9BB5', fontWeight: 600, mb: 1, textAlign: 'center' }}>
                   {loc.name}
                 </Typography>
-                <Typography variant="body1" sx={{ color: 'white', mb: 2, textAlign: 'center', lineHeight: 1.6 }}>
-                  {loc.displayAddress}
-                </Typography>
-                <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, mb: 2 }}>
-                  <Schedule sx={{ fontSize: 22, color: '#877449', mt: 0.25 }} />
-                  <Box>
-                    <Typography variant="subtitle2" sx={{ color: '#877449', fontWeight: 600 }}>
-                      Office hours
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: 'white' }}>
-                      {loc.hours}
-                    </Typography>
+                {loc.displayAddress ? (
+                  <Typography variant="body1" sx={{ color: 'white', mb: 2, textAlign: 'center', lineHeight: 1.6 }}>
+                    {loc.displayAddress}
+                  </Typography>
+                ) : null}
+                {loc.hours ? (
+                  <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, mb: 2 }}>
+                    <Schedule sx={{ fontSize: 22, color: '#5B9BB5', mt: 0.25 }} />
+                    <Box>
+                      <Typography variant="subtitle2" sx={{ color: '#5B9BB5', fontWeight: 600 }}>
+                        Office hours
+                      </Typography>
+                      <Typography variant="body2" sx={{ color: 'white' }}>
+                        {loc.hours}
+                      </Typography>
+                    </Box>
                   </Box>
-                </Box>
-                <Typography variant="caption" sx={{ color: '#aaa', display: 'block', lineHeight: 1.5, mb: 2 }}>
-                  {loc.description}
-                </Typography>
+                ) : null}
+                {loc.description ? (
+                  <Typography variant="caption" sx={{ color: '#aaa', display: 'block', lineHeight: 1.5, mb: 2 }}>
+                    {loc.description}
+                  </Typography>
+                ) : null}
 
-                <Box 
-                  component="a" 
-                  href={loc.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  sx={{ 
-                    display: 'block', 
-                    width: '100%', 
-                    height: '300px', 
-                    borderRadius: '8px', 
-                    overflow: 'hidden', 
-                    mt: 2,
-                    position: 'relative'
-                  }}
-                >
-                  <Box sx={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 10, cursor: 'pointer' }} />
-                  <iframe 
-                    width="100%" 
-                    height="100%" 
-                    style={{ border: 0 }} 
-                    loading="lazy" 
-                    allowFullScreen 
-                    referrerPolicy="no-referrer-when-downgrade"
-                    src={`https://maps.google.com/maps?cid=${loc.cid}&z=10&output=embed`}
-                  />
-                </Box>
+                {loc.cid ? (
+                  <Box 
+                    component={loc.mapUrl ? 'a' : 'div'} 
+                    href={loc.mapUrl || undefined}
+                    target={loc.mapUrl ? '_blank' : undefined}
+                    rel={loc.mapUrl ? 'noopener noreferrer' : undefined}
+                    sx={{ 
+                      display: 'block', 
+                      width: '100%', 
+                      height: '300px', 
+                      borderRadius: '8px', 
+                      overflow: 'hidden', 
+                      mt: 2,
+                      position: 'relative'
+                    }}
+                  >
+                    {loc.mapUrl ? (
+                      <Box sx={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 10, cursor: 'pointer' }} />
+                    ) : null}
+                    <iframe 
+                      width="100%" 
+                      height="100%" 
+                      style={{ border: 0 }} 
+                      loading="lazy" 
+                      allowFullScreen 
+                      referrerPolicy="no-referrer-when-downgrade"
+                      src={`https://maps.google.com/maps?cid=${encodeURIComponent(loc.cid)}&z=10&output=embed`}
+                      title={`Map: ${loc.name}`}
+                    />
+                  </Box>
+                ) : null}
               </Box>
             ))}
 
             <Box sx={{ 
-              backgroundColor: '#36454F', 
+              backgroundColor: '#5B9BB5', 
               p: 0.625, 
               borderRadius: 2,
               mb: 3
             }}>
               <Email sx={{ 
                 fontSize: 48, 
-                color: '#877449', 
+                color: '#5B9BB5', 
                 mb: 2 
               }} />
               <Typography variant="h5" sx={{ 
-                color: '#877449', 
+                color: '#5B9BB5', 
                 fontWeight: 600, 
                 mb: 2 
               }}>
@@ -229,7 +271,7 @@ export default function ContactPageClient() {
               <Typography 
                 variant="h6" 
                 component="a"
-                href="mailto:svelte@lukariagroup.com"
+                href={emailHref || `mailto:${email}`}
                 sx={{ 
                   color: 'white',
                   fontFamily: 'monospace',
@@ -237,28 +279,28 @@ export default function ContactPageClient() {
                   cursor: 'pointer',
                   display: 'block',
                   '&:hover': {
-                    color: '#877449',
+                    color: '#5B9BB5',
                     textDecoration: 'underline'
                   }
                 }}
               >
-                svelte@lukariagroup.com
+                {email}
               </Typography>
             </Box>
 
             <Box sx={{ 
-              backgroundColor: '#36454F', 
+              backgroundColor: '#5B9BB5', 
               p: 0.625, 
               borderRadius: 2,
               mb: 3
             }}>
               <Phone sx={{ 
                 fontSize: 48, 
-                color: '#877449', 
+                color: '#5B9BB5', 
                 mb: 2 
               }} />
               <Typography variant="h5" sx={{ 
-                color: '#877449', 
+                color: '#5B9BB5', 
                 fontWeight: 600, 
                 mb: 2 
               }}>
@@ -267,7 +309,7 @@ export default function ContactPageClient() {
               <Typography 
                 variant="h6" 
                 component="a"
-                href="tel:+18762903659"
+                href={phoneTel || undefined}
                 sx={{ 
                   color: 'white',
                   fontFamily: 'monospace',
@@ -275,19 +317,20 @@ export default function ContactPageClient() {
                   cursor: 'pointer',
                   display: 'block',
                   '&:hover': {
-                    color: '#877449',
+                    color: '#5B9BB5',
                     textDecoration: 'underline'
                   }
                 }}
               >
-                876-290-3659
+                {phone}
               </Typography>
             </Box>
 
             <Box sx={{ 
-              backgroundColor: '#36454F', 
+              backgroundColor: '#5B9BB5', 
               p: 0.625, 
-              borderRadius: 2
+              borderRadius: 2,
+              mb: 3
             }}>
               <WhatsApp sx={{ 
                 fontSize: 48, 
@@ -304,7 +347,7 @@ export default function ContactPageClient() {
               <Typography 
                 variant="h6" 
                 component="a"
-                href="https://wa.me/18762903659"
+                href={whatsappHref || undefined}
                 target="_blank"
                 rel="noopener noreferrer"
                 sx={{ 
@@ -319,10 +362,10 @@ export default function ContactPageClient() {
                   }
                 }}
               >
-                876-290-3659
+                {phone}
               </Typography>
               <Typography variant="body2" sx={{ 
-                color: '#877449', 
+                color: '#5B9BB5', 
                 mt: 2,
                 fontStyle: 'italic'
               }}>
@@ -330,67 +373,92 @@ export default function ContactPageClient() {
               </Typography>
             </Box>
 
-            <Box sx={{ 
-              backgroundColor: '#36454F', 
-              p: 0.625, 
-              borderRadius: 2,
-              mt: 3
-            }}>
-              <Star sx={{ 
-                fontSize: 48, 
-                color: '#FFD700', 
-                mb: 2 
-              }} />
-              <Typography variant="h5" sx={{ 
-                color: '#FFD700', 
-                fontWeight: 600, 
-                mb: 2 
-              }}>
-                Review us on Google
-              </Typography>
-              <Box 
-                component="img"
-                src="/images/svelte review qr code.webp"
-                alt="Scan to review us on Google"
+            {address ? (
+              <Box
                 sx={{
-                  width: '120px',
-                  height: '120px',
-                  display: 'block',
-                  mx: 'auto',
-                  mb: 2,
-                  borderRadius: 1,
-                  backgroundColor: 'white',
-                  p: 0.5
-                }}
-              />
-              <Typography 
-                variant="h6" 
-                component="a"
-                href="https://g.page/r/CUDqgH0L5TaJEBM/review"
-                target="_blank"
-                rel="noopener noreferrer"
-                sx={{ 
-                  color: 'white',
-                  fontFamily: 'monospace',
-                  textDecoration: 'none',
-                  cursor: 'pointer',
-                  display: 'block',
-                  '&:hover': {
-                    color: '#FFD700',
-                    textDecoration: 'underline'
-                  }
+                  backgroundColor: '#5B9BB5',
+                  p: 2,
+                  borderRadius: 2,
+                  mb: 3,
                 }}
               >
-                Leave a Review
-              </Typography>
-              <Typography variant="body2" sx={{ 
-                color: '#877449', 
-                mt: 2,
-                fontStyle: 'italic'
+                <Place sx={{ fontSize: 40, color: '#5B9BB5', mb: 1 }} />
+                <Typography variant="h5" sx={{ color: '#5B9BB5', fontWeight: 600, mb: 1 }}>
+                  Address
+                </Typography>
+                <Typography variant="body1" sx={{ color: 'white', whiteSpace: 'pre-wrap' }}>
+                  {address}
+                </Typography>
+              </Box>
+            ) : null}
+
+            {review ? (
+              <Box sx={{ 
+                backgroundColor: '#5B9BB5', 
+                p: 0.625, 
+                borderRadius: 2,
+                mt: 3
               }}>
-                Scan the QR code or click the link to share your experience with us
-              </Typography>
-            </Box>
+                <Star sx={{ 
+                  fontSize: 48, 
+                  color: '#FFD700', 
+                  mb: 2 
+                }} />
+                <Typography variant="h5" sx={{ 
+                  color: '#FFD700', 
+                  fontWeight: 600, 
+                  mb: 2 
+                }}>
+                  {review.title || 'Review us on Google'}
+                </Typography>
+                {review.qrImageUrl ? (
+                  <Box 
+                    component="img"
+                    src={review.qrImageUrl}
+                    alt="Scan to leave a review"
+                    sx={{
+                      width: '120px',
+                      height: '120px',
+                      display: 'block',
+                      mx: 'auto',
+                      mb: 2,
+                      borderRadius: 1,
+                      backgroundColor: 'white',
+                      p: 0.5
+                    }}
+                  />
+                ) : null}
+                <Typography 
+                  variant="h6" 
+                  component="a"
+                  href={review.linkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  sx={{ 
+                    color: 'white',
+                    fontFamily: 'monospace',
+                    textDecoration: 'none',
+                    cursor: 'pointer',
+                    display: 'block',
+                    '&:hover': {
+                      color: '#FFD700',
+                      textDecoration: 'underline'
+                    }
+                  }}
+                >
+                  {review.linkLabel || 'Leave a Review'}
+                </Typography>
+                {review.helpText ? (
+                  <Typography variant="body2" sx={{ 
+                    color: '#5B9BB5', 
+                    mt: 2,
+                    fontStyle: 'italic'
+                  }}>
+                    {review.helpText}
+                  </Typography>
+                ) : null}
+              </Box>
+            ) : null}
             </Box>
           </Card>
         </Container>

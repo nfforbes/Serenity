@@ -142,8 +142,8 @@ async function sendEmail(appointmentData, userName) {
         toRecipients: [
           {
             emailAddress: {
-              address: "svelte@lukariagroup.com",
-              name: "svelte"
+              address: "serenity@lukariagroup.com",
+              name: "serenity"
             },
           },
         ],

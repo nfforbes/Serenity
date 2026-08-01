@@ -18,9 +18,9 @@ export default function PrivacyPolicy() {
   return (
     <>
       <SEO
-        title="Privacy Policy | Medical Weight Loss Jamaica | Svelte by LuKaria"
-        description="Privacy policy for Svelte by LuKaria medical weight loss Jamaica. How we protect your health information and maintain HIPAA compliance for doctor-guided GLP-1 weight loss care."
-        keywords="privacy policy, HIPAA compliance, medical weight loss privacy, patient privacy Jamaica, telehealth privacy, medical data protection, doctor-guided care, Dr. Kadria Fairclough"
+        title="Privacy Policy | Mental Health Care Jamaica | Serenity by LuKaria"
+        description="Privacy policy for Serenity by LuKaria mental health care in Jamaica. How we protect your health information for doctor-guided virtual care."
+        keywords="privacy policy, HIPAA compliance, mental health privacy, patient privacy Jamaica, telehealth privacy, medical data protection, doctor-guided care, Dr. Kadria Fairclough"
         canonical="https://www.lukariagroup.com/privacy-policy"
       />
       <PublicTopMenu currentPath="/privacy-policy" />
@@ -33,13 +33,13 @@ export default function PrivacyPolicy() {
           left: 0,
           right: 0,
           height: 64,
-          backgroundColor: '#000000',
+          backgroundColor: '#ffffff',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           px: 3,
           zIndex: 1000,
-          borderBottom: '1px solid rgba(255,255,255,0.1)'
+          borderBottom: '1px solid rgba(91, 155, 181, 0.2)'
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
@@ -54,10 +54,10 @@ export default function PrivacyPolicy() {
               display: { xs: 'none', sm: 'block' }
             }}
           />
-          <Typography variant="h5" component="span" className="Svelte_logo">
-            Svelte
+          <Typography variant="h5" component="span" className="Serenity_logo">
+            Serenity
           </Typography>
-          <Typography variant="body1" component="span" className="svelte_post_script">
+          <Typography variant="body1" component="span" className="serenity_post_script">
             by LuKaria
           </Typography>
         </Box>
@@ -73,14 +73,14 @@ export default function PrivacyPolicy() {
                 gap: 1,
                 px: 2,
                 py: 1,
-                backgroundColor: '#36454F',
-                color: '#877449',
+                backgroundColor: '#5B9BB5',
+                color: '#ffffff',
                 borderRadius: 1,
                 cursor: 'pointer',
                 textTransform: 'none',
                 minWidth: { xs: 'auto', sm: '64px' },
                 '&:hover': {
-                  backgroundColor: '#2C3E50',
+                  backgroundColor: '#3D7A94',
                 }
               }}
             >
@@ -104,7 +104,7 @@ export default function PrivacyPolicy() {
           </Typography>
 
           <Typography variant="body1" paragraph>
-            At Svelte by LuKaria, your privacy is a top priority. This Privacy Policy explains how we collect, use, disclose, and safeguard your personal information when you use our virtual medical weight loss services, including the prescription and delivery of GLP-1 medications. By accessing our platform or using our services, you agree to the terms of this Privacy Policy.
+            At Serenity by LuKaria, your privacy is a top priority. This Privacy Policy explains how we collect, use, disclose, and safeguard your personal information when you use our virtual mental health care services. By accessing our platform or using our services, you agree to the terms of this Privacy Policy.
           </Typography>
 
           <Divider sx={{ mb: 4 }} />
@@ -142,7 +142,7 @@ export default function PrivacyPolicy() {
                 <ul>
                   <li>Diagnoses</li>
                   <li>Treatment plans</li>
-                  <li>Prescriptions (including GLP-1 medications)</li>
+                  <li>Prescriptions (when medically appropriate)</li>
                   <li>Progress reports and health outcomes</li>
                 </ul>
               </Typography>
@@ -173,9 +173,9 @@ export default function PrivacyPolicy() {
               </Typography>
               <Typography variant="body1" component="div">
                 <ul>
-                  <li>Provide personalized medical weight loss care</li>
-                  <li>Prescribe and manage GLP-1 medications</li>
-                  <li>Coordinate medication delivery</li>
+                  <li>Provide personalized mental health care</li>
+                  <li>Prescribe and manage medications when medically appropriate</li>
+                  <li>Coordinate care and follow-up</li>
                   <li>Monitor health progress and outcomes</li>
                   <li>Communicate with you regarding appointments, updates, and support</li>
                   <li>Comply with legal, regulatory, and clinical obligations</li>
@@ -193,7 +193,7 @@ export default function PrivacyPolicy() {
               </Typography>
               <Typography variant="body1" component="div">
                 <ul>
-                  <li>Healthcare professionals within Svelte by LuKaria for treatment and care coordination</li>
+                  <li>Healthcare professionals within Serenity by LuKaria for treatment and care coordination</li>
                   <li>Pharmacies and delivery partners for prescription fulfillment and medication delivery</li>
                   <li>Technology providers (e.g., hosting, payment processing) who support our platform, under strict confidentiality agreements</li>
                   <li>Regulatory authorities, when required by law (e.g., for public health, legal investigations, or audit purposes)</li>
@@ -221,7 +221,7 @@ export default function PrivacyPolicy() {
                 </ul>
               </Typography>
               <Typography variant="body1" paragraph>
-                To exercise any of these rights, contact us at svelte@lukariagroup.com.
+                To exercise any of these rights, contact us at serenity@lukariagroup.com.
               </Typography>
             </Box>
 
@@ -260,8 +260,8 @@ export default function PrivacyPolicy() {
                 If you have questions about this Privacy Policy or how we handle your information, please contact:
               </Typography>
               <Typography variant="body1">
-                Svelte by LuKaria<br />
-                Email: svelte@lukariagroup.com<br />
+                Serenity by LuKaria<br />
+                Email: serenity@lukariagroup.com<br />
                 Phone: 876-290-3659
               </Typography>
             </Box>

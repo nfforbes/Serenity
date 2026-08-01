@@ -51,57 +51,81 @@ function* bookAppointment(action) {
   }
 }
 
-// Handle schedule completion
+// Handle schedule completion (Calendly embed or legacy CarePatron)
 function* completeSchedule(action) {
   try {
-    const { appointmentData } = action.payload;
-    
+    const payload = action.payload || {};
+    const appointmentData = payload.appointmentData || payload;
+
     yield put(setBookingStatus(true));
     yield put(setBookingError(null));
-    
-    // Call API to save appointment to MongoDB
-    const response = yield call(saveAppointment, appointmentData);
-    
-    if (response.success) {
-      console.log('✅ Appointment saved to database:', response.data);
-      
-      // Update Redux store with saved data
-      yield put(setCurrentAppointment(response.data.appointmentDetails));
+
+    const isCalendly =
+      payload?.event?.uri ||
+      payload?.invitee?.uri ||
+      payload?.source === 'calendly' ||
+      appointmentData?.source === 'calendly';
+
+    // Calendly: Mongo is filled by webhook / sync-from-calendly; still mark portal gate done
+    if (isCalendly) {
+      yield put(
+        setCurrentAppointment({
+          date: appointmentData?.event?.start_time || null,
+          provider: appointmentData?.event?.name || 'Calendly',
+          type: 'consultation',
+          meetingUrl: appointmentData?.event?.location?.join_url || null,
+          rescheduleUrl: appointmentData?.invitee?.reschedule_url || null,
+          cancelUrl: appointmentData?.invitee?.cancel_url || null,
+        })
+      );
       yield put(setScheduleCompleted(true));
       yield put(setIsScheduled(true));
-      
-      // Update user_metadata.scheduled in Auth0
+
       try {
-        console.log('📝 Updating user_metadata.scheduled in Auth0...');
         const metadataResponse = yield call(fetch, '/api/profile/save', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            user_metadata: {
-              scheduled: true
-            }
+            user_metadata: { scheduled: true },
           }),
         });
-        
-        if (metadataResponse.ok) {
-          console.log('✅ user_metadata.scheduled updated in Auth0');
-        } else {
+        if (!metadataResponse.ok) {
           console.warn('⚠️ Failed to update user_metadata.scheduled in Auth0');
         }
       } catch (metadataError) {
         console.error('❌ Error updating user_metadata.scheduled:', metadataError);
-        // Don't fail the entire operation if metadata update fails
       }
-      
-      console.log('✅ Schedule completed and saved successfully');
+
+      yield put(setBookingStatus(false));
+      return;
+    }
+
+    const response = yield call(saveAppointment, appointmentData);
+
+    if (response.success) {
+      yield put(setCurrentAppointment(response.data.appointmentDetails));
+      yield put(setScheduleCompleted(true));
+      yield put(setIsScheduled(true));
+
+      try {
+        const metadataResponse = yield call(fetch, '/api/profile/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            user_metadata: { scheduled: true },
+          }),
+        });
+        if (!metadataResponse.ok) {
+          console.warn('⚠️ Failed to update user_metadata.scheduled in Auth0');
+        }
+      } catch (metadataError) {
+        console.error('❌ Error updating user_metadata.scheduled:', metadataError);
+      }
     } else {
       throw new Error('Failed to save appointment to database');
     }
-    
+
     yield put(setBookingStatus(false));
-    
   } catch (error) {
     console.error('❌ Schedule completion error:', error);
     yield put(setBookingStatus(false));

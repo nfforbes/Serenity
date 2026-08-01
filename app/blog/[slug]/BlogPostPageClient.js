@@ -117,7 +117,7 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
   if (loading || !post) {
     return (
       <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: 400 }}>
-        <CircularProgress sx={{ color: '#877449' }} />
+        <CircularProgress sx={{ color: '#5B9BB5' }} />
       </Box>
     );
   }
@@ -147,7 +147,7 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Svelte by LuKaria',
+      name: 'Serenity by LuKaria',
       url: 'https://www.lukariagroup.com',
       logo: {
         '@type': 'ImageObject',
@@ -157,7 +157,7 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
     isPartOf: {
       '@type': 'WebSite',
       '@id': 'https://www.lukariagroup.com/#website',
-      name: 'Svelte by LuKaria',
+      name: 'Serenity by LuKaria',
       url: 'https://www.lukariagroup.com',
     },
     mainEntityOfPage: {
@@ -215,8 +215,8 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
         <Script strategy="afterInteractive" src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`} />
       )}
       <SEO
-        title={`${post.title} | Blog | Svelte by LuKaria`}
-        description={post.content?.slice(0, 160) || 'Blog post from Svelte by LuKaria'}
+        title={`${post.title} | Blog | Serenity by LuKaria`}
+        description={post.content?.slice(0, 160) || 'Blog post from Serenity by LuKaria'}
         canonical={canonicalUrl}
       />
       <script
@@ -236,19 +236,19 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
           left: 0,
           right: 0,
           height: 64,
-          backgroundColor: '#000000',
+          backgroundColor: '#ffffff',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           px: 3,
           zIndex: 1000,
-          borderBottom: '1px solid rgba(255,255,255,0.1)',
+          borderBottom: '1px solid rgba(91, 155, 181, 0.2)',
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
           <Box component="img" src="/images/Lukaria_logo_small.webp" alt="Lukaria Logo" sx={{ width: 48, height: 48, objectFit: 'contain', display: { xs: 'none', sm: 'block' } }} />
-          <Typography variant="h5" component="span" className="Svelte_logo">Svelte</Typography>
-          <Typography variant="body1" component="span" className="svelte_post_script">by LuKaria</Typography>
+          <Typography variant="h5" component="span" className="Serenity_logo">Serenity</Typography>
+          <Typography variant="body1" component="span" className="serenity_post_script">by LuKaria</Typography>
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center' }}>
           {!user ? (
@@ -260,13 +260,13 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
                 gap: 1,
                 px: 2,
                 py: 1,
-                backgroundColor: '#36454F',
-                color: '#877449',
+                backgroundColor: '#5B9BB5',
+                color: '#ffffff',
                 borderRadius: 1,
                 cursor: 'pointer',
                 textTransform: 'none',
                 minWidth: { xs: 'auto', sm: '64px' },
-                '&:hover': { backgroundColor: '#2C3E50' },
+                '&:hover': { backgroundColor: '#3D7A94' },
               }}
             >
               <Login sx={{ fontSize: 20 }} />
@@ -281,12 +281,12 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
                 gap: 1,
                 px: 2,
                 py: 1,
-                border: '1px solid #877449',
-                color: '#877449',
+                border: '1px solid #5B9BB5',
+                color: '#5B9BB5',
                 borderRadius: 1,
                 cursor: 'pointer',
                 textTransform: 'none',
-                '&:hover': { backgroundColor: 'rgba(212,175,55,0.1)' },
+                '&:hover': { backgroundColor: 'rgba(91, 155, 181, 0.1)' },
               }}
             >
               Logout
@@ -297,21 +297,21 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
 
       <Box sx={{ mt: 16, mb: 6, px: 2 }}>
         <Container maxWidth="md">
-          <Paper elevation={2} sx={{ p: 4, backgroundColor: '#1a1a1a' }}>
-            <Typography variant="overline" sx={{ color: isVideoBlog ? '#B8941F' : '#877449', display: 'block', mb: 1 }}>
+          <Paper elevation={2} sx={{ p: 4, backgroundColor: '#F5FAFC' }}>
+            <Typography variant="overline" sx={{ color: isVideoBlog ? '#3D7A94' : '#5B9BB5', display: 'block', mb: 1 }}>
               {isVideoBlog ? 'Video blog' : 'Article'}
             </Typography>
-            <Typography variant="h4" sx={{ color: '#877449', fontWeight: 600, mb: 2 }}>
+            <Typography variant="h4" sx={{ color: '#5B9BB5', fontWeight: 600, mb: 2 }}>
               {post.title}
             </Typography>
-            <Typography variant="body2" sx={{ color: '#877449', opacity: 0.8, mb: 3 }}>
+            <Typography variant="body2" sx={{ color: '#5B9BB5', opacity: 0.8, mb: 3 }}>
               Posted on: {new Date(post.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })} • {post.authorName}
             </Typography>
             {postVideos.map((v, idx) =>
               getYouTubeEmbedUrl(v.url) ? (
                 <Box key={`${v.url}-${idx}`} sx={{ mb: 3 }}>
                   {v.title ? (
-                    <Typography variant="h6" sx={{ color: '#877449', fontWeight: 600, mb: 1.5 }}>
+                    <Typography variant="h6" sx={{ color: '#5B9BB5', fontWeight: 600, mb: 1.5 }}>
                       {v.title}
                     </Typography>
                   ) : null}
@@ -345,7 +345,7 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
                 sx={{ width: '100%', maxHeight: 400, objectFit: 'cover', borderRadius: 1, mb: 3 }}
               />
             )}
-            <Typography variant="body1" sx={{ color: '#877449', lineHeight: 1.8, whiteSpace: 'pre-wrap' }}>
+            <Typography variant="body1" sx={{ color: '#5B9BB5', lineHeight: 1.8, whiteSpace: 'pre-wrap' }}>
               {post.content}
             </Typography>
 
@@ -354,7 +354,7 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
                 <Button
                   variant="outlined"
                   href={`${blogPath}/edit`}
-                  sx={{ borderColor: '#877449', color: '#877449', '&:hover': { borderColor: '#B8941F', backgroundColor: 'rgba(212,175,55,0.1)' } }}
+                  sx={{ borderColor: '#5B9BB5', color: '#5B9BB5', '&:hover': { borderColor: '#3D7A94', backgroundColor: 'rgba(91, 155, 181, 0.1)' } }}
                 >
                   Edit Post
                 </Button>
@@ -367,14 +367,14 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
 
           {relatedPosts.length > 0 && (
             <Box sx={{ mt: 4 }}>
-              <Typography variant="h5" sx={{ color: '#877449', fontWeight: 600, mb: 2 }}>
+              <Typography variant="h5" sx={{ color: '#5B9BB5', fontWeight: 600, mb: 2 }}>
                 Related posts
               </Typography>
-              <Paper elevation={1} sx={{ p: 2, backgroundColor: '#1a1a1a', border: '1px solid #877449' }}>
+              <Paper elevation={1} sx={{ p: 2, backgroundColor: '#F5FAFC', border: '1px solid #5B9BB5' }}>
                 <Box component="ul" sx={{ m: 0, pl: 2.5, '& li': { mb: 1 } }}>
                   {relatedPosts.map((rp) => (
-                    <Typography component="li" key={rp._id} variant="body1" sx={{ color: '#877449' }}>
-                      <Box component="a" href={getPublicBlogPath(rp)} sx={{ color: '#B8941F', textDecoration: 'underline' }}>
+                    <Typography component="li" key={rp._id} variant="body1" sx={{ color: '#5B9BB5' }}>
+                      <Box component="a" href={getPublicBlogPath(rp)} sx={{ color: '#3D7A94', textDecoration: 'underline' }}>
                         {rp.title}
                       </Box>
                     </Typography>
@@ -385,15 +385,15 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
           )}
 
           <Box sx={{ mt: 4 }}>
-            <Typography variant="h5" sx={{ color: '#877449', fontWeight: 600, mb: 2 }}>
+            <Typography variant="h5" sx={{ color: '#5B9BB5', fontWeight: 600, mb: 2 }}>
               Comments
             </Typography>
 
             {success && <Alert severity="success" sx={{ mb: 2 }}>Comment posted!</Alert>}
             {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
 
-            <Paper elevation={2} sx={{ p: 3, mb: 3, backgroundColor: '#1a1a1a' }}>
-              <Typography variant="subtitle2" sx={{ color: '#877449', mb: 2 }}>Leave a comment (no login required)</Typography>
+            <Paper elevation={2} sx={{ p: 3, mb: 3, backgroundColor: '#F5FAFC' }}>
+              <Typography variant="subtitle2" sx={{ color: '#5B9BB5', mb: 2 }}>Leave a comment (no login required)</Typography>
               <Box component="form" onSubmit={handleSubmitComment}>
                 <TextField
                   fullWidth
@@ -401,7 +401,7 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
                   value={commentName}
                   onChange={(e) => setCommentName(e.target.value)}
                   required
-                  sx={{ mb: 2, '& .MuiOutlinedInput-root': { color: '#877449' }, '& .MuiInputLabel-root': { color: '#877449' } }}
+                  sx={{ mb: 2, '& .MuiOutlinedInput-root': { color: '#5B9BB5' }, '& .MuiInputLabel-root': { color: '#5B9BB5' } }}
                 />
                 <TextField
                   fullWidth
@@ -411,13 +411,13 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
                   value={commentContent}
                   onChange={(e) => setCommentContent(e.target.value)}
                   required
-                  sx={{ mb: 2, '& .MuiOutlinedInput-root': { color: '#877449' }, '& .MuiInputLabel-root': { color: '#877449' } }}
+                  sx={{ mb: 2, '& .MuiOutlinedInput-root': { color: '#5B9BB5' }, '& .MuiInputLabel-root': { color: '#5B9BB5' } }}
                 />
                 <Button
                   type="submit"
                   variant="contained"
                   disabled={submitting}
-                  sx={{ backgroundColor: '#877449', color: '#000', '&:hover': { backgroundColor: '#B8941F' } }}
+                  sx={{ backgroundColor: '#5B9BB5', color: '#000', '&:hover': { backgroundColor: '#3D7A94' } }}
                 >
                   {submitting ? 'Posting...' : 'Post Comment'}
                 </Button>
@@ -425,18 +425,18 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
             </Paper>
 
             {(post.comments || []).length === 0 ? (
-              <Typography variant="body2" sx={{ color: '#877449', opacity: 0.8 }}>No comments yet. Be the first!</Typography>
+              <Typography variant="body2" sx={{ color: '#5B9BB5', opacity: 0.8 }}>No comments yet. Be the first!</Typography>
             ) : (
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 {post.comments.map((c) => (
-                  <Paper key={c.id} elevation={1} sx={{ p: 2, backgroundColor: '#2C3E50', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                  <Paper key={c.id} elevation={1} sx={{ p: 2, backgroundColor: '#EBF4F8', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                     <Box>
-                      <Typography variant="subtitle2" sx={{ color: '#877449', fontWeight: 600 }}>{c.authorName}</Typography>
-                      <Typography variant="body2" sx={{ color: '#877449', mt: 0.5 }}>{c.content}</Typography>
-                      <Typography variant="caption" sx={{ color: '#877449', opacity: 0.7 }}>{new Date(c.createdAt).toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</Typography>
+                      <Typography variant="subtitle2" sx={{ color: '#5B9BB5', fontWeight: 600 }}>{c.authorName}</Typography>
+                      <Typography variant="body2" sx={{ color: '#5B9BB5', mt: 0.5 }}>{c.content}</Typography>
+                      <Typography variant="caption" sx={{ color: '#5B9BB5', opacity: 0.7 }}>{new Date(c.createdAt).toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</Typography>
                     </Box>
                     {isDoctorOrAdmin && (
-                      <IconButton size="small" onClick={() => handleDeleteComment(c.id)} sx={{ color: '#877449' }} title="Remove comment">
+                      <IconButton size="small" onClick={() => handleDeleteComment(c.id)} sx={{ color: '#5B9BB5' }} title="Remove comment">
                         <Delete />
                       </IconButton>
                     )}

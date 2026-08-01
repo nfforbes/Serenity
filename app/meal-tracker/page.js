@@ -816,8 +816,8 @@ export default function MealTracker() {
 
                   {/* Items Added to Meal */}
                   {!editingMeal && mealItems.length > 0 && (
-                    <Paper elevation={2} sx={{ p: 2, backgroundColor: '#36454F' }}>
-                      <Typography variant="subtitle2" gutterBottom sx={{ color: '#877449' }}>
+                    <Paper elevation={2} sx={{ p: 2, backgroundColor: '#5B9BB5' }}>
+                      <Typography variant="subtitle2" gutterBottom sx={{ color: '#5B9BB5' }}>
                         Items in this meal ({mealItems.length})
                       </Typography>
                       <List dense>
@@ -826,7 +826,7 @@ export default function MealTracker() {
                             key={item.id}
                             divider={index < mealItems.length - 1}
                             sx={{ 
-                              borderColor: index < mealItems.length - 1 ? '#877449' : 'transparent'
+                              borderColor: index < mealItems.length - 1 ? '#5B9BB5' : 'transparent'
                             }}
                             secondaryAction={
                               <IconButton 
@@ -840,18 +840,18 @@ export default function MealTracker() {
                             }
                           >
                             <ListItemIcon>
-                              <Restaurant fontSize="small" sx={{ color: '#877449' }} />
+                              <Restaurant fontSize="small" sx={{ color: '#5B9BB5' }} />
                             </ListItemIcon>
                             <ListItemText
                               primary={item.name}
                               secondary={`${item.quantity} ${item.unit === 'g' ? 'grams' : item.unit} • ${Math.round(item.calories * item.quantity)} cal`}
-                              primaryTypographyProps={{ sx: { color: '#877449' } }}
-                              secondaryTypographyProps={{ sx: { color: '#B8941F' } }}
+                              primaryTypographyProps={{ sx: { color: '#5B9BB5' } }}
+                              secondaryTypographyProps={{ sx: { color: '#3D7A94' } }}
                             />
                           </ListItem>
                         ))}
                       </List>
-                      <Box sx={{ mt: 2, p: 1, backgroundColor: '#877449', borderRadius: 1 }}>
+                      <Box sx={{ mt: 2, p: 1, backgroundColor: '#5B9BB5', borderRadius: 1 }}>
                         <Typography variant="body2" fontWeight="bold" sx={{ color: '#000' }}>
                           Total: {Math.round(mealItems.reduce((sum, item) => sum + (item.calories * item.quantity), 0))} calories
                         </Typography>
@@ -977,7 +977,7 @@ export default function MealTracker() {
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
-                      <CalendarToday sx={{ color: '#877449' }} />
+                      <CalendarToday sx={{ color: '#5B9BB5' }} />
                     </InputAdornment>
                   ),
                 }}

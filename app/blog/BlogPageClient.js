@@ -74,9 +74,9 @@ export default function BlogPageClient({ initialPosts = [] }) {
         />
       )}
       <SEO
-        title="Blog | Medical Weight Loss Jamaica | Svelte by LuKaria"
-        description="Health and weight loss insights from Svelte by LuKaria. Doctor-guided care tips for GLP-1 weight loss, Ozempic, Mounjaro and healthy living."
-        keywords="weight loss blog Jamaica, GLP-1 weight loss tips, medical weight loss insights, health blog, Dr. Kadria Fairclough"
+        title="Blog | Mental Health Jamaica | Serenity by LuKaria"
+        description="Mental health insights from Serenity by LuKaria—practical guidance on emotional wellbeing, coping, and virtual care in Jamaica."
+        keywords="mental health blog Jamaica, depression anxiety tips, wellbeing insights, Dr. Kadria Fairclough"
         canonical="https://www.lukariagroup.com/blog"
       />
       <PublicTopMenu currentPath="/blog" />
@@ -88,13 +88,13 @@ export default function BlogPageClient({ initialPosts = [] }) {
           left: 0,
           right: 0,
           height: 64,
-          backgroundColor: '#000000',
+          backgroundColor: '#ffffff',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           px: 3,
           zIndex: 1000,
-          borderBottom: '1px solid rgba(255,255,255,0.1)',
+          borderBottom: '1px solid rgba(91, 155, 181, 0.2)',
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
@@ -104,10 +104,10 @@ export default function BlogPageClient({ initialPosts = [] }) {
             alt="Lukaria Logo"
             sx={{ width: 48, height: 48, objectFit: 'contain', display: { xs: 'none', sm: 'block' } }}
           />
-          <Typography variant="h5" component="span" className="Svelte_logo">
-            Svelte
+          <Typography variant="h5" component="span" className="Serenity_logo">
+            Serenity
           </Typography>
-          <Typography variant="body1" component="span" className="svelte_post_script">
+          <Typography variant="body1" component="span" className="serenity_post_script">
             by LuKaria
           </Typography>
         </Box>
@@ -121,13 +121,13 @@ export default function BlogPageClient({ initialPosts = [] }) {
                 gap: 1,
                 px: 2,
                 py: 1,
-                backgroundColor: '#36454F',
-                color: '#877449',
+                backgroundColor: '#5B9BB5',
+                color: '#ffffff',
                 borderRadius: 1,
                 cursor: 'pointer',
                 textTransform: 'none',
                 minWidth: { xs: 'auto', sm: '64px' },
-                '&:hover': { backgroundColor: '#2C3E50' },
+                '&:hover': { backgroundColor: '#3D7A94' },
               }}
             >
               <Login sx={{ fontSize: 20 }} />
@@ -142,12 +142,12 @@ export default function BlogPageClient({ initialPosts = [] }) {
                 gap: 1,
                 px: 2,
                 py: 1,
-                border: '1px solid #877449',
-                color: '#877449',
+                border: '1px solid #5B9BB5',
+                color: '#5B9BB5',
                 borderRadius: 1,
                 cursor: 'pointer',
                 textTransform: 'none',
-                '&:hover': { backgroundColor: 'rgba(212,175,55,0.1)' },
+                '&:hover': { backgroundColor: 'rgba(91, 155, 181, 0.1)' },
               }}
             >
               Logout
@@ -168,47 +168,27 @@ export default function BlogPageClient({ initialPosts = [] }) {
               mb: 4,
             }}
           >
-            <Typography variant="h3" sx={{ color: '#877449', fontFamily: 'sans-serif' }}>
+            <Typography variant="h3" sx={{ color: '#5B9BB5', fontFamily: 'sans-serif' }}>
               Blog
             </Typography>
             {isDoctorOrAdmin && (
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, alignItems: 'center' }}>
-                <Button
-                  variant="contained"
-                  startIcon={<Article />}
-                  href="/blog/new/article"
-                  sx={{ backgroundColor: '#877449', color: '#000', '&:hover': { backgroundColor: '#B8941F' } }}
-                >
-                  New article
-                </Button>
-                <Button
-                  variant="contained"
-                  startIcon={<OndemandVideo />}
-                  href="/blog/new/video"
-                  sx={{ backgroundColor: '#B8941F', color: '#000', '&:hover': { backgroundColor: '#877449' } }}
-                >
-                  New video blog
-                </Button>
-                <Button
-                  variant="text"
-                  size="small"
-                  component="a"
-                  href="/blog/new"
-                  startIcon={<Add />}
-                  sx={{ color: '#877449', textTransform: 'none' }}
-                >
-                  Compare formats
-                </Button>
-              </Box>
+              <Button
+                variant="contained"
+                startIcon={<Add />}
+                href="/admin/blog"
+                sx={{ backgroundColor: '#5B9BB5', color: '#000', '&:hover': { backgroundColor: '#3D7A94' } }}
+              >
+                Manage Blog
+              </Button>
             )}
           </Box>
 
           {loading ? (
             <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
-              <CircularProgress sx={{ color: '#877449' }} />
+              <CircularProgress sx={{ color: '#5B9BB5' }} />
             </Box>
           ) : posts.length === 0 ? (
-            <Typography variant="body1" sx={{ color: '#877449', textAlign: 'center', py: 6 }}>
+            <Typography variant="body1" sx={{ color: '#5B9BB5', textAlign: 'center', py: 6 }}>
               No blog posts yet. Check back soon!
             </Typography>
           ) : (
@@ -232,8 +212,8 @@ export default function BlogPageClient({ initialPosts = [] }) {
                           height: '100%',
                           display: 'flex',
                           flexDirection: 'column',
-                          backgroundColor: '#1a1a1a',
-                          border: '1px solid #877449',
+                          backgroundColor: '#F5FAFC',
+                          border: '1px solid #5B9BB5',
                         }}
                       >
                         <CardActionArea
@@ -262,7 +242,7 @@ export default function BlogPageClient({ initialPosts = [] }) {
                                 sx={{
                                   position: 'absolute',
                                   fontSize: 56,
-                                  color: '#877449',
+                                  color: '#5B9BB5',
                                   filter: 'drop-shadow(0 0 4px #000)',
                                 }}
                               />
@@ -282,26 +262,26 @@ export default function BlogPageClient({ initialPosts = [] }) {
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
-                                backgroundColor: '#2C3E50',
+                                backgroundColor: '#EBF4F8',
                               }}
                             >
-                              <Article sx={{ fontSize: 64, color: '#877449' }} />
+                              <Article sx={{ fontSize: 64, color: '#5B9BB5' }} />
                             </Box>
                           )}
                           <CardContent sx={{ flexGrow: 1 }}>
                             <Typography
                               variant="overline"
-                              sx={{ color: isVideo ? '#B8941F' : '#877449', display: 'block', mb: 0.5 }}
+                              sx={{ color: isVideo ? '#3D7A94' : '#5B9BB5', display: 'block', mb: 0.5 }}
                             >
                               {isVideo ? 'Video blog' : 'Article'}
                             </Typography>
-                            <Typography variant="h6" sx={{ color: '#877449', fontWeight: 600, mb: 1 }}>
+                            <Typography variant="h6" sx={{ color: '#5B9BB5', fontWeight: 600, mb: 1 }}>
                               {post.title}
                             </Typography>
                             <Typography
                               variant="body2"
                               sx={{
-                                color: '#877449',
+                                color: '#5B9BB5',
                                 display: '-webkit-box',
                                 WebkitLineClamp: 3,
                                 WebkitBoxOrient: 'vertical',
@@ -310,7 +290,7 @@ export default function BlogPageClient({ initialPosts = [] }) {
                             >
                               {post.content}
                             </Typography>
-                            <Typography variant="caption" sx={{ color: '#877449', opacity: 0.8, display: 'block', mt: 1 }}>
+                            <Typography variant="caption" sx={{ color: '#5B9BB5', opacity: 0.8, display: 'block', mt: 1 }}>
                               Posted on: {new Date(post.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })} • {post.authorName}
                             </Typography>
                           </CardContent>
@@ -326,7 +306,7 @@ export default function BlogPageClient({ initialPosts = [] }) {
                         <Typography
                           variant="h4"
                           sx={{
-                            color: '#877449',
+                            color: '#5B9BB5',
                             fontFamily: 'sans-serif',
                             mb: 1,
                             display: 'flex',
@@ -337,7 +317,7 @@ export default function BlogPageClient({ initialPosts = [] }) {
                           <OndemandVideo sx={{ fontSize: 36 }} />
                           Video blogs
                         </Typography>
-                        <Typography variant="body2" sx={{ color: '#877449', opacity: 0.9, mb: 3 }}>
+                        <Typography variant="body2" sx={{ color: '#5B9BB5', opacity: 0.9, mb: 3 }}>
                           Video-first posts with embedded YouTube from our team (a separate format from articles).
                         </Typography>
                         <Grid container spacing={3}>
@@ -353,9 +333,9 @@ export default function BlogPageClient({ initialPosts = [] }) {
                               onChange={(_, p) => setVideoPage(p)}
                               color="primary"
                               sx={{
-                                '& .MuiPaginationItem-root': { color: '#877449' },
-                                '& .Mui-selected': { color: '#000', backgroundColor: '#877449' },
-                                '& .MuiPaginationItem-root:hover': { backgroundColor: 'rgba(212,175,55,0.2)' },
+                                '& .MuiPaginationItem-root': { color: '#5B9BB5' },
+                                '& .Mui-selected': { color: '#000', backgroundColor: '#5B9BB5' },
+                                '& .MuiPaginationItem-root:hover': { backgroundColor: 'rgba(91, 155, 181, 0.2)' },
                               }}
                             />
                           </Stack>
@@ -364,7 +344,7 @@ export default function BlogPageClient({ initialPosts = [] }) {
                     )}
                     {articlePosts.length > 0 && (
                       <Box>
-                        <Typography variant="h4" sx={{ color: '#877449', fontFamily: 'sans-serif', mb: 3 }}>
+                        <Typography variant="h4" sx={{ color: '#5B9BB5', fontFamily: 'sans-serif', mb: 3 }}>
                           Articles
                         </Typography>
                         <Grid container spacing={3}>
@@ -380,9 +360,9 @@ export default function BlogPageClient({ initialPosts = [] }) {
                               onChange={(_, p) => setArticlePage(p)}
                               color="primary"
                               sx={{
-                                '& .MuiPaginationItem-root': { color: '#877449' },
-                                '& .Mui-selected': { color: '#000', backgroundColor: '#877449' },
-                                '& .MuiPaginationItem-root:hover': { backgroundColor: 'rgba(212,175,55,0.2)' },
+                                '& .MuiPaginationItem-root': { color: '#5B9BB5' },
+                                '& .Mui-selected': { color: '#000', backgroundColor: '#5B9BB5' },
+                                '& .MuiPaginationItem-root:hover': { backgroundColor: 'rgba(91, 155, 181, 0.2)' },
                               }}
                             />
                           </Stack>

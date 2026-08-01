@@ -5,7 +5,7 @@
   background-color: #ffffff;
   padding: 3rem 1rem 3.5rem;
   box-sizing: border-box;
-  border-top: 1px solid rgba(135, 116, 73, 0.25);
+  border-top: 1px solid rgba(91, 155, 181, 0.25);
 }
 
 .yguideInner {
@@ -109,8 +109,8 @@
 .disclaimer {
   margin-top: 2rem;
   padding: 1.25rem 1.25rem 1.25rem 1rem;
-  background-color: #faf8f5;
-  border-left: 4px solid #877449;
+  background-color: #F5FAFC;
+  border-left: 4px solid #5B9BB5;
   border-radius: 0 4px 4px 0;
 }
 

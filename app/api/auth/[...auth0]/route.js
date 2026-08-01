@@ -1,7 +1,10 @@
 import { handleAuth, handleLogin, handleCallback, handleLogout } from '@auth0/nextjs-auth0';
+import { upsertUserOnLogin } from '../../../../lib/users';
+import { normalizeRoles } from '../../../../lib/roles';
 
 const auth0Handler = handleAuth({
   login: handleLogin({
+    returnTo: '/dashboard',
     authorizationParams: {
       scope: 'openid profile email',
     },
@@ -9,42 +12,43 @@ const auth0Handler = handleAuth({
   callback: handleCallback({
     afterCallback: async (req, session) => {
       console.log('🔐 Auth Callback - Processing session');
-      
-      // Ensure user_metadata and app_metadata are included
+
       if (session?.user) {
         console.log('📋 Session user:', {
           sub: session.user.sub,
           email: session.user.email,
           name: session.user.name,
         });
-        
-        // Process custom claims from Auth0
+
+        // Seed groups from Auth0 claims before Mongo upsert (used on first login)
         if (session.user['https://lukariagroup.com/roles']) {
           session.user.groups = session.user['https://lukariagroup.com/roles'];
-          console.log('✅ Groups loaded:', session.user.groups);
         }
-        
-        // Check for user_metadata in custom claims
+
         if (session.user['https://lukariagroup.com/user_metadata']) {
           session.user.user_metadata = session.user['https://lukariagroup.com/user_metadata'];
-          console.log('✅ user_metadata loaded from custom claims');
-        } else if (session.user.user_metadata) {
-          console.log('✅ user_metadata loaded directly');
-        } else {
-          console.log('⚠️ No user_metadata found in session');
         }
-        
-        // Check for app_metadata in custom claims
+
         if (session.user['https://lukariagroup.com/app_metadata']) {
           session.user.app_metadata = session.user['https://lukariagroup.com/app_metadata'];
-          console.log('✅ app_metadata loaded from custom claims');
-        } else if (session.user.app_metadata) {
-          console.log('✅ app_metadata loaded directly');
-        } else {
-          console.log('⚠️ No app_metadata found in session');
+        }
+
+        // Persist user in Mongo; Mongo roles become session source of truth
+        try {
+          const mongoUser = await upsertUserOnLogin(session.user);
+          const roles = normalizeRoles(mongoUser?.roles);
+          session.user.groups = roles;
+          session.user.roles = roles;
+          console.log('✅ Mongo user synced; roles:', roles);
+        } catch (err) {
+          console.error('❌ Failed to sync user to Mongo:', err);
+          // Fall back to Auth0 claim roles so login still succeeds
+          if (!session.user.groups) {
+            session.user.groups = session.user['https://lukariagroup.com/roles'] || ['Patient'];
+          }
         }
       }
-      
+
       return session;
     },
   }),
@@ -54,17 +58,13 @@ const auth0Handler = handleAuth({
 });
 
 export async function GET(request, context) {
-  // Await params in Next.js 15
   const params = await context.params;
-  // Create a new context object with the awaited params
   const newContext = { ...context, params };
   return auth0Handler(request, newContext);
 }
 
 export async function POST(request, context) {
-  // Await params in Next.js 15
   const params = await context.params;
-  // Create a new context object with the awaited params
   const newContext = { ...context, params };
   return auth0Handler(request, newContext);
 }

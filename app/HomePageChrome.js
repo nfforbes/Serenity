@@ -55,9 +55,9 @@ export default function HomePageChrome({ children }) {
               variant="contained"
               onClick={() => (window.location.href = '/api/auth/login')}
               sx={{
-                backgroundColor: '#877449',
-                color: '#000000',
-                '&:hover': { backgroundColor: '#6b5d3a' },
+                backgroundColor: '#5B9BB5',
+                color: '#ffffff',
+                '&:hover': { backgroundColor: '#3D7A94' },
               }}
             >
               Try Login Again
@@ -78,7 +78,7 @@ export default function HomePageChrome({ children }) {
       <Container maxWidth="xl" sx={{ mt: 8, textAlign: 'center' }}>
         <CircularProgress />
         <Typography variant="h6" sx={{ mt: 2 }}>
-          {isOnlyDoctor ? 'Redirecting to Administration...' : 'Redirecting to Dashboard...'}
+          {isOnlyDoctor ? 'Redirecting to User Management...' : 'Redirecting to Dashboard...'}
         </Typography>
       </Container>
     );
@@ -114,7 +114,7 @@ export default function HomePageChrome({ children }) {
       <SEO
         title={SITE_DEFAULT_TITLE}
         description={SITE_DEFAULT_DESCRIPTION}
-        keywords="weight loss Jamaica, physician-supervised weight loss, GLP-1 Jamaica, Ozempic Jamaica, Mounjaro Jamaica, Tirzepatide, medical weight loss Jamaica, virtual weight loss clinic, telemedicine Jamaica, free consultation, Dr. Kadria Fairclough"
+        keywords="mental health Jamaica, depression Jamaica, anxiety Jamaica, bipolar disorder, schizophrenia support, suicide prevention, physician-guided virtual care, telemedicine Jamaica, free consultation, Dr. Kadria Fairclough"
         canonical="https://www.lukariagroup.com"
       />
       <PublicTopMenu currentPath="/" />
@@ -126,13 +126,13 @@ export default function HomePageChrome({ children }) {
           left: 0,
           right: 0,
           height: 64,
-          backgroundColor: '#000000',
+          backgroundColor: '#ffffff',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           px: 3,
           zIndex: 1000,
-          borderBottom: '1px solid rgba(255,255,255,0.1)',
+          borderBottom: '1px solid rgba(91, 155, 181, 0.2)',
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
@@ -149,10 +149,10 @@ export default function HomePageChrome({ children }) {
               display: { xs: 'none', sm: 'block' },
             }}
           />
-          <Typography variant="h5" component="span" className="Svelte_logo">
-            Svelte
+          <Typography variant="h5" component="span" className="Serenity_logo">
+            Serenity
           </Typography>
-          <Typography variant="body1" component="span" className="svelte_post_script">
+          <Typography variant="body1" component="span" className="serenity_post_script">
             by LuKaria
           </Typography>
         </Box>
@@ -165,11 +165,11 @@ export default function HomePageChrome({ children }) {
               startIcon={<Login />}
               sx={{
                 textTransform: 'none',
-                backgroundColor: '#36454F',
-                color: '#877449',
+                backgroundColor: '#5B9BB5',
+                color: '#ffffff',
                 minWidth: { xs: 'auto', sm: '64px' },
                 px: { xs: 1, sm: 2 },
-                '&:hover': { backgroundColor: '#2C3E50' },
+                '&:hover': { backgroundColor: '#3D7A94' },
               }}
             >
               Sign-up/Login
@@ -182,13 +182,13 @@ export default function HomePageChrome({ children }) {
               variant="outlined"
               sx={{
                 textTransform: 'none',
-                borderColor: '#877449',
-                color: '#877449',
+                borderColor: '#5B9BB5',
+                color: '#5B9BB5',
                 minWidth: { xs: 'auto', sm: '64px' },
                 px: { xs: 1, sm: 2 },
                 '&:hover': {
-                  borderColor: '#877449',
-                  backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                  borderColor: '#5B9BB5',
+                  backgroundColor: 'rgba(91, 155, 181, 0.1)',
                 },
               }}
             >

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import styles from './home-ymyl.module.css';
 
-const GLP1_CONSULT_IMAGE = '/images/WhatsApp Image 2026-06-14 at 11.58.55 AM (1).webp';
+const CONSULT_IMAGE = '/images/WhatsApp Image 2026-06-14 at 11.58.55 AM (1).webp';
 
 /**
  * Physician-led YMYL homepage copy (crawlable in initial HTML).
@@ -10,13 +10,13 @@ export default function HomeYmyGuide() {
   return (
     <section
       className={`${styles.yguide} home-snap-section`}
-      aria-label="In-depth guide: GLP-1 therapy, eligibility, and virtual care in Jamaica"
+      aria-label="In-depth guide: mental health care and virtual consultations in Jamaica"
     >
       <div className={styles.yguideInner}>
         <div className={styles.yguideSplit}>
           <div className={styles.yguideSplitFigure}>
             <Image
-              src={GLP1_CONSULT_IMAGE}
+              src={CONSULT_IMAGE}
               alt="Doctor explaining medical information to a patient during a consultation"
               width={420}
               height={520}
@@ -28,28 +28,28 @@ export default function HomeYmyGuide() {
             />
           </div>
           <div className={styles.yguideSplitText}>
-            <h2 className={styles.yguideH2}>How GLP-1 medications support weight loss (simple explanation)</h2>
+            <h2 className={styles.yguideH2}>How physician-guided mental health care works</h2>
             <p>
-              GLP-1 (glucagon-like peptide-1) medicines are prescription drugs used for chronic weight management in selected
-              adults. They mimic or amplify signals your body already uses to regulate appetite and blood sugar. They also slow down
-              how quickly food leaves your stomach. In practice, this means many people feel full sooner, think about food less often,
-              and find it easier to stick with the nutrition and movement habits their clinician recommends. Newer medications like{' '}
-              <span className={styles.strong}>Tirzepatide</span> also help your body to release insulin more effectively thereby
-              helping to stabilize blood sugar levels. <span className={styles.strong}>Semaglutide</span> and{' '}
-              <span className={styles.strong}>Tirzepatide</span> (and brand names you may know, like Ozempic, Wegovy, Zepbound or
-              Mounjaro) are not “shortcuts”; they are tools used together with diet, activity, and medical monitoring. They can have
-              side effects, most commonly nausea and digestive upset. However, rare but serious side effects may occur. This is why
-              they require a prescribing physician, informed consent, and follow-up.
+              Mental health care starts with being heard. In a virtual consultation, your physician reviews your
+              history, explores symptoms such as low mood, anxiety, sleep changes, or mood swings, and discusses
+              options that may include education, lifestyle supports, therapy partnerships, and medication when
+              clinically appropriate. Care for concerns related to{' '}
+              <span className={styles.strong}>depression</span>,{' '}
+              <span className={styles.strong}>anxiety</span>,{' '}
+              <span className={styles.strong}>bipolar disorder</span>, and{' '}
+              <span className={styles.strong}>schizophrenia</span> is individualized—there is no one-size plan.
+              Follow-up matters so progress and safety can be monitored over time.
             </p>
           </div>
         </div>
 
         <h2 className={styles.yguideH2}>Why medical oversight matters</h2>
         <p>
-          Weight-loss medications like GLP-1s may impact overall health. Using them without proper medical guidance—through overseas
-          orders, self-direction, or telehealth with little follow-up—can be risky. When choosing a weight-loss clinic in Jamaica,
-          look for clear physician leadership, accessible practice information, informed consent, and a plan for urgent concerns.
-          At Svelte by LuKaria, care is physician-led, educational, and documented, not based on social media hype.
+          Mental health challenges can be complex and sometimes urgent. Self-diagnosis from social media or
+          unsupervised medication use can be risky. When choosing virtual care in Jamaica, look for clear
+          physician leadership, informed consent, accessible practice information, and a plan for urgent
+          concerns. At Serenity by LuKaria, care is physician-led, educational, and documented. If you are in
+          immediate danger, call local emergency services (Jamaica: 119)—this website is not a crisis hotline.
         </p>
 
         <aside className={styles.disclaimer} aria-label="Medical disclaimer">
@@ -61,9 +61,9 @@ export default function HomeYmyGuide() {
             immediately.
           </p>
           <ul>
-            <li>GLP-1 medications require a prescription and monitoring by a licensed clinician.</li>
+            <li>Medication, when used, requires a prescription and monitoring by a licensed clinician.</li>
             <li>Results vary; testimonials or examples do not predict your outcome.</li>
-            <li>Drug names (e.g., Ozempic, Mounjaro, Wegovy, Zepbound) are examples; availability and labeling differ by jurisdiction.</li>
+            <li>Topic pages (depression, anxiety, bipolar disorder, schizophrenia, suicide prevention) are educational, not diagnoses.</li>
             <li>
               Telehealth has limits: some findings require in-person examination, imaging, or labs at a facility near you when your
               doctor orders them.

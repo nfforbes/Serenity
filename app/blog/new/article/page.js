@@ -12,6 +12,7 @@ import {
   CircularProgress,
   Alert,
 } from '@mui/material';
+import Header from '../../../components/Header';
 
 export default function BlogNewArticlePage() {
   const router = useRouter();
@@ -48,7 +49,11 @@ export default function BlogNewArticlePage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to create post');
-      router.push(`/blog/${data.slug || data.id}`);
+      if (data.status === 'pending') {
+        router.push('/admin/blog?submitted=1');
+      } else {
+        router.push(`/blog/${data.slug || data.id}`);
+      }
     } catch (err) {
       setError(err.message);
     } finally {
@@ -59,7 +64,7 @@ export default function BlogNewArticlePage() {
   if (!user) {
     return (
       <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: 400 }}>
-        <CircularProgress sx={{ color: '#877449' }} />
+        <CircularProgress sx={{ color: '#5B9BB5' }} />
       </Box>
     );
   }
@@ -75,17 +80,19 @@ export default function BlogNewArticlePage() {
   }
 
   return (
-    <Container maxWidth="md" sx={{ mt: 14, mb: 6 }}>
-      <Typography variant="overline" sx={{ color: '#877449', display: 'block', mb: 0.5 }}>
+    <>
+      <Header />
+      <Container maxWidth="md" sx={{ mt: 4, mb: 6 }}>
+      <Typography variant="overline" sx={{ color: '#5B9BB5', display: 'block', mb: 0.5 }}>
         Article
       </Typography>
-      <Typography variant="h4" sx={{ color: '#877449', mb: 1 }}>New article</Typography>
+      <Typography variant="h4" sx={{ color: '#5B9BB5', mb: 1 }}>New article</Typography>
       <Typography variant="body2" sx={{ color: '#999', mb: 3 }}>
         Written post only. For posts centered on YouTube video(s), use{' '}
-        <Button size="small" href="/blog/new/video" sx={{ color: '#B8941F', textTransform: 'none', p: 0, minWidth: 0, verticalAlign: 'baseline' }}>
+        <Button size="small" href="/blog/new/video" sx={{ color: '#3D7A94', textTransform: 'none', p: 0, minWidth: 0, verticalAlign: 'baseline' }}>
           New video blog
         </Button>
-        {' '}instead.
+        {' '}instead. Doctor submissions require Admin approval before going live; Admin posts publish immediately.
       </Typography>
       {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
       <Box component="form" onSubmit={handleSubmit}>
@@ -117,17 +124,18 @@ export default function BlogNewArticlePage() {
           />
         </Box>
         <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
-          <Button type="submit" variant="contained" disabled={saving} sx={{ backgroundColor: '#877449', color: '#000', '&:hover': { backgroundColor: '#B8941F' } }}>
+          <Button type="submit" variant="contained" disabled={saving} sx={{ backgroundColor: '#5B9BB5', color: '#000', '&:hover': { backgroundColor: '#3D7A94' } }}>
             {saving ? 'Creating...' : 'Create article'}
           </Button>
-          <Button variant="outlined" onClick={() => router.push('/blog/new')} sx={{ borderColor: '#877449', color: '#877449' }}>
+          <Button variant="outlined" onClick={() => router.push('/blog/new')} sx={{ borderColor: '#5B9BB5', color: '#5B9BB5' }}>
             Choose another format
           </Button>
-          <Button variant="text" onClick={() => router.push('/blog')} sx={{ color: '#877449' }}>
+          <Button variant="text" onClick={() => router.push('/admin/blog')} sx={{ color: '#5B9BB5' }}>
             Cancel
           </Button>
         </Box>
       </Box>
     </Container>
+    </>
   );
 }

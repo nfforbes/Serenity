@@ -1,6 +1,5 @@
 import { UserProvider } from '@auth0/nextjs-auth0/client';
 import ThemeProvider from '../components/ThemeProvider';
-import NavigationDrawer from '../components/NavigationDrawer';
 import ClientLayout from '../components/ClientLayout';
 import ConditionalReduxProvider from '../components/ConditionalReduxProvider';
 import WhatsAppWidget from '../components/WhatsAppWidget';
@@ -11,29 +10,25 @@ import './globals.css';
 export const metadata = {
   title: {
     default: SITE_DEFAULT_TITLE,
-    template: '%s | Svelte by LuKaria'
+    template: '%s | Serenity by LuKaria'
   },
   description: SITE_DEFAULT_DESCRIPTION,
   keywords: [
-    'weight loss Jamaica',
-    'medical weight loss Jamaica',
-    'doctor-guided care',
-    'GLP-1 weight loss',
-    'Ozempic Jamaica',
-    'Mounjaro Jamaica',
-    'Tirzepatide',
-    'Semaglutide',
-    'virtual weight loss clinic',
+    'mental health Jamaica',
+    'depression Jamaica',
+    'anxiety Jamaica',
+    'bipolar disorder Jamaica',
+    'schizophrenia support Jamaica',
+    'suicide prevention Jamaica',
+    'doctor-guided mental health',
+    'virtual mental health clinic',
     'telemedicine Jamaica',
-    'weight loss centre Jamaica',
-    'obesity treatment',
-    'weight management',
-    'physician-supervised weight loss',
     'telehealth Jamaica',
-    'Svelte',
+    'physician-guided mental health',
+    'Serenity',
     'LuKaria',
     'Kadria Fairclough',
-    'Dr. Kadria Fairclough'
+    'Dr. Kadria Fairclough',
   ],
   authors: [{ name: 'LuKaria' }],
   creator: 'LuKaria',
@@ -55,13 +50,13 @@ export const metadata = {
     url: 'https://www.lukariagroup.com',
     title: SITE_DEFAULT_TITLE,
     description: SITE_DEFAULT_DESCRIPTION,
-    siteName: 'Svelte by LuKaria',
+    siteName: 'Serenity by LuKaria',
     images: [
       {
         url: 'https://www.lukariagroup.com/images/Lukaria_logo.webp',
         width: 1200,
         height: 630,
-        alt: 'Svelte by LuKaria Logo',
+        alt: 'Serenity by LuKaria Logo',
       },
     ],
   },
@@ -76,7 +71,9 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const schemaGraph = await getRootSchemaGraph();
+
   return (
     <html lang="en">
       <head>
@@ -114,7 +111,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               '@context': 'https://schema.org',
-              '@graph': getRootSchemaGraph(),
+              '@graph': schemaGraph,
             }),
           }}
         />
@@ -136,7 +133,6 @@ export default function RootLayout({ children }) {
                 <ConditionalReduxProvider>
                   <ThemeProvider>
                     <ClientLayout>
-                      <NavigationDrawer />
                       {children}
                     </ClientLayout>
                     <WhatsAppWidget />

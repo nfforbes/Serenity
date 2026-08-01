@@ -179,9 +179,9 @@ export default function UserProfileForm() {
             disabled={isLoading}
             sx={{
               textTransform: 'none',
-              backgroundColor: '#877449',
+              backgroundColor: '#5B9BB5',
               '&:hover': {
-                backgroundColor: '#B8941F',
+                backgroundColor: '#3D7A94',
               }
             }}
           >

@@ -368,7 +368,7 @@ export default function MedicationTracker() {
                         InputProps={{
                           startAdornment: (
                             <InputAdornment position="start">
-                              <CalendarToday sx={{ color: '#877449' }} />
+                              <CalendarToday sx={{ color: '#5B9BB5' }} />
                             </InputAdornment>
                           ),
                         }}
@@ -403,7 +403,7 @@ export default function MedicationTracker() {
                         InputProps={{
                           startAdornment: (
                             <InputAdornment position="start">
-                              <AccessTime sx={{ color: '#877449' }} />
+                              <AccessTime sx={{ color: '#5B9BB5' }} />
                             </InputAdornment>
                           ),
                         }}

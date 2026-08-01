@@ -29,11 +29,11 @@ export default function TestimonialsPageClient() {
       <PublicTopBar />
       <Container maxWidth="lg" sx={{ mt: 14, mb: 8 }}>
         <Box sx={{ mb: 4 }}>
-        <Typography component="h1" variant="h3" sx={{ color: '#877449', fontWeight: 700, mb: 1 }}>
+        <Typography component="h1" variant="h3" sx={{ color: '#5B9BB5', fontWeight: 700, mb: 1 }}>
           Patient Testimonials
         </Typography>
         <Typography variant="body1" sx={{ color: '#333', maxWidth: 900 }}>
-          Real feedback from patients who agreed to share their experience with Svelte by LuKaria. Individual results
+          Real feedback from patients who agreed to share their experience with Serenity by LuKaria. Individual results
           vary and each treatment plan is personalized.
         </Typography>
       </Box>
@@ -45,7 +45,7 @@ export default function TestimonialsPageClient() {
         <Grid container spacing={3}>
           {TESTIMONIALS.map((item, idx) => (
             <Grid item xs={12} md={4} key={idx}>
-              <Paper variant="outlined" sx={{ p: 2.5, height: '100%', borderColor: '#877449' }}>
+              <Paper variant="outlined" sx={{ p: 2.5, height: '100%', borderColor: '#5B9BB5' }}>
                 <Typography variant="body1" sx={{ color: '#333', lineHeight: 1.75, fontStyle: 'italic' }}>
                   &quot;{item.quote}&quot;
                 </Typography>

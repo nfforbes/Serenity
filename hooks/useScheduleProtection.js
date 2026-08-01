@@ -5,8 +5,9 @@ import { useRouter } from 'next/navigation';
 import { useAppSelector } from '../store/hooks';
 
 /**
- * Custom hook to protect routes based on schedule completion status
- * Prevents navigation away from schedule page when schedule is not completed
+ * Protect routes based on schedule completion / upcoming appointment.
+ * Softened: allow dashboard & appointments once any scheduled flag is set,
+ * and do not trap users who only have past appointments forever.
  */
 export function useScheduleProtection() {
   const router = useRouter();
@@ -19,13 +20,19 @@ export function useScheduleProtection() {
     if (!appointmentLoaded) {
       return;
     }
-    // Only enforce schedule protection if:
-    // 1. Schedule is NOT completed
-    // 2. User is NOT already scheduled (isScheduled is false or undefined)
-    // 3. User is not on schedule page or home page
-    // This prevents redirect loop when user is already scheduled
-    if (!scheduleCompleted && !isScheduled && currentPath !== '/schedule' && currentPath !== '/') {
-      // Redirect back to schedule page
+    const allowedWithoutSchedule = [
+      '/schedule',
+      '/',
+      '/appointments',
+      '/checkout',
+      '/lab-results',
+      '/api',
+    ];
+    const isAllowed = allowedWithoutSchedule.some(
+      (p) => currentPath === p || currentPath.startsWith(`${p}/`)
+    );
+
+    if (!scheduleCompleted && !isScheduled && !isAllowed) {
       router.push('/schedule');
     }
   }, [scheduleCompleted, isScheduled, currentPath, router, appointmentLoaded]);
@@ -34,11 +41,12 @@ export function useScheduleProtection() {
 }
 
 /**
- * Custom hook to prevent re-access to schedule page when already completed
+ * Prevent re-access to schedule page when already completed / has upcoming booking.
  */
 export function useScheduleRedirect() {
   const router = useRouter();
   const scheduleCompleted = useAppSelector((state) => state.appointment.isScheduleCompleted);
+  const isScheduled = useAppSelector((state) => state.user.isScheduled);
   const appointmentLoaded = useAppSelector((state) => state.appointment.appointmentLoaded);
   const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
 
@@ -46,13 +54,10 @@ export function useScheduleRedirect() {
     if (!appointmentLoaded) {
       return;
     }
-    // If schedule is completed and user is trying to access schedule page
-    if (scheduleCompleted && currentPath === '/schedule') {
-      // Redirect to dashboard
+    if ((scheduleCompleted || isScheduled) && currentPath === '/schedule') {
       router.push('/dashboard');
     }
-  }, [scheduleCompleted, currentPath, router, appointmentLoaded]);
+  }, [scheduleCompleted, isScheduled, currentPath, router, appointmentLoaded]);
 
   return { scheduleCompleted };
 }
-

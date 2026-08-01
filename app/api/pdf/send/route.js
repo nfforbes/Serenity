@@ -142,8 +142,8 @@ async function sendEmailWithAttachment(pdfBuffer, fileName, userEmail, userName)
         content: `
           <p>Dear ${userName},</p>
           <p>Please find attached the lab requisition form for completion at your earliest convenience.</p>
-          <p>A Svelte by LuKaria team member will contact you as soon as our physician has received your results.</p>
-          <p>Best regards,<br>Svelte by LuKaria</p>
+          <p>A Serenity by LuKaria team member will contact you as soon as our physician has received your results.</p>
+          <p>Best regards,<br>Serenity by LuKaria</p>
         `,
       },
       toRecipients: [

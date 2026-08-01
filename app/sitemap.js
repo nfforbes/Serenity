@@ -1,5 +1,6 @@
 import { STATIC_SITEMAP_LASTMOD } from '../lib/sitemap-static-dates';
 import { getPublicBlogPosts, getCanonicalBlogSegment } from '../lib/get-public-blog-posts';
+import { listPublishedDoctorProfiles } from '../lib/doctor-profile';
 import { SITE_URL } from '../lib/public-seo';
 
 export const dynamic = 'force-dynamic';
@@ -30,5 +31,28 @@ export default async function sitemap() {
     console.error('Failed to fetch blog posts for sitemap:', err);
   }
 
-  return [...staticRoutes, ...blogRoutes];
+  // 3. Published doctor profiles
+  let doctorRoutes = [
+    {
+      url: `${SITE_URL}/about/doctors`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    },
+  ];
+  try {
+    const doctors = await listPublishedDoctorProfiles();
+    doctorRoutes = doctorRoutes.concat(
+      doctors.map((d) => ({
+        url: `${SITE_URL}/about/doctors/${d.slug}`,
+        lastModified: new Date(),
+        changeFrequency: 'monthly',
+        priority: 0.65,
+      }))
+    );
+  } catch (err) {
+    console.error('Failed to fetch doctors for sitemap:', err);
+  }
+
+  return [...staticRoutes, ...blogRoutes, ...doctorRoutes];
 }

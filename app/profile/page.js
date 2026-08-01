@@ -601,7 +601,7 @@ export default function Profile() {
                     InputProps={{
                       startAdornment: (
                         <InputAdornment position="start">
-                          <CalendarToday sx={{ color: '#877449' }} />
+                          <CalendarToday sx={{ color: '#5B9BB5' }} />
                         </InputAdornment>
                       ),
                     }}
@@ -857,9 +857,9 @@ export default function Profile() {
                 onClick={() => setShowProfileView(false)}
                 sx={{
                   textTransform: 'none',
-                  backgroundColor: '#877449',
-                  color: '#000',
-                  '&:hover': { backgroundColor: '#6b5d3a' },
+                  backgroundColor: '#5B9BB5',
+                  color: '#ffffff',
+                  '&:hover': { backgroundColor: '#3D7A94' },
                 }}
               >
                 Edit Profile
@@ -1115,10 +1115,10 @@ export default function Profile() {
                     textTransform: 'none',
                     minWidth: { xs: 'auto', sm: '64px' },
                     px: { xs: 1, sm: 2 },
-                    backgroundColor: areAllRequiredFieldsFilled() && !profileState.isLoading ? '#877449' : '#ccc',
+                    backgroundColor: areAllRequiredFieldsFilled() && !profileState.isLoading ? '#5B9BB5' : '#ccc',
                     color: areAllRequiredFieldsFilled() && !profileState.isLoading ? '#000000' : '#666',
                     '&:hover': {
-                      backgroundColor: areAllRequiredFieldsFilled() && !profileState.isLoading ? '#6b5d3a' : '#ccc',
+                      backgroundColor: areAllRequiredFieldsFilled() && !profileState.isLoading ? '#3D7A94' : '#ccc',
                     },
                     '&:disabled': {
                       backgroundColor: '#ccc',
@@ -1176,10 +1176,10 @@ export default function Profile() {
                 disabled={!areAllRequiredFieldsFilled() || profileState.isLoading}
                 sx={{ 
                   textTransform: 'none',
-                  backgroundColor: areAllRequiredFieldsFilled() && !profileState.isLoading ? '#877449' : '#ccc',
+                  backgroundColor: areAllRequiredFieldsFilled() && !profileState.isLoading ? '#5B9BB5' : '#ccc',
                   color: areAllRequiredFieldsFilled() && !profileState.isLoading ? '#000000' : '#666',
                   '&:hover': {
-                    backgroundColor: areAllRequiredFieldsFilled() && !profileState.isLoading ? '#6b5d3a' : '#ccc',
+                    backgroundColor: areAllRequiredFieldsFilled() && !profileState.isLoading ? '#3D7A94' : '#ccc',
                   },
                   '&:disabled': {
                     backgroundColor: '#ccc',

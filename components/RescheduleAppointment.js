@@ -127,23 +127,23 @@ export default function RescheduleAppointment({
               onClick={onBack}
               startIcon={<ArrowBack />}
               sx={{ 
-                color: '#877449',
+                color: '#5B9BB5',
                 mr: 2,
                 '&:hover': {
-                  backgroundColor: 'rgba(135, 116, 73, 0.04)'
+                  backgroundColor: 'rgba(91, 155, 181, 0.04)'
                 }
               }}
             >
               Back to Requests
             </Button>
             <Box sx={{ display: 'flex', alignItems: 'center' }}>
-              <Schedule sx={{ mr: 1, color: '#877449' }} />
-              <Typography variant="h4" sx={{ color: '#877449', fontWeight: '600' }}>
+              <Schedule sx={{ mr: 1, color: '#5B9BB5' }} />
+              <Typography variant="h4" sx={{ color: '#5B9BB5', fontWeight: '600' }}>
                 Reschedule Appointment
               </Typography>
             </Box>
           </Box>
-          <Divider sx={{ borderColor: '#877449' }} />
+          <Divider sx={{ borderColor: '#5B9BB5' }} />
         </Box>
 
         <Card sx={{ border: '1px solid #e0e0e0' }}>
@@ -152,19 +152,19 @@ export default function RescheduleAppointment({
             <>
               {/* Patient Information */}
               <Paper sx={{ p: 2, mb: 3, backgroundColor: '#f8f9fa' }}>
-                <Typography variant="h6" sx={{ color: '#877449', mb: 2 }}>
+                <Typography variant="h6" sx={{ color: '#5B9BB5', mb: 2 }}>
                   Patient Information
                 </Typography>
                 <Grid container spacing={2}>
                   <Grid item xs={12} sm={6}>
                     <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
-                      <Person sx={{ mr: 1, color: '#877449', fontSize: 20 }} />
+                      <Person sx={{ mr: 1, color: '#5B9BB5', fontSize: 20 }} />
                       <Typography variant="body1">
                         {request.userName || 'Name not available'}
                       </Typography>
                     </Box>
                     <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                      <Email sx={{ mr: 1, color: '#877449', fontSize: 20 }} />
+                      <Email sx={{ mr: 1, color: '#5B9BB5', fontSize: 20 }} />
                       <Typography variant="body2" color="text.secondary">
                         {request.userEmail || 'Email not available'}
                       </Typography>
@@ -172,13 +172,13 @@ export default function RescheduleAppointment({
                   </Grid>
                   <Grid item xs={12} sm={6}>
                     <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
-                      <CalendarToday sx={{ mr: 1, color: '#877449', fontSize: 20 }} />
+                      <CalendarToday sx={{ mr: 1, color: '#5B9BB5', fontSize: 20 }} />
                       <Typography variant="body2">
                         Current: {request.date}
                       </Typography>
                     </Box>
                     <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                      <AccessTime sx={{ mr: 1, color: '#877449', fontSize: 20 }} />
+                      <AccessTime sx={{ mr: 1, color: '#5B9BB5', fontSize: 20 }} />
                       <Typography variant="body2">
                         {request.time || 'Time not specified'}
                       </Typography>
@@ -190,7 +190,7 @@ export default function RescheduleAppointment({
               <Divider sx={{ mb: 3 }} />
 
               {/* Reschedule Form */}
-              <Typography variant="h6" sx={{ color: '#877449', mb: 2 }}>
+              <Typography variant="h6" sx={{ color: '#5B9BB5', mb: 2 }}>
                 New Appointment Details
               </Typography>
 
@@ -304,7 +304,7 @@ export default function RescheduleAppointment({
              onClick={onBack}
              disabled={isBooking}
              sx={{ 
-               color: '#877449',
+               color: '#5B9BB5',
                textTransform: 'none',
                fontWeight: '600'
              }}
@@ -317,14 +317,14 @@ export default function RescheduleAppointment({
              disabled={isBooking || !formData.date || !formData.time}
              startIcon={isBooking ? <CircularProgress size={20} sx={{ color: 'white' }} /> : <Save />}
              sx={{
-               backgroundColor: '#877449',
+               backgroundColor: '#5B9BB5',
                color: 'white',
                textTransform: 'none',
                fontWeight: '600',
                px: 3,
                py: 1.5,
                '&:hover': {
-                 backgroundColor: '#B8941F',
+                 backgroundColor: '#3D7A94',
                },
                '&:disabled': {
                  backgroundColor: '#ccc',

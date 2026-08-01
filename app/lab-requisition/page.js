@@ -95,7 +95,7 @@ export default function LabRequisition() {
         #lab-requisition-content { padding: 2px !important; background: white !important; width: 100% !important; }
         #lab-requisition-content .pdf-header { display: flex !important; align-items: center !important; justify-content: center !important; margin-bottom: 8px !important; padding: 4px !important; border-bottom: 2px solid #000 !important; }
         #lab-requisition-content .pdf-header img { height: 50px !important; width: auto !important; margin-right: 8px !important; }
-        #lab-requisition-content .pdf-header h4 { font-size: 1.8rem !important; color: #877449 !important; font-weight: bold !important; font-family: "Alex Brush", cursive !important; }
+        #lab-requisition-content .pdf-header h4 { font-size: 1.8rem !important; color: #5B9BB5 !important; font-weight: bold !important; font-family: "Alex Brush", cursive !important; }
         #lab-requisition-content * { 
           line-height: 0.6 !important; 
           margin: 0 !important; 
@@ -797,7 +797,7 @@ export default function LabRequisition() {
                 'Triglyceride': true
               }));
             }}
-            sx={{ textTransform: 'none', mr: 1, borderColor: '#877449', color: '#877449', '&:hover': { borderColor: '#B8941F', backgroundColor: 'rgba(135, 116, 73, 0.04)' } }}
+            sx={{ textTransform: 'none', mr: 1, borderColor: '#5B9BB5', color: '#5B9BB5', '&:hover': { borderColor: '#3D7A94', backgroundColor: 'rgba(91, 155, 181, 0.04)' } }}
           >
             Weight Loss Tests
           </Button>
@@ -849,14 +849,14 @@ export default function LabRequisition() {
           />
           <Typography variant="h4" sx={{ 
             fontWeight: 'bold',
-            color: '#877449',
+            color: '#5B9BB5',
             fontFamily: '"Alex Brush", cursive',
             '@media print': {
               fontSize: '1.8rem !important',
-              color: '#877449 !important'
+              color: '#5B9BB5 !important'
             }
           }}>
-            Svelte <span style={{ 
+            Serenity <span style={{ 
               fontFamily: 'sans-serif', 
               fontSize: '0.6em', 
               verticalAlign: 'sub',

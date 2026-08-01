@@ -16,22 +16,23 @@ export default function HomeVirtualIntroStatic() {
       <div className={styles.virtualIntroInner}>
         <div className={styles.virtualIntroCopy}>
           <h2 id="ymyl-main-heading" className={styles.virtualIntroH2}>
-            What is medically supervised weight loss in Jamaica, delivered virtually?
+            What is physician-guided mental health care in Jamaica, delivered virtually?
           </h2>
           <p className={styles.virtualIntroLead}>
-            Choosing our{' '}
-            <span className={ymyl.strong}>&ldquo;Weight loss Jamaica program&rdquo;</span> is a serious health decision. Svelte by
-            LuKaria exists so persons across the island can access physician-supervised care—not generic advice or unsupervised
-            medication orders. Dr. Kadria Fairclough evaluates your history, discusses risks and benefits, and builds a plan that
-            reflects your goals, your medical profile, and what is appropriate in a telehealth setting. This guide explains, in plain
-            language, how GLP-1–based therapies combined with healthy habits help us achieve your goal. We discuss who may be a good
-            candidate, and how our virtual program is structured from first contact to ongoing follow-up.
+            Choosing{' '}
+            <span className={ymyl.strong}>&ldquo;mental health support in Jamaica&rdquo;</span> is a serious
+            health decision. Serenity by LuKaria exists so people across the island can access
+            physician-guided care—not generic advice or unsupervised treatment. Dr. Kadria Fairclough
+            evaluates your history, discusses risks and benefits, and builds a plan that reflects your
+            goals, your medical profile, and what is appropriate in a telehealth setting. This guide
+            explains, in plain language, how virtual mental health consultations work—from first contact
+            to ongoing follow-up—and when to seek emergency help instead.
           </p>
         </div>
         <div className={styles.virtualIntroImageWrap}>
           <Image
             src={PHOTO}
-            alt="Woman at home with GLP-1 medication supplies, illustrating virtually delivered medically supervised weight loss"
+            alt="Calm home setting illustrating private virtual mental health care in Jamaica"
             width={520}
             height={650}
             loading="lazy"

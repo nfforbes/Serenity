@@ -28,29 +28,29 @@ body {
 /* Ensure proper font loading */
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
 
-/* Svelte logo styling */
-.Svelte_logo {
+/* Serenity logo styling */
+.Serenity_logo {
   font-weight: 0 !important;
-  color: #877449 !important;
+  color: #5B9BB5 !important;
   font-family: "Alex Brush", cursive !important;
   font-size: 2.8em !important;
 }
 
-/* Large Svelte text for panels */
-.Svelte_large {
+/* Large Serenity text for panels */
+.Serenity_large {
   font-weight: 0 !important;
-  color: #877449 !important;
+  color: #5B9BB5 !important;
   font-family: "Alex Brush", cursive !important;
   font-size: 5.6em !important;
 }
 
-/* Override MUI Typography h1 font weight for Svelte_large */
-.MuiTypography-h1.Svelte_large {
+/* Override MUI Typography h1 font weight for Serenity_large */
+.MuiTypography-h1.Serenity_large {
   font-weight: 0 !important;
 }
 
 /* Override any other MUI Typography font weights */
-.MuiTypography-root.Svelte_large {
+.MuiTypography-root.Serenity_large {
   font-weight: 0 !important;
 }
 
@@ -59,10 +59,10 @@ body {
   font-weight: 0 !important;
 }
 
-/* Svelte post script styling */
-.svelte_post_script {
+/* Serenity post script styling */
+.serenity_post_script {
   font-weight: 0 !important;
-  color: #877449 !important;
+  color: #5B9BB5 !important;
   font-size: 0.9rem !important;
   margin-top: 20px !important;
 }
