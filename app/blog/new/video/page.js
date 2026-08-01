@@ -15,7 +15,7 @@ import {
   Paper,
 } from '@mui/material';
 import { Add, Delete } from '@mui/icons-material';
-import Header from '../../../components/Header';
+import Header from '../../../../components/Header';
 
 const emptyVideoRow = () => ({ title: '', url: '' });
 

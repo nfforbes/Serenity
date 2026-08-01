@@ -3,9 +3,9 @@
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import Header from '../../components/Header';
-import DoctorProfileForm from '../../components/DoctorProfileForm';
-import { hasAnyRole, rolesFromAuth0User } from '../../lib/roles';
+import Header from '../../../components/Header';
+import DoctorProfileForm from '../../../components/DoctorProfileForm';
+import { hasAnyRole, rolesFromAuth0User } from '../../../lib/roles';
 import {
   Alert,
   Box,

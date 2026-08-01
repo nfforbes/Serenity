@@ -12,7 +12,7 @@ import {
   CircularProgress,
   Alert,
 } from '@mui/material';
-import Header from '../../../components/Header';
+import Header from '../../../../components/Header';
 
 export default function BlogNewArticlePage() {
   const router = useRouter();

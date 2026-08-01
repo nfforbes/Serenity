@@ -4,7 +4,7 @@ import {
   isUserManager,
   listCustomFormsForAdminUser,
   setCustomFormAvailability,
-} from '../../../../../lib/consent-templates';
+} from '../../../../../../lib/consent-templates';
 
 export async function GET(_request, context) {
   try {

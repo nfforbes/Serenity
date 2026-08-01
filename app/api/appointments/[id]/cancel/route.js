@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server';
-import { getApiSession } from '../../../../lib/api-auth';
+import { getApiSession } from '../../../../../lib/api-auth';
 import {
   getAppointmentById,
   markAppointmentCanceled,
   toAppointmentView,
   APPOINTMENT_STATUSES,
-} from '../../../../lib/appointments';
-import { cancelInvitee, cancelEvent } from '../../../../lib/calendly';
-import { getCalendarConfig } from '../../../../lib/calendar-config';
+} from '../../../../../lib/appointments';
+import { cancelInvitee, cancelEvent } from '../../../../../lib/calendly';
+import { getCalendarConfig } from '../../../../../lib/calendar-config';
 
 export const dynamic = 'force-dynamic';
 
