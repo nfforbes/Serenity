@@ -6,6 +6,7 @@ import { useUser } from '@auth0/nextjs-auth0/client';
 import Script from 'next/script';
 import SEO from '../../../components/SEO';
 import PublicTopMenu from '../../../components/PublicTopMenu';
+import { useRequireFeature } from '../../../hooks/useFeatureFlags';
 import { getYouTubeEmbedUrl, getYouTubeVideoId } from '../../../lib/business';
 import { normalizePostVideos, isVideoBlogPost } from '../../../lib/blog-videos';
 import { toIsoDateString } from '../../../lib/seo-helpers';
@@ -28,6 +29,7 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
   const params = useParams();
   const router = useRouter();
   const { user } = useUser();
+  useRequireFeature('blog', '/');
   const [post, setPost] = useState(initialPost ?? null);
   const [loading, setLoading] = useState(!initialPost);
   const [commentName, setCommentName] = useState('');
@@ -147,7 +149,7 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Serenity by LuKaria',
+      name: 'Serenitì by LuKaria',
       url: 'https://www.lukariagroup.com',
       logo: {
         '@type': 'ImageObject',
@@ -157,7 +159,7 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
     isPartOf: {
       '@type': 'WebSite',
       '@id': 'https://www.lukariagroup.com/#website',
-      name: 'Serenity by LuKaria',
+      name: 'Serenitì by LuKaria',
       url: 'https://www.lukariagroup.com',
     },
     mainEntityOfPage: {
@@ -215,8 +217,8 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
         <Script strategy="afterInteractive" src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`} />
       )}
       <SEO
-        title={`${post.title} | Blog | Serenity by LuKaria`}
-        description={post.content?.slice(0, 160) || 'Blog post from Serenity by LuKaria'}
+        title={`${post.title} | Blog | Serenitì by LuKaria`}
+        description={post.content?.slice(0, 160) || 'Blog post from Serenitì by LuKaria'}
         canonical={canonicalUrl}
       />
       <script
@@ -247,7 +249,7 @@ export default function BlogPostPageClient({ initialPost, relatedPosts = [] }) {
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
           <Box component="img" src="/images/Lukaria_logo_small.webp" alt="Lukaria Logo" sx={{ width: 48, height: 48, objectFit: 'contain', display: { xs: 'none', sm: 'block' } }} />
-          <Typography variant="h5" component="span" className="Serenity_logo">Serenity</Typography>
+          <Typography variant="h5" component="span" className="Serenity_logo">Serenitì</Typography>
           <Typography variant="body1" component="span" className="serenity_post_script">by LuKaria</Typography>
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center' }}>

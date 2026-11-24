@@ -18,9 +18,9 @@ export default function Terms() {
   return (
     <>
       <SEO
-        title="Terms and Conditions | Mental Health Care Jamaica | Serenity by LuKaria"
-        description="Terms and conditions for Serenity by LuKaria mental health care in Jamaica. Your rights and responsibilities for doctor-guided telehealth services."
-        keywords="terms and conditions, mental health agreement, patient terms Jamaica, telehealth terms, doctor-guided care terms, medical services agreement, Dr. Kadria Fairclough"
+        title="Terms and Conditions | Mental Health Care Jamaica | Serenitì by LuKaria"
+        description="Terms and conditions for Serenitì by LuKaria mental health care in Jamaica. Your rights and responsibilities for personalized telehealth services."
+        keywords="terms and conditions, mental health agreement, patient terms Jamaica, telehealth terms, personalized care terms, medical services agreement, Dr. Kadria Fairclough"
         canonical="https://www.lukariagroup.com/terms"
       />
       <PublicTopMenu currentPath="/terms" />
@@ -55,7 +55,7 @@ export default function Terms() {
             }}
           />
           <Typography variant="h5" component="span" className="Serenity_logo">
-            Serenity
+            Serenitì
           </Typography>
           <Typography variant="body1" component="span" className="serenity_post_script">
             by LuKaria
@@ -104,11 +104,11 @@ export default function Terms() {
           </Typography>
 
           <Typography variant="body1" paragraph>
-            Welcome to Serenity by LuKaria ("Serenity", "we", "us", or "our"). Serenity is a virtual healthcare platform offering physician-guided mental health care services through a secure, cloud-based scheduling and electronic health records system. These Terms and Conditions of Use ("Terms") govern your access to and use of our website, mobile applications, telehealth services, and related features (collectively, the "Platform").
+            Welcome to Serenitì by LuKaria ("Serenitì", "we", "us", or "our"). Serenitì is a virtual healthcare platform offering personalized mental health care services through a secure, cloud-based scheduling and electronic health records system. These Terms and Conditions of Use ("Terms") govern your access to and use of our website, mobile applications, telehealth services, and related features (collectively, the "Platform").
           </Typography>
 
           <Typography variant="body1" paragraph>
-            By accessing or using Serenity by LuKaria, you agree to be bound by these Terms. If you do not agree, do not access or use the Platform.
+            By accessing or using Serenitì by LuKaria, you agree to be bound by these Terms. If you do not agree, do not access or use the Platform.
           </Typography>
 
           <Divider sx={{ mb: 4 }} />
@@ -128,7 +128,7 @@ export default function Terms() {
                 2. Not for Emergency Use
               </Typography>
               <Typography variant="body1" paragraph>
-                Serenity by LuKaria is not a substitute for emergency medical care.
+                Serenitì by LuKaria is not a substitute for emergency medical care.
               </Typography>
               <Typography variant="body1" paragraph>
                 If you are experiencing a medical or mental health emergency, call local emergency services (in Jamaica: 119) or go to the nearest emergency room immediately. Do not use our services for urgent, life-threatening, or emergency conditions.
@@ -140,7 +140,7 @@ export default function Terms() {
                 3. Nature of Services
               </Typography>
               <Typography variant="body1" paragraph>
-                Serenity provides:
+                Serenitì provides:
               </Typography>
               <Typography variant="body1" component="div">
                 <ul>
@@ -227,7 +227,7 @@ export default function Terms() {
                 9. Intellectual Property
               </Typography>
               <Typography variant="body1" paragraph>
-                All content, branding, and technology used by Serenity by LuKaria are the intellectual property of LuKaria, LLC or its licensors. You may not reproduce, distribute, or create derivative works without express written consent.
+                All content, branding, and technology used by Serenitì by LuKaria are the intellectual property of LuKaria, LLC or its licensors. You may not reproduce, distribute, or create derivative works without express written consent.
               </Typography>
             </Box>
 
@@ -245,7 +245,7 @@ export default function Terms() {
                 11. Limitation of Liability
               </Typography>
               <Typography variant="body1" paragraph>
-                To the maximum extent permitted by law, Serenity by LuKaria and its affiliates, providers, and staff shall not be liable for any indirect, incidental, special, or consequential damages resulting from your use of the Platform, including but not limited to reliance on any medical advice or failure of telehealth services.
+                To the maximum extent permitted by law, Serenitì by LuKaria and its affiliates, providers, and staff shall not be liable for any indirect, incidental, special, or consequential damages resulting from your use of the Platform, including but not limited to reliance on any medical advice or failure of telehealth services.
               </Typography>
             </Box>
 
@@ -254,7 +254,7 @@ export default function Terms() {
                 12. Indemnification
               </Typography>
               <Typography variant="body1" paragraph>
-                You agree to indemnify and hold harmless Serenity by LuKaria, its affiliates, and its personnel from and against any claims, damages, liabilities, and expenses arising from your misuse of the Platform or violation of these Terms.
+                You agree to indemnify and hold harmless Serenitì by LuKaria, its affiliates, and its personnel from and against any claims, damages, liabilities, and expenses arising from your misuse of the Platform or violation of these Terms.
               </Typography>
             </Box>
 
@@ -284,7 +284,7 @@ export default function Terms() {
                 For questions about these Terms or our services, please contact:
               </Typography>
               <Typography variant="body1">
-                Serenity by LuKaria<br />
+                Serenitì by LuKaria<br />
                 Email: serenity@lukariagroup.com<br />
                 Phone: 876-290-3659<br />
                 Website: www.lukariagroup.com

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { featureDisabledResponse } from '../../../../lib/feature-flags';
 import { getApiSession } from '../../../../lib/api-auth';
 import {
   getFiservConfig,
@@ -27,6 +28,8 @@ export const dynamic = 'force-dynamic';
  * GET /api/payments/checkout — offerings, invoices due, saved cards, gateway status
  */
 export async function GET(request) {
+  const disabled = await featureDisabledResponse('checkout');
+  if (disabled) return disabled;
   try {
     const session = await getApiSession(request);
     if (!session?.user) {
@@ -99,6 +102,8 @@ function parsePriceAmount(value) {
  * body: { amount?, offeringId?, invoiceId?, invoiceNumber?, couponCode?, description?, saveCard?, hosteddataid? }
  */
 export async function POST(request) {
+  const disabled = await featureDisabledResponse('checkout');
+  if (disabled) return disabled;
   try {
     const session = await getApiSession(request);
     if (!session?.user) {
@@ -115,7 +120,7 @@ export async function POST(request) {
 
     const body = await request.json();
     let amount = body.amount != null ? Number(body.amount) : null;
-    let description = body.description || 'Serenity payment';
+    let description = body.description || 'Serenitì payment';
     let offeringId = body.offeringId || null;
     let invoiceId = null;
     let invoiceNumber = null;

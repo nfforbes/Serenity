@@ -2,6 +2,7 @@
 
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { useConsultationAccess } from '../../hooks/useAccessControl';
+import { useRequireFeature } from '../../hooks/useFeatureFlags';
 import { useState, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchMeasurements, fetchAllMeasurements, saveMeasurements } from '../../store/slices/measurementsSlice';
@@ -49,6 +50,7 @@ export default function WeightLogging() {
   
   // Access control - Admin or Patient with consultation
   useConsultationAccess();
+  const { allowed: featureAllowed, loading: featureLoading } = useRequireFeature('weightLogging');
   const [mounted, setMounted] = useState(false);
   const [isAddingEntry, setIsAddingEntry] = useState(false);
   const [editingEntry, setEditingEntry] = useState(null);
@@ -362,7 +364,7 @@ export default function WeightLogging() {
     console.log('Saving waist circumference:', currentWaistCircumference);
   };
 
-  if (isLoading) {
+  if (isLoading || featureLoading || !featureAllowed) {
     return (
       <>
         <Header />

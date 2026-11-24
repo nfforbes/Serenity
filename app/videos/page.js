@@ -3,6 +3,7 @@
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useRequireFeature } from '../../hooks/useFeatureFlags';
 import Header from '../../components/Header';
 import {
   Container,
@@ -36,6 +37,7 @@ import {
 export default function Videos() {
   const { user, isLoading: userLoading } = useUser();
   const router = useRouter();
+  useRequireFeature('videos');
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);

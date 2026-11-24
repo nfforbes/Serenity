@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { featureDisabledResponse } from '../../../../lib/feature-flags';
 import { getApiSession } from '../../../../lib/api-auth';
 import {
   listSavedCardsForPatient,
@@ -8,6 +9,8 @@ import {
 export const dynamic = 'force-dynamic';
 
 export async function GET(request) {
+  const disabled = await featureDisabledResponse('checkout');
+  if (disabled) return disabled;
   try {
     const session = await getApiSession(request);
     if (!session?.user) {
@@ -24,6 +27,8 @@ export async function GET(request) {
 }
 
 export async function DELETE(request) {
+  const disabled = await featureDisabledResponse('checkout');
+  if (disabled) return disabled;
   try {
     const session = await getApiSession(request);
     if (!session?.user) {

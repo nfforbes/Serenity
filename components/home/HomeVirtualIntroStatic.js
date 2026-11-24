@@ -2,7 +2,7 @@ import Image from 'next/image';
 import styles from './home-static.module.css';
 import ymyl from './home-ymyl.module.css';
 
-const PHOTO = '/images/WhatsApp Image 2026-06-14 at 11.58.55 AM.webp';
+const PHOTO = '/images/Person_on_beach_f237cff1_2K.webp';
 
 /**
  * Standalone viewport-height intro: “what is virtual supervised care in Jamaica” + lifestyle photo (server component).
@@ -16,16 +16,16 @@ export default function HomeVirtualIntroStatic() {
       <div className={styles.virtualIntroInner}>
         <div className={styles.virtualIntroCopy}>
           <h2 id="ymyl-main-heading" className={styles.virtualIntroH2}>
-            What is physician-guided mental health care in Jamaica, delivered virtually?
+            What is personalized mental health care in Jamaica, delivered virtually?
           </h2>
           <p className={styles.virtualIntroLead}>
             Choosing{' '}
             <span className={ymyl.strong}>&ldquo;mental health support in Jamaica&rdquo;</span> is a serious
-            health decision. Serenity by LuKaria exists so people across the island can access
-            physician-guided care—not generic advice or unsupervised treatment. Dr. Kadria Fairclough
+            health decision. Serenitì by LuKaria exists so people across the island can access
+            personalized care—not generic advice or unsupervised treatment. The Serenitì team
             evaluates your history, discusses risks and benefits, and builds a plan that reflects your
             goals, your medical profile, and what is appropriate in a telehealth setting. This guide
-            explains, in plain language, how virtual mental health consultations work—from first contact
+            explains, in plain language, how virtual mental health consultations work,from first contact
             to ongoing follow-up—and when to seek emergency help instead.
           </p>
         </div>

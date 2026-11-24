@@ -5,6 +5,7 @@ import { useUser } from '@auth0/nextjs-auth0/client';
 import Script from 'next/script';
 import SEO from '../../components/SEO';
 import PublicTopMenu from '../../components/PublicTopMenu';
+import { useRequireFeature } from '../../hooks/useFeatureFlags';
 import {
   Container,
   Typography,
@@ -29,6 +30,7 @@ const POSTS_PER_PAGE = 5;
 /** @param {{ initialPosts?: Array }} props — from RSC; dates may be ISO strings */
 export default function BlogPageClient({ initialPosts = [] }) {
   const { user } = useUser();
+  useRequireFeature('blog', '/');
   const [posts, setPosts] = useState(initialPosts);
   const [loading, setLoading] = useState(initialPosts.length === 0);
   const [videoPage, setVideoPage] = useState(1);
@@ -74,8 +76,8 @@ export default function BlogPageClient({ initialPosts = [] }) {
         />
       )}
       <SEO
-        title="Blog | Mental Health Jamaica | Serenity by LuKaria"
-        description="Mental health insights from Serenity by LuKaria—practical guidance on emotional wellbeing, coping, and virtual care in Jamaica."
+        title="Blog | Mental Health Jamaica | Serenitì by LuKaria"
+        description="Mental health insights from Serenitì by LuKaria—practical guidance on emotional wellbeing, coping, and virtual care in Jamaica."
         keywords="mental health blog Jamaica, depression anxiety tips, wellbeing insights, Dr. Kadria Fairclough"
         canonical="https://www.lukariagroup.com/blog"
       />
@@ -105,7 +107,7 @@ export default function BlogPageClient({ initialPosts = [] }) {
             sx={{ width: 48, height: 48, objectFit: 'contain', display: { xs: 'none', sm: 'block' } }}
           />
           <Typography variant="h5" component="span" className="Serenity_logo">
-            Serenity
+            Serenitì
           </Typography>
           <Typography variant="body1" component="span" className="serenity_post_script">
             by LuKaria

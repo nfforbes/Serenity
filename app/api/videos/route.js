@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { featureDisabledResponse } from '../../../lib/feature-flags';
 import { Client } from '@microsoft/microsoft-graph-client';
 import { ConfidentialClientApplication } from '@azure/msal-node';
 
@@ -51,6 +52,8 @@ async function getVideoThumbnail(graphClient, siteId, itemId) {
 }
 
 export async function GET(request) {
+  const disabled = await featureDisabledResponse('videos');
+  if (disabled) return disabled;
   try {
     // Get pagination parameters from query string
     const { searchParams } = new URL(request.url);

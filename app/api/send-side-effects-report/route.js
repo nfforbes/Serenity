@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
+import { featureDisabledResponse } from '../../../lib/feature-flags';
 
 export async function POST(request) {
+  const disabled = await featureDisabledResponse('sideEffects');
+  if (disabled) return disabled;
   try {
     const { patient, doctor, reportData } = await request.json();
 

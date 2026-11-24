@@ -1,5 +1,6 @@
 ﻿import { NextResponse } from 'next/server';
 import { getSession } from '@auth0/nextjs-auth0';
+import { featureDisabledResponse } from '../../../lib/feature-flags';
 import { getDatabase } from '../../../lib/mongodb';
 import { ObjectId } from 'mongodb';
 import { writeFile, mkdir } from 'fs/promises';
@@ -22,6 +23,8 @@ function sessionUserRoles(session) {
 }
 
 export async function GET(request) {
+  const disabled = await featureDisabledResponse('blog');
+  if (disabled) return disabled;
   try {
     const db = await getDatabase();
     const { searchParams } = new URL(request.url);
@@ -63,6 +66,8 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
+  const disabled = await featureDisabledResponse('blog');
+  if (disabled) return disabled;
   try {
     const session = await getSession();
     if (!session?.user || !hasAdminOrDoctorRole(session.user)) {

@@ -1,8 +1,11 @@
 import { NextResponse } from 'next/server';
+import { featureDisabledResponse } from '../../../../lib/feature-flags';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request) {
+  const disabled = await featureDisabledResponse('mealTracker');
+  if (disabled) return disabled;
   try {
     const { searchParams } = new URL(request.url);
     const fdcId = searchParams.get('fdcId');

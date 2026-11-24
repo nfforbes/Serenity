@@ -51,7 +51,7 @@ export default function DoctorPublicPageClient({ doctor }) {
         description={
           doctor.headline ||
           doctor.bio?.slice(0, 155) ||
-          `${doctor.displayName} at Serenity by LuKaria`
+          `${doctor.displayName} at Serenitì by LuKaria`
         }
         canonical={`https://www.lukariagroup.com/about/doctors/${doctor.slug}`}
       />

@@ -39,9 +39,11 @@ import {
   Done
 } from '@mui/icons-material';
 import SEO from '../../../components/SEO';
+import { useRequireFeature } from '../../../hooks/useFeatureFlags';
 
 export default function AdminSideEffectsPage() {
   const { user, isLoading: userLoading } = useUser();
+  useRequireFeature('sideEffects');
   const [reports, setReports] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);

@@ -2,6 +2,7 @@
 
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { useConsultationAccess } from '../../hooks/useAccessControl';
+import { useRequireFeature } from '../../hooks/useFeatureFlags';
 import { useState, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { saveMedication, fetchAllMedications } from '../../store/slices/medicationSlice';
@@ -54,6 +55,7 @@ export default function MedicationTracker() {
   
   // Access control - Admin or Patient with consultation
   useConsultationAccess();
+  useRequireFeature('medicationTracker');
   const [mounted, setMounted] = useState(false);
   const [isAddingEntry, setIsAddingEntry] = useState(false);
   const [editingEntry, setEditingEntry] = useState(null);

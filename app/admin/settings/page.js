@@ -26,6 +26,8 @@ import {
   Storefront,
   Quiz,
   Map,
+  Tune,
+  FormatQuote,
 } from '@mui/icons-material';
 
 const accent = '#5B9BB5';
@@ -51,6 +53,13 @@ const SETTINGS_CARDS = [
     description: 'Edit FAQ tabs and Q&A shown on the public /faq page.',
     href: '/admin/settings/faq',
     icon: Quiz,
+  },
+  {
+    title: 'Testimonials',
+    description:
+      'Add patient quotes and authors, enable the public page, and choose how many show (random, specific, or combined).',
+    href: '/admin/settings/testimonials',
+    icon: FormatQuote,
   },
   {
     title: 'Email',
@@ -88,9 +97,16 @@ const SETTINGS_CARDS = [
   {
     title: 'Membership',
     description:
-      'Configure Membership Area tabs/sections/items and Serenity Sustain plan offerings.',
+      'Configure Membership Area tabs/sections/items and Serenitì Sustain plan offerings.',
     href: '/admin/settings/membership',
     icon: Groups,
+  },
+  {
+    title: 'Feature toggles',
+    description:
+      'Turn modules on or off — weight logging, medication tracker, meal tracker, blog, WhatsApp, and more.',
+    href: '/admin/settings/features',
+    icon: Tune,
   },
 ];
 

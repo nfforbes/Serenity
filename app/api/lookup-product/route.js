@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
+import { featureDisabledResponse } from '../../../lib/feature-flags';
 
 export async function POST(req) {
+  const disabled = await featureDisabledResponse('mealTracker');
+  if (disabled) return disabled;
   try {
     const { barcode } = await req.json();
     

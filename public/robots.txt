@@ -1,4 +1,4 @@
-# Robots.txt for Serenity by LuKaria
+# Robots.txt for Serenitì by LuKaria
 # Allow all search engines to crawl the site
 
 User-agent: *

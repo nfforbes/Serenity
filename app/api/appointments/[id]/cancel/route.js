@@ -41,7 +41,7 @@ export async function POST(request, { params }) {
     }
 
     const body = await request.json().catch(() => ({}));
-    const reason = body?.reason || 'Canceled by patient via Serenity portal';
+    const reason = body?.reason || 'Canceled by patient via Serenitì portal';
 
     const config = await getCalendarConfig();
     let calendlyCanceled = false;

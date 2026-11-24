@@ -8,7 +8,9 @@ import PageTitle from '../../components/PageTitle';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { fetchProfile } from '../../store/slices/profileSlice';
 import { canAccessPage, useBasicAccess } from '../../hooks/useAccessControl';
+import { useFeatureFlags } from '../../hooks/useFeatureFlags';
 import { useBookingUrl, DEFAULT_BOOKING_LABEL } from '../../hooks/useBookingUrl';
+import { PATH_FEATURE_FLAGS } from '../../lib/feature-flags-shared';
 import {
   Container,
   Typography,
@@ -58,10 +60,16 @@ export default function DashboardPage() {
   const { bookingLabel } = useBookingUrl();
 
   useBasicAccess();
+  const { isEnabled } = useFeatureFlags();
 
   useEffect(() => {
     dispatch(fetchProfile());
   }, [dispatch]);
+
+  const featureVisible = (path) => {
+    const flagKey = PATH_FEATURE_FLAGS[path];
+    return !flagKey || isEnabled(flagKey);
+  };
 
   const mainCards = [
     ...(canAccessPage(user, 'basic', profileState.profile)
@@ -88,7 +96,7 @@ export default function DashboardPage() {
           { text: 'Meal Tracker', path: '/meal-tracker', icon: Restaurant },
         ]
       : []),
-  ].filter((item) => item.path !== '/dashboard');
+  ].filter((item) => item.path !== '/dashboard' && featureVisible(item.path));
 
   const adminCards = canAccessPage(user, 'admin', profileState.profile)
     ? [
@@ -99,7 +107,7 @@ export default function DashboardPage() {
         { text: 'Reschedule Requests', path: '/admin/reschedule-requests', icon: Schedule },
         { text: 'Side Effects Reports', path: '/admin/side-effects', icon: Report },
         { text: 'System Settings', path: '/admin/settings', icon: Settings },
-      ]
+      ].filter((item) => featureVisible(item.path))
     : [];
 
   if (isLoading) {

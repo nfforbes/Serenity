@@ -34,7 +34,7 @@ export default function MentalHealthTopicPage({ topic }) {
     url: `https://www.lukariagroup.com${topic.path}`,
     provider: {
       '@type': 'MedicalOrganization',
-      name: 'Serenity by LuKaria',
+      name: 'Serenitì by LuKaria',
       url: 'https://www.lukariagroup.com',
       areaServed: { '@type': 'Country', name: 'Jamaica' },
     },
@@ -53,8 +53,8 @@ export default function MentalHealthTopicPage({ topic }) {
         {topic.crisisBanner ? (
           <Alert severity="error" sx={{ mb: 3 }}>
             <strong>If you are in immediate danger:</strong> call local emergency services
-            now (Jamaica: <strong>119</strong>) or go to the nearest emergency department.
-            This website is not a crisis hotline.
+            now (Jamaica: <strong>119</strong> for police, <strong>110</strong> for ambulance)
+            or go to the nearest emergency department. This website is not a crisis hotline.
           </Alert>
         ) : null}
 
@@ -109,7 +109,7 @@ export default function MentalHealthTopicPage({ topic }) {
               '&:hover': { backgroundColor: accentDark },
             }}
           >
-            Book a Free Consultation
+            Schedule an Appointment
           </Button>
         </Box>
 
@@ -148,7 +148,7 @@ export default function MentalHealthTopicPage({ topic }) {
 
         <Paper variant="outlined" sx={{ p: 3, borderColor: accent, mb: 4 }}>
           <Typography variant="h5" sx={{ color: accent, mb: 2 }}>
-            The Serenity virtual care path
+            The Serenitì virtual care path
           </Typography>
           <Typography variant="body1" sx={{ color: '#333', lineHeight: 1.75, mb: 2 }}>
             Book a consultation, complete a brief intake, meet virtually with a physician,
@@ -160,6 +160,37 @@ export default function MentalHealthTopicPage({ topic }) {
             diagnosis, or emergency care.
           </Typography>
         </Paper>
+
+        {topic.resources ? (
+          <Paper variant="outlined" sx={{ p: 3, borderColor: accent, mb: 4 }}>
+            <Typography variant="h5" sx={{ color: accent, mb: 2 }}>
+              {topic.resources.title || 'Resources'}
+            </Typography>
+            {(topic.resources.paragraphs || []).map((p) => (
+              <Typography
+                key={p.slice(0, 40)}
+                variant="body1"
+                sx={{ color: '#333', lineHeight: 1.75, mb: 2 }}
+              >
+                {p}
+              </Typography>
+            ))}
+            {(topic.resources.links || []).map((link) => (
+              <Typography key={link.href} variant="body1" sx={{ color: '#333', mb: 1 }}>
+                {link.label ? `${link.label}: ` : null}
+                <Box
+                  component="a"
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  sx={{ color: accentDark, fontWeight: 600 }}
+                >
+                  {link.href}
+                </Box>
+              </Typography>
+            ))}
+          </Paper>
+        ) : null}
 
         {topic.related?.length ? (
           <Box sx={{ mb: 2 }}>

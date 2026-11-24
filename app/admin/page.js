@@ -59,6 +59,9 @@ import {
   Security,
   PersonAdd,
   EventAvailable,
+  DeleteOutline,
+  Send,
+  LockReset,
 } from '@mui/icons-material';
 import DoctorCalendarDialog from '../../components/DoctorCalendarDialog';
 
@@ -82,6 +85,12 @@ export default function AdminPage() {
   const [inviting, setInviting] = useState(false);
   const [inviteFeedback, setInviteFeedback] = useState(null);
   const [calendarUser, setCalendarUser] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+  const [actionFeedback, setActionFeedback] = useState(null);
+  const [reinvitingId, setReinvitingId] = useState(null);
+  const [resetTarget, setResetTarget] = useState(null);
+  const [resettingPassword, setResettingPassword] = useState(false);
 
   const isAuthorized =
     user &&
@@ -232,6 +241,87 @@ export default function AdminPage() {
       setInviteFeedback({ type: 'error', message: err.message });
     } finally {
       setInviting(false);
+    }
+  };
+
+  const handleReinviteUser = async (u) => {
+    if (!u?.email) {
+      setActionFeedback({ type: 'error', message: 'User has no email to reinvite' });
+      return;
+    }
+    setReinvitingId(u.user_id);
+    setActionFeedback(null);
+    try {
+      const roles = u.roles?.length ? u.roles : u.groups?.length ? u.groups : ['Patient'];
+      const response = await fetch('/api/admin/users/invite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: u.email, roles }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to reinvite user');
+      }
+      setActionFeedback({
+        type: 'success',
+        message: data.message || `Reinvite sent to ${u.email}`,
+      });
+      fetchUsers();
+    } catch (err) {
+      setActionFeedback({ type: 'error', message: err.message });
+    } finally {
+      setReinvitingId(null);
+    }
+  };
+
+  const handleDeleteUser = async () => {
+    if (!deleteTarget?.user_id) return;
+    setDeleting(true);
+    setActionFeedback(null);
+    try {
+      const response = await fetch(
+        `/api/admin/users/${encodeURIComponent(deleteTarget.user_id)}`,
+        { method: 'DELETE' }
+      );
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to delete user');
+      }
+      setActionFeedback({
+        type: 'success',
+        message: data.message || 'User deleted. You can invite this email again.',
+      });
+      setDeleteTarget(null);
+      fetchUsers();
+    } catch (err) {
+      setActionFeedback({ type: 'error', message: err.message });
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  const handleResetPassword = async () => {
+    if (!resetTarget?.user_id) return;
+    setResettingPassword(true);
+    setActionFeedback(null);
+    try {
+      const response = await fetch(
+        `/api/admin/users/${encodeURIComponent(resetTarget.user_id)}/reset-password`,
+        { method: 'POST' }
+      );
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to send password reset');
+      }
+      setActionFeedback({
+        type: 'success',
+        message: data.message || `Password reset email sent to ${resetTarget.email}`,
+      });
+      setResetTarget(null);
+    } catch (err) {
+      setActionFeedback({ type: 'error', message: err.message });
+    } finally {
+      setResettingPassword(false);
     }
   };
 
@@ -467,6 +557,16 @@ export default function AdminPage() {
           </Alert>
         )}
 
+        {actionFeedback && (
+          <Alert
+            severity={actionFeedback.type}
+            sx={{ mb: 2 }}
+            onClose={() => setActionFeedback(null)}
+          >
+            {actionFeedback.message}
+          </Alert>
+        )}
+
         <Box sx={{ width: '100%' }}>
           {loading ? (
             <Box sx={{ textAlign: 'center', py: 6 }}>
@@ -594,6 +694,63 @@ export default function AdminPage() {
                           <Edit />
                         </IconButton>
                       </Tooltip>
+                      <Tooltip title="Reinvite (resend set-password / login email)">
+                        <span>
+                          <IconButton
+                            size="small"
+                            disabled={!u.email || reinvitingId === u.user_id}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleReinviteUser(u);
+                            }}
+                            sx={{ color: '#5B9BB5' }}
+                          >
+                            {reinvitingId === u.user_id ? (
+                              <CircularProgress size={18} />
+                            ) : (
+                              <Send />
+                            )}
+                          </IconButton>
+                        </span>
+                      </Tooltip>
+                      {isAdminUser && (
+                        <Tooltip title="Reset password (email set-password link)">
+                          <span>
+                            <IconButton
+                              size="small"
+                              disabled={!u.email}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setResetTarget(u);
+                              }}
+                              sx={{ color: '#3D7A94' }}
+                            >
+                              <LockReset />
+                            </IconButton>
+                          </span>
+                        </Tooltip>
+                      )}
+                      <Tooltip
+                        title={
+                          u.user_id === user?.sub
+                            ? 'You cannot delete your own account'
+                            : 'Delete user (Auth0 + app record)'
+                        }
+                      >
+                        <span>
+                          <IconButton
+                            size="small"
+                            disabled={u.user_id === user?.sub}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setDeleteTarget(u);
+                            }}
+                            sx={{ color: '#C62828' }}
+                          >
+                            <DeleteOutline />
+                          </IconButton>
+                        </span>
+                      </Tooltip>
                       {canConfigureDoctorCalendar(u) && (
                         <Tooltip
                           title={
@@ -695,6 +852,70 @@ export default function AdminPage() {
               sx={{ backgroundColor: '#5B9BB5', '&:hover': { backgroundColor: '#3D7A94' } }}
             >
               {savingRoles ? 'Saving…' : 'Save Roles'}
+            </Button>
+          </DialogActions>
+        </Dialog>
+
+        <Dialog
+          open={Boolean(resetTarget)}
+          onClose={() => !resettingPassword && setResetTarget(null)}
+          maxWidth="sm"
+          fullWidth
+        >
+          <DialogTitle>Reset password</DialogTitle>
+          <DialogContent>
+            <Typography variant="body2" sx={{ mt: 1 }}>
+              Email a password reset link to{' '}
+              <strong>{resetTarget?.email || resetTarget?.name || resetTarget?.user_id}</strong>?
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
+              After they set a new password they will return to serenity.lukariagroup.com. This only
+              works for Username-Password accounts (not Google-only users).
+            </Typography>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={() => setResetTarget(null)} disabled={resettingPassword}>
+              Cancel
+            </Button>
+            <Button
+              variant="contained"
+              onClick={handleResetPassword}
+              disabled={resettingPassword}
+              sx={{ backgroundColor: '#5B9BB5', '&:hover': { backgroundColor: '#3D7A94' } }}
+            >
+              {resettingPassword ? 'Sending…' : 'Send reset email'}
+            </Button>
+          </DialogActions>
+        </Dialog>
+
+        <Dialog
+          open={Boolean(deleteTarget)}
+          onClose={() => !deleting && setDeleteTarget(null)}
+          maxWidth="sm"
+          fullWidth
+        >
+          <DialogTitle>Delete user</DialogTitle>
+          <DialogContent>
+            <Typography variant="body2" sx={{ mt: 1 }}>
+              Delete <strong>{deleteTarget?.name || deleteTarget?.email || deleteTarget?.user_id}</strong>
+              {deleteTarget?.email ? ` (${deleteTarget.email})` : ''} from Auth0 and User Management?
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
+              After delete you can invite this email again. Related clinical data in other collections
+              is not removed.
+            </Typography>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={() => setDeleteTarget(null)} disabled={deleting}>
+              Cancel
+            </Button>
+            <Button
+              variant="contained"
+              color="error"
+              onClick={handleDeleteUser}
+              disabled={deleting}
+            >
+              {deleting ? 'Deleting…' : 'Delete'}
             </Button>
           </DialogActions>
         </Dialog>

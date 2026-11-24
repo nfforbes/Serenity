@@ -1,14 +1,16 @@
-import { notFound, permanentRedirect } from 'next/navigation';
+import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import {
   getBlogPostBySegment,
   getCanonicalBlogSegment,
   getRelatedBlogPosts,
 } from '../../../lib/get-public-blog-posts';
+import { isFeatureEnabled } from '../../../lib/feature-flags';
 import BlogPostPageClient from './BlogPostPageClient';
 
 export const dynamic = 'force-dynamic';
 
 export default async function BlogPostPage({ params }) {
+  if (!(await isFeatureEnabled('blog'))) redirect('/');
   const resolvedParams = params && typeof params.then === 'function' ? await params : params;
   const segment = resolvedParams?.slug;
   if (!segment) notFound();

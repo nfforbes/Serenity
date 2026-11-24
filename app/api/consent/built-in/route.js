@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { featureDisabledResponse } from '../../../../lib/feature-flags';
 import { getSession } from '@auth0/nextjs-auth0';
 import { getBuiltInFormsWithOverrides } from '../../../../lib/consent-templates';
 
@@ -6,6 +7,8 @@ import { getBuiltInFormsWithOverrides } from '../../../../lib/consent-templates'
  * Authenticated patients/admins: built-in consent form text (defaults + overrides).
  */
 export async function GET() {
+  const disabled = await featureDisabledResponse('consentForms');
+  if (disabled) return disabled;
   try {
     const session = await getSession();
     if (!session?.user) {

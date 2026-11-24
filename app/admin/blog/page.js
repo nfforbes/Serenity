@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { useUser } from '@auth0/nextjs-auth0/client';
 import Header from '../../../components/Header';
 import { useAdminAccess } from '../../../hooks/useAccessControl';
+import { useRequireFeature } from '../../../hooks/useFeatureFlags';
 import { getPublicBlogPath } from '../../../lib/blog-url';
 import { isVideoBlogPost } from '../../../lib/blog-videos';
 import {
@@ -41,6 +42,7 @@ function statusOf(post) {
 
 function AdminBlogManageInner() {
   useAdminAccess();
+  useRequireFeature('blog');
   const { user } = useUser();
   const searchParams = useSearchParams();
   const [posts, setPosts] = useState([]);

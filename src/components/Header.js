@@ -9,7 +9,7 @@ const Header = () => {
     <header className="header">
       <div className="container">
         <div className="header-content">
-          <h1 className="logo">Serenity by LuKaria</h1>
+          <h1 className="logo">Serenitì by LuKaria</h1>
           
           {!isLoading && user && (
             <div className="user-info">

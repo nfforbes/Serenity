@@ -7,7 +7,7 @@ const PORTRAIT = '/images/Kadria business.webp';
 
 /** Server component — ships in RSC payload for faster LCP */
 export default async function HomeHeroStatic() {
-  let tagline = 'Find clarity and support with Serenity by LuKaria';
+  let tagline = '.....begin personalized mental health care';
   try {
     const branding = await getSiteBranding();
     if (branding?.tagline) tagline = branding.tagline;
@@ -19,15 +19,15 @@ export default async function HomeHeroStatic() {
     <section className={`${styles.hero} home-snap-section`}>
       <div className={styles.heroCopy}>
         <h1 className={styles.heroH1}>
-          Physician-guided mental health care, delivered virtually.
+          Personalized mental health care, delivered virtually.
         </h1>
         <p className={styles.heroLead}>
           Compassionate support for depression, anxiety, bipolar disorder, schizophrenia,
           and suicide prevention resources—with confidential virtual consultations across
           Jamaica. Structured care on your terms.
         </p>
-        <BookingLink className={styles.heroCta}>Start Your Serenity Journey</BookingLink>
-        <span className={styles.heroCaption}>Free no obligation consultation</span>
+        <BookingLink className={styles.heroCta}>Start Your Serenitì Journey</BookingLink>
+        <span className={styles.heroCaption}>Book consult</span>
         <p className={styles.heroTag}>{tagline}</p>
       </div>
       <div className={styles.heroImageWrap}>

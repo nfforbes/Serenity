@@ -117,9 +117,9 @@ export default function FaqPageClient() {
         }
         description={
           content?.seoDescription ||
-          'Answers to common questions about virtual mental health care in Jamaica—consultations, depression, anxiety, and how Serenity by LuKaria supports patients.'
+          'Answers to common questions about virtual mental health care in Jamaica—consultations, depression, anxiety, and how Serenitì by LuKaria supports patients.'
         }
-        keywords="mental health FAQ Jamaica, depression anxiety questions, virtual mental health FAQ, doctor-guided care FAQ, Dr. Kadria Fairclough"
+        keywords="mental health FAQ Jamaica, depression anxiety questions, virtual mental health FAQ, personalized care FAQ, Dr. Kadria Fairclough"
         canonical="https://www.lukariagroup.com/faq"
       />
       <PublicTopMenu currentPath="/faq" />
@@ -155,7 +155,7 @@ export default function FaqPageClient() {
             }}
           />
           <Typography variant="h5" component="span" className="Serenity_logo">
-            Serenity
+            Serenitì
           </Typography>
           <Typography variant="body1" component="span" className="serenity_post_script">
             by LuKaria
@@ -243,9 +243,13 @@ export default function FaqPageClient() {
                     <Typography
                       component="p"
                       variant="body1"
-                      sx={{ color: '#5A6A7A', fontSize: '0.9rem' }}
+                      sx={{
+                        color: '#2C3E50',
+                        fontWeight: 700,
+                        mb: 0,
+                      }}
                     >
-                      <strong style={{ color: '#5B9BB5' }}>Note:</strong> {content.note}
+                      {content.note}
                     </Typography>
                   ) : null}
                 </Typography>

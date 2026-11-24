@@ -21,7 +21,7 @@ export default function DoctorsIndexClient({ doctors = [] }) {
     <>
       <SEO
         title="Our Doctors"
-        description="Meet the physicians at Serenity by LuKaria — physician-guided virtual mental health care in Jamaica."
+        description="Meet the physicians at Serenitì by LuKaria — personalized virtual mental health care in Jamaica."
         canonical="https://www.lukariagroup.com/about/doctors"
       />
       <PublicTopMenu currentPath="/about" />
@@ -42,7 +42,7 @@ export default function DoctorsIndexClient({ doctors = [] }) {
           Our Doctors
         </Typography>
         <Typography color="text.secondary" sx={{ mb: 4, maxWidth: 640 }}>
-          Get to know the clinicians behind Serenity by LuKaria.
+          Get to know the clinicians behind Serenitì by LuKaria.
         </Typography>
 
         {doctors.length === 0 ? (

@@ -18,9 +18,9 @@ export default function PrivacyPolicy() {
   return (
     <>
       <SEO
-        title="Privacy Policy | Mental Health Care Jamaica | Serenity by LuKaria"
-        description="Privacy policy for Serenity by LuKaria mental health care in Jamaica. How we protect your health information for doctor-guided virtual care."
-        keywords="privacy policy, HIPAA compliance, mental health privacy, patient privacy Jamaica, telehealth privacy, medical data protection, doctor-guided care, Dr. Kadria Fairclough"
+        title="Privacy Policy | Mental Health Care Jamaica | Serenitì by LuKaria"
+        description="Privacy policy for Serenitì by LuKaria mental health care in Jamaica. How we protect your health information for personalized virtual care."
+        keywords="privacy policy, HIPAA compliance, mental health privacy, patient privacy Jamaica, telehealth privacy, medical data protection, personalized care, Dr. Kadria Fairclough"
         canonical="https://www.lukariagroup.com/privacy-policy"
       />
       <PublicTopMenu currentPath="/privacy-policy" />
@@ -55,7 +55,7 @@ export default function PrivacyPolicy() {
             }}
           />
           <Typography variant="h5" component="span" className="Serenity_logo">
-            Serenity
+            Serenitì
           </Typography>
           <Typography variant="body1" component="span" className="serenity_post_script">
             by LuKaria
@@ -104,7 +104,7 @@ export default function PrivacyPolicy() {
           </Typography>
 
           <Typography variant="body1" paragraph>
-            At Serenity by LuKaria, your privacy is a top priority. This Privacy Policy explains how we collect, use, disclose, and safeguard your personal information when you use our virtual mental health care services. By accessing our platform or using our services, you agree to the terms of this Privacy Policy.
+            At Serenitì by LuKaria, your privacy is a top priority. This Privacy Policy explains how we collect, use, disclose, and safeguard your personal information when you use our virtual mental health care services. By accessing our platform or using our services, you agree to the terms of this Privacy Policy.
           </Typography>
 
           <Divider sx={{ mb: 4 }} />
@@ -193,7 +193,7 @@ export default function PrivacyPolicy() {
               </Typography>
               <Typography variant="body1" component="div">
                 <ul>
-                  <li>Healthcare professionals within Serenity by LuKaria for treatment and care coordination</li>
+                  <li>Healthcare professionals within Serenitì by LuKaria for treatment and care coordination</li>
                   <li>Pharmacies and delivery partners for prescription fulfillment and medication delivery</li>
                   <li>Technology providers (e.g., hosting, payment processing) who support our platform, under strict confidentiality agreements</li>
                   <li>Regulatory authorities, when required by law (e.g., for public health, legal investigations, or audit purposes)</li>
@@ -260,7 +260,7 @@ export default function PrivacyPolicy() {
                 If you have questions about this Privacy Policy or how we handle your information, please contact:
               </Typography>
               <Typography variant="body1">
-                Serenity by LuKaria<br />
+                Serenitì by LuKaria<br />
                 Email: serenity@lukariagroup.com<br />
                 Phone: 876-290-3659
               </Typography>

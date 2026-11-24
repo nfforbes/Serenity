@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { featureDisabledResponse } from '../../../../lib/feature-flags';
 import { getSession } from '@auth0/nextjs-auth0';
 import { getDatabase } from '../../../../lib/mongodb';
 import { writeFile, mkdir } from 'fs/promises';
@@ -15,6 +16,8 @@ function parsePostKind(formData) {
 }
 
 export async function GET(request, { params }) {
+  const disabled = await featureDisabledResponse('blog');
+  if (disabled) return disabled;
   try {
     const { id: segment } = await params;
     const db = await getDatabase();
@@ -45,6 +48,8 @@ export async function GET(request, { params }) {
 }
 
 export async function PUT(request, { params }) {
+  const disabled = await featureDisabledResponse('blog');
+  if (disabled) return disabled;
   try {
     const session = await getSession();
     if (!session?.user || !hasAdminOrDoctorRole(session.user)) {
@@ -133,6 +138,8 @@ export async function PUT(request, { params }) {
 }
 
 export async function DELETE(request, { params }) {
+  const disabled = await featureDisabledResponse('blog');
+  if (disabled) return disabled;
   try {
     const session = await getSession();
     if (!session?.user || !hasAdminOrDoctorRole(session.user)) {

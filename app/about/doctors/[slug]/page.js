@@ -16,7 +16,7 @@ export async function generateMetadata({ params }) {
     description:
       doctor.headline ||
       doctor.bio?.slice(0, 155) ||
-      `${doctor.displayName} at Serenity by LuKaria`,
+      `${doctor.displayName} at Serenitì by LuKaria`,
     alternates: { canonical: `${SITE_URL}/about/doctors/${doctor.slug}` },
     openGraph: {
       title: doctor.displayName,

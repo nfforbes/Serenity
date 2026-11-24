@@ -5,6 +5,8 @@ import { useRouter, usePathname } from 'next/navigation';
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { useAppSelector } from '../store/hooks';
 import { canAccessPage } from '../hooks/useAccessControl';
+import { useFeatureFlags } from '../hooks/useFeatureFlags';
+import { PATH_FEATURE_FLAGS } from '../lib/feature-flags-shared';
 import { hasAnyRole, rolesFromAuth0User } from '../lib/roles';
 import {
   useNavigationDrawer,
@@ -55,6 +57,7 @@ export default function NavigationDrawerInner() {
   const { expanded, toggleExpanded } = useNavigationDrawer();
 
   const profileState = useAppSelector((state) => state.profile);
+  const { isEnabled } = useFeatureFlags();
   const sessionRoles = user?.roles || user?.groups || rolesFromAuth0User(user) || [];
   const isDoctor = hasAnyRole(sessionRoles, ['Doctor']);
 
@@ -100,7 +103,10 @@ export default function NavigationDrawerInner() {
           { text: 'System Settings', icon: <Settings />, path: '/admin/settings' },
         ]
       : []),
-  ];
+  ].filter((item) => {
+    const flagKey = PATH_FEATURE_FLAGS[item.path];
+    return !flagKey || isEnabled(flagKey);
+  });
 
   const handleNavigation = (path) => {
     router.push(path);
@@ -165,7 +171,7 @@ export default function NavigationDrawerInner() {
             className="Serenity_logo"
             sx={{ fontSize: '1.6rem !important', lineHeight: 1 }}
           >
-            Serenity
+            Serenitì
           </Typography>
         )}
         <Tooltip title={expanded ? 'Collapse menu' : 'Expand menu'} placement="right">

@@ -10,7 +10,7 @@ import './globals.css';
 export const metadata = {
   title: {
     default: SITE_DEFAULT_TITLE,
-    template: '%s | Serenity by LuKaria'
+    template: '%s | Serenitì by LuKaria'
   },
   description: SITE_DEFAULT_DESCRIPTION,
   keywords: [
@@ -20,12 +20,12 @@ export const metadata = {
     'bipolar disorder Jamaica',
     'schizophrenia support Jamaica',
     'suicide prevention Jamaica',
-    'doctor-guided mental health',
+    'personalized mental health',
     'virtual mental health clinic',
     'telemedicine Jamaica',
     'telehealth Jamaica',
-    'physician-guided mental health',
-    'Serenity',
+    'personalized mental health',
+    'Serenitì',
     'LuKaria',
     'Kadria Fairclough',
     'Dr. Kadria Fairclough',
@@ -50,13 +50,13 @@ export const metadata = {
     url: 'https://www.lukariagroup.com',
     title: SITE_DEFAULT_TITLE,
     description: SITE_DEFAULT_DESCRIPTION,
-    siteName: 'Serenity by LuKaria',
+    siteName: 'Serenitì by LuKaria',
     images: [
       {
         url: 'https://www.lukariagroup.com/images/Lukaria_logo.webp',
         width: 1200,
         height: 630,
-        alt: 'Serenity by LuKaria Logo',
+        alt: 'Serenitì by LuKaria Logo',
       },
     ],
   },

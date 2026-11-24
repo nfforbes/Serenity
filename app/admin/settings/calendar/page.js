@@ -451,7 +451,7 @@ export default function CalendarSettingsPage() {
                 Appointment types
               </Typography>
               <Typography variant="body2" color="text.secondary">
-                These are the types patients can book in Serenity — not a live mirror of Calendly.
+                These are the types patients can book in Serenitì — not a live mirror of Calendly.
                 Use <strong>Import from Calendly</strong> to pull all event types from your
                 connected account, then turn off any you do not want patients to book, and Save.
               </Typography>

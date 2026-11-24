@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { featureDisabledResponse } from '../../../../../lib/feature-flags';
 import { getSession } from '@auth0/nextjs-auth0';
 import { getDatabase } from '../../../../../lib/mongodb';
 import { ObjectId } from 'mongodb';
@@ -6,6 +7,8 @@ import { ObjectId } from 'mongodb';
 export const dynamic = 'force-dynamic';
 
 export async function GET(request, { params }) {
+  const disabled = await featureDisabledResponse('sideEffects');
+  if (disabled) return disabled;
   try {
     // Get admin user session
     const session = await getSession();
@@ -72,6 +75,8 @@ export async function GET(request, { params }) {
 }
 
 export async function PUT(request, { params }) {
+  const disabled = await featureDisabledResponse('sideEffects');
+  if (disabled) return disabled;
   try {
     // Get admin user session
     const session = await getSession();

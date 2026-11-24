@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Header from '../../components/Header';
 import { useBasicAccess } from '../../hooks/useAccessControl';
+import { useRequireFeature } from '../../hooks/useFeatureFlags';
 import {
   Alert,
   Box,
@@ -44,6 +45,7 @@ function formatDate(iso) {
 
 export default function LabResultsPage() {
   useBasicAccess();
+  useRequireFeature('labResults');
   const inputRef = useRef(null);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);

@@ -2,6 +2,7 @@
 
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { useBasicAccess } from '../../hooks/useAccessControl';
+import { useRequireFeature } from '../../hooks/useFeatureFlags';
 import { useState, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { 
@@ -65,6 +66,7 @@ export default function ConsentForms() {
   
   // Access control - only Admin and Patient can access
   useBasicAccess();
+  useRequireFeature('consentForms');
   const [activeTab, setActiveTab] = useState(0);
   const [customForms, setCustomForms] = useState([]);
   const [customSaving, setCustomSaving] = useState(false);

@@ -18,11 +18,11 @@ export async function POST(request) {
 
     await sendMicrosoftMail({
       to,
-      subject: 'Serenity by LuKaria - Microsoft Integration Test',
+      subject: 'Serenitì by LuKaria - Microsoft Integration Test',
       htmlBody: `
         <div style="font-family: sans-serif; padding: 20px; border: 1px solid #5B9BB5; border-radius: 8px;">
           <h2 style="color: #3D7A94;">Integration Success!</h2>
-          <p>This is a test email from the <strong>Serenity by LuKaria</strong> admin portal.</p>
+          <p>This is a test email from the <strong>Serenitì by LuKaria</strong> admin portal.</p>
           <p>Your Microsoft 365 account is linked for outbound mail.</p>
           <small style="color: #666;">Sent at: ${new Date().toLocaleString()}</small>
         </div>

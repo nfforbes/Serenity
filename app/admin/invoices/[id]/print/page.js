@@ -82,7 +82,7 @@ export default function PrintInvoicePage() {
 
       <Box sx={{ bgcolor: '#fff', color: '#111', p: 3 }}>
         <Typography variant="h4" sx={{ fontWeight: 700, mb: 0.5 }}>
-          Serenity by LuKaria
+          Serenitì by LuKaria
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
           Invoice

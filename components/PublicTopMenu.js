@@ -17,6 +17,8 @@ import MenuIcon from '@mui/icons-material/Menu';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 
 import { MENTAL_HEALTH_NAV_SUBMENU } from '../lib/mental-health-pages';
+import { useFeatureFlags } from '../hooks/useFeatureFlags';
+import { useTestimonialsPublic } from '../hooks/useTestimonialsPublic';
 
 const MENU_ITEMS = [
   { label: 'Home', href: '/' },
@@ -26,11 +28,11 @@ const MENU_ITEMS = [
     href: '/mental-health',
     submenu: MENTAL_HEALTH_NAV_SUBMENU,
   },
-  { label: 'Testimonials', href: '/testimonials' },
+  { label: 'Testimonials', href: '/testimonials', requiresTestimonials: true },
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
   { label: 'About Us', href: '/about' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Blog', href: '/blog', feature: 'blog' },
 ];
 
 const navItemSx = {
@@ -44,10 +46,22 @@ export default function PublicTopMenu({ currentPath = '' }) {
   const [open, setOpen] = useState(false);
   const [topicMenuAnchor, setTopicMenuAnchor] = useState(null);
   const { user } = useUser();
+  const { flags } = useFeatureFlags();
+  const { enabled: testimonialsEnabled } = useTestimonialsPublic();
+
+  const menuItems = useMemo(
+    () =>
+      MENU_ITEMS.filter((item) => {
+        if (item.feature && flags[item.feature] === false) return false;
+        if (item.requiresTestimonials && !testimonialsEnabled) return false;
+        return true;
+      }),
+    [flags, testimonialsEnabled]
+  );
 
   const currentLabel = useMemo(
-    () => MENU_ITEMS.find((i) => i.href === currentPath)?.label || 'Menu',
-    [currentPath]
+    () => menuItems.find((i) => i.href === currentPath)?.label || 'Menu',
+    [currentPath, menuItems]
   );
 
   const goTo = (href) => {
@@ -79,7 +93,7 @@ export default function PublicTopMenu({ currentPath = '' }) {
             gap: 4,
           }}
         >
-          {MENU_ITEMS.map((item) =>
+          {menuItems.map((item) =>
             item.submenu ? (
               <Box
                 key={item.href}
@@ -180,7 +194,7 @@ export default function PublicTopMenu({ currentPath = '' }) {
       <Drawer anchor="left" open={open} onClose={() => setOpen(false)}>
         <Box sx={{ width: 280 }} role="presentation" onClick={() => setOpen(false)}>
           <List>
-            {MENU_ITEMS.map((item) =>
+            {menuItems.map((item) =>
               item.submenu ? (
                 <Box key={item.href}>
                   <ListItemButton

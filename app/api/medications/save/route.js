@@ -1,10 +1,13 @@
 import { NextResponse } from 'next/server';
+import { featureDisabledResponse } from '../../../../lib/feature-flags';
 import { getSession } from '@auth0/nextjs-auth0';
 import { getDatabase } from '../../../../lib/mongodb';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(request) {
+  const disabled = await featureDisabledResponse('medicationTracker');
+  if (disabled) return disabled;
   try {
     console.log('🔄 Medication Save API: Starting medication save...');
     

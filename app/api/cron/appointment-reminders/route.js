@@ -86,7 +86,7 @@ async function runReminders() {
       try {
         await sendOutboundMail({
           to: view.patientEmail,
-          subject: `Reminder: your Serenity appointment in ${window.label}`,
+          subject: `Reminder: your Serenitì appointment in ${window.label}`,
           htmlBody: `
             <p>Hi ${view.patientName || 'there'},</p>
             <p>This is a reminder that you have an appointment scheduled for:</p>
@@ -94,7 +94,7 @@ async function runReminders() {
             <p>${view.eventTypeName || view.providerName || 'Consultation'}</p>
             ${joinLine}
             ${portalLine}
-            <p>— Serenity by LuKaria</p>
+            <p>— Serenitì by LuKaria</p>
           `,
         });
 

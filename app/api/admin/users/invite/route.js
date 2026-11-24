@@ -47,7 +47,10 @@ export async function POST(request) {
       );
     }
 
-    const { user: auth0User, created } = await ensureAuth0UserForInvite(management, email);
+    const { user: auth0User, created, inviteMode } = await ensureAuth0UserForInvite(
+      management,
+      email
+    );
     const userId = auth0User?.user_id || auth0User?.userId;
     if (!userId) {
       return NextResponse.json(
@@ -56,12 +59,21 @@ export async function POST(request) {
       );
     }
 
-    const ticket = await createPasswordChangeTicket(
-      management,
-      userId,
-      defaultInviteResultUrl()
-    );
-    const inviteLink = ticket?.ticket || ticket?.url;
+    let inviteLink;
+    if (inviteMode === 'login') {
+      // Social-only Auth0 users cannot receive password-change tickets
+      const base = (process.env.AUTH0_BASE_URL || '').replace(/\/$/, '');
+      inviteLink = `${base}/api/auth/login`;
+    } else {
+      const ticket = await createPasswordChangeTicket(
+        management,
+        userId,
+        defaultInviteResultUrl(),
+        email
+      );
+      inviteLink = ticket?.ticket || ticket?.url;
+    }
+
     if (!inviteLink) {
       return NextResponse.json(
         { error: 'Failed to create Auth0 invite / password ticket' },
@@ -80,7 +92,7 @@ export async function POST(request) {
     const rendered = renderInviteTemplate(template, {
       inviteLink,
       email,
-      inviterName: session.user.name || session.user.email || 'A Serenity administrator',
+      inviterName: session.user.name || session.user.email || 'A Serenitì administrator',
     });
 
     await sendOutboundMail({
@@ -89,14 +101,23 @@ export async function POST(request) {
       htmlBody: rendered.htmlBody,
     });
 
+    let message;
+    if (inviteMode === 'login') {
+      message = `User already signs in with a social provider; login invite sent to ${email}`;
+    } else if (created) {
+      message = `Invitation sent to ${email}`;
+    } else {
+      message = `User already existed in Auth0; invite / set-password email sent to ${email}`;
+    }
+
     return NextResponse.json({
       success: true,
       created,
+      inviteMode,
       user: toAdminUserView(mongoUser),
-      message: created
-        ? `Invitation sent to ${email}`
-        : `User already existed in Auth0; invite / set-password email sent to ${email}`,
+      message,
     });
+
   } catch (error) {
     console.error('[Admin Invite User] Error:', error);
     const status = error.statusCode || error.status || 500;

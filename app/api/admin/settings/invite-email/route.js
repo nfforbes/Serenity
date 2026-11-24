@@ -73,7 +73,7 @@ export async function POST(request) {
     const rendered = renderInviteTemplate(draft, {
       inviteLink: `${process.env.AUTH0_BASE_URL || 'https://localhost:3500'}/api/auth/login`,
       email: to,
-      inviterName: session.user.name || session.user.email || 'A Serenity administrator',
+      inviterName: session.user.name || session.user.email || 'A Serenitì administrator',
     });
 
     await sendOutboundMail({

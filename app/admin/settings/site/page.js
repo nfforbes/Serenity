@@ -181,7 +181,7 @@ export default function SiteBrandingSettingsPage() {
               fullWidth
               multiline
               minRows={3}
-              helperText="Paragraph under the Serenity wordmark in the site footer"
+              helperText="Paragraph under the Serenitì wordmark in the site footer"
             />
 
             <Box>

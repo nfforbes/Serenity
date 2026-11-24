@@ -67,9 +67,9 @@ export default function AdsLandingPage() {
         </>
       )}
       <SEO
-        title="Mental Health Jamaica | Doctor-Guided Virtual Care | Serenity by LuKaria"
-        description="Physician-guided mental health care in Jamaica. Confidential virtual consultations. Schedule your free consultation today."
-        keywords="mental health Jamaica, doctor-guided mental health, virtual mental health care, depression anxiety Jamaica, Dr. Kadria Fairclough"
+        title="Mental Health Jamaica | Personalized Virtual Care | Serenitì by LuKaria"
+        description="Personalized mental health care in Jamaica. Confidential virtual consultations. Schedule your free consultation today."
+        keywords="mental health Jamaica, personalized mental health, virtual mental health care, depression anxiety Jamaica, Dr. Kadria Fairclough"
         canonical="https://www.lukariagroup.com/ads"
         robots="noindex, follow"
       />
@@ -80,7 +80,7 @@ export default function AdsLandingPage() {
       <Box sx={{ position: 'fixed', top: 48, left: 0, right: 0, height: 64, backgroundColor: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 3, zIndex: 1000, borderBottom: '1px solid rgba(91, 155, 181, 0.2)' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
           <Box component="img" src="/images/Lukaria_logo_small.webp" alt="Lukaria Logo" width={48} height={48} sx={{ width: 48, height: 48, objectFit: 'contain', display: { xs: 'none', sm: 'block' } }} />
-          <Typography variant="h5" component="span" className="Serenity_logo">Serenity</Typography>
+          <Typography variant="h5" component="span" className="Serenity_logo">Serenitì</Typography>
           <Typography variant="body1" component="span" className="serenity_post_script">by LuKaria</Typography>
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center' }}>
@@ -108,7 +108,7 @@ export default function AdsLandingPage() {
       <Box sx={{ width: '100%', backgroundColor: '#F5FAFC', pt: 0, pb: { xs: 4, md: 6 }, px: 2, display: 'flex', flexDirection: { xs: 'column', md: 'row' }, alignItems: 'center', justifyContent: 'space-between', gap: 4, minHeight: { md: 480 } }}>
         <Box sx={{ flex: 1, maxWidth: { md: 520 }, order: { xs: 1, md: 1 } }}>
           <Typography variant="h3" sx={{ color: '#000', fontWeight: 700, fontFamily: 'serif', mb: 2, fontSize: { xs: '1.75rem', sm: '2.25rem', md: '2.5rem' } }}>
-            Physician-Guided Mental Health Care
+            Personalized Mental Health Care
           </Typography>
           <Typography variant="body1" sx={{ color: '#333', mb: 3, fontSize: '1rem', lineHeight: 1.6 }}>
             Compassionate virtual support for depression, anxiety, and related concerns—tailored to your needs in Jamaica.
@@ -120,10 +120,10 @@ export default function AdsLandingPage() {
             size="large"
             sx={{ textTransform: 'none', backgroundColor: '#5B9BB5', color: '#000', fontWeight: 600, fontSize: '1.1rem', px: 4, py: 1.5, '&:hover': { backgroundColor: '#3D7A94' } }}
           >
-            Start Your Serenity Journey
+            Start Your Serenitì Journey
           </Button>
-          <Typography variant="caption" sx={{ display: 'block', color: '#555', mt: 0.5, mb: 1 }}>Free no obligation consultation</Typography>
-          <Typography variant="body2" sx={{ color: '#555', fontStyle: 'italic' }}>Feel Supported & Find Your Balance with Serenity by LuKaria</Typography>
+          <Typography variant="caption" sx={{ display: 'block', color: '#555', mt: 0.5, mb: 1 }}>Book consult</Typography>
+          <Typography variant="body2" sx={{ color: '#555', fontStyle: 'italic' }}>Feel Supported & Find Your Balance with Serenitì by LuKaria</Typography>
         </Box>
         <Box sx={{ flex: 1, maxWidth: { md: 480 }, display: 'flex', justifyContent: 'center', order: { xs: 0, md: 2 } }}>
           <Box component="img" src="/images/kadria_no_background.webp" alt="Dr. Kadria Fairclough" sx={{ width: '100%', maxWidth: 400, height: 'auto', objectFit: 'contain' }} onError={(e) => { e.target.onerror = null; e.target.src = '/images/kadria.webp'; }} />
@@ -138,7 +138,7 @@ export default function AdsLandingPage() {
           <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: { sm: 'center' }, gap: 3 }}>
             <Box component="img" src="/images/kadria_no_background.webp" alt="Dr. Kadria Fairclough" width={240} height={240} sx={{ width: { xs: 220, sm: 240 }, height: { xs: 220, sm: 240 }, borderRadius: '50%', objectFit: 'cover', objectPosition: 'center 15%', flexShrink: 0 }} onError={(e) => { e.target.onerror = null; e.target.src = '/images/kadria.webp'; }} />
             <Typography variant="body1" sx={{ color: '#333', lineHeight: 1.7 }}>
-              Dr. Kadria Fairclough is a licensed physician with over 15 years of experience helping patients achieve their health and wellness goals. At Serenity by LuKaria, she provides physician-guided virtual mental health care—compassionate, confidential support for depression, anxiety, bipolar disorder, schizophrenia-related concerns, and suicide prevention education.
+              Dr. Kadria Fairclough is a licensed physician with over 15 years of experience helping patients achieve their health and wellness goals. At Serenitì by LuKaria, she provides personalized virtual mental health care—compassionate, confidential support for depression, anxiety, bipolar disorder, schizophrenia-related concerns, and suicide prevention education.
             </Typography>
           </Box>
         </Container>
@@ -184,8 +184,8 @@ export default function AdsLandingPage() {
       {/* Final CTA */}
       <Box sx={{ width: '100%', backgroundColor: '#EBF4F8', py: 6, px: 2 }}>
         <Container maxWidth="md">
-          <Typography variant="h4" sx={{ color: '#000', fontFamily: 'serif', fontWeight: 700, textAlign: 'center', mb: 1 }}>Ready To Prioritize Your Mental Health? Start Your Serenity Journey Today!</Typography>
-          <Typography variant="body1" sx={{ color: '#333', textAlign: 'center', mb: 4 }}>Schedule your initial consultation and begin physician-guided virtual mental health care. If you are in immediate danger, call 119.</Typography>
+          <Typography variant="h4" sx={{ color: '#000', fontFamily: 'serif', fontWeight: 700, textAlign: 'center', mb: 1 }}>Ready To Prioritize Your Mental Health? Start Your Serenitì Journey Today!</Typography>
+          <Typography variant="body1" sx={{ color: '#333', textAlign: 'center', mb: 4 }}>Schedule your initial consultation and begin personalized virtual mental health care. If you are in immediate danger, call 119.</Typography>
           <Grid container spacing={3} sx={{ mb: 4 }}>
             <Grid item xs={12} md={6}>
               <Paper elevation={0} sx={{ p: 2, border: '1px solid #5B9BB5', borderRadius: 1, backgroundColor: '#fff', height: '100%' }}>
@@ -203,7 +203,7 @@ export default function AdsLandingPage() {
                 <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
                   <Assignment sx={{ fontSize: 32, color: '#5B9BB5', mt: 0.25 }} />
                   <Box>
-                    <Typography variant="h6" sx={{ color: '#000', fontWeight: 600, mb: 0.5 }}>Ongoing Monitoring</Typography>
+                    <Typography variant="h6" sx={{ color: '#000', fontWeight: 600, mb: 0.5 }}>On-going Care and Support</Typography>
                     <Typography variant="body2" sx={{ color: '#333' }}>Regular follow-up and adjustments to support your mental wellbeing.</Typography>
                   </Box>
                 </Box>

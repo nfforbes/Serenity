@@ -1,10 +1,13 @@
 import { NextResponse } from 'next/server';
+import { featureDisabledResponse } from '../../../../lib/feature-flags';
 import { getMembershipOfferings } from '../../../../lib/membership-offerings';
 
 export const dynamic = 'force-dynamic';
 
-/** Public: active membership offerings for Serenity Sustain. */
+/** Public: active membership offerings for Serenitì Sustain. */
 export async function GET() {
+  const disabled = await featureDisabledResponse('membership');
+  if (disabled) return disabled;
   try {
     const offerings = await getMembershipOfferings({ activeOnly: true });
     return NextResponse.json({ success: true, offerings });

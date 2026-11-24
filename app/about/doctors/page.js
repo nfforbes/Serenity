@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Our Doctors',
   description:
-    'Meet the physicians at Serenity by LuKaria — physician-guided virtual mental health care in Jamaica.',
+    'Meet the physicians at Serenitì by LuKaria — personalized virtual mental health care in Jamaica.',
   alternates: { canonical: `${SITE_URL}/about/doctors` },
 };
 

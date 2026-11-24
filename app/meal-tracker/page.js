@@ -2,6 +2,7 @@
 
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { useConsultationAccess } from '../../hooks/useAccessControl';
+import { useRequireFeature } from '../../hooks/useFeatureFlags';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { saveMeals, fetchMeals } from '../../store/slices/mealsSlice';
@@ -56,6 +57,7 @@ export default function MealTracker() {
   
   // Access control - Admin or Patient with consultation
   useConsultationAccess();
+  useRequireFeature('mealTracker');
   const dispatch = useDispatch();
   const mealsState = useSelector((state) => state.meals);
   const [mounted, setMounted] = useState(false);

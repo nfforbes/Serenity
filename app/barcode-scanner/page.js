@@ -3,6 +3,7 @@
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { useRequireFeature } from '../../hooks/useFeatureFlags';
 import Header from '../../components/Header';
 import {
   Container,
@@ -48,6 +49,7 @@ import {
 
 function BarcodeScannerContent() {
   const { user, isLoading, error: authError } = useUser();
+  useRequireFeature('mealTracker');
   const [mounted, setMounted] = useState(false);
   const searchParams = useSearchParams();
   const returnTo = searchParams.get('returnTo');

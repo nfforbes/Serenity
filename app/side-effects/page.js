@@ -2,6 +2,7 @@
 
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { useConsultationAccess } from '../../hooks/useAccessControl';
+import { useRequireFeature } from '../../hooks/useFeatureFlags';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { saveSideEffects, fetchSideEffects } from '../../store/slices/sideEffectsSlice';
@@ -51,6 +52,7 @@ export default function SideEffects() {
   
   // Access control - Admin or Patient with consultation
   useConsultationAccess();
+  useRequireFeature('sideEffects');
   const dispatch = useDispatch();
   const sideEffectsState = useSelector((state) => state.sideEffects);
   const [mounted, setMounted] = useState(false);

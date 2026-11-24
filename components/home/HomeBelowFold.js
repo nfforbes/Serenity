@@ -125,10 +125,10 @@ export default function HomeBelowFold() {
       <Box sx={{ width: '100%', backgroundColor: '#EBF4F8', py: 6, px: 2, position: 'relative' }}>
         <Container maxWidth="md">
           <Typography component="h2" variant="h4" sx={{ color: '#000', fontFamily: 'serif', fontWeight: 700, textAlign: 'center', mb: 1 }}>
-            Ready for support? Start Your Serenity Journey Today!
+            Ready for support? Start Your Serenitì Journey Today!
           </Typography>
           <Typography variant="body1" sx={{ color: '#333', textAlign: 'center', mb: 4 }}>
-            Schedule your initial consultation and begin physician-guided mental health care now.
+            Schedule your initial consultation and begin personalized mental health care now.
           </Typography>
           <Grid container spacing={3} sx={{ mb: 4 }}>
             <Grid item xs={12} md={6}>

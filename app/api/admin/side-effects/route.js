@@ -1,8 +1,11 @@
 import { NextResponse } from 'next/server';
+import { featureDisabledResponse } from '../../../../lib/feature-flags';
 import { getSession } from '@auth0/nextjs-auth0';
 import { getDatabase } from '../../../../lib/mongodb';
 
 export async function GET(request) {
+  const disabled = await featureDisabledResponse('sideEffects');
+  if (disabled) return disabled;
   try {
     console.log('🔍 API: Fetching all side effects for admin');
     

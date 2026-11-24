@@ -4,6 +4,7 @@ import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Header from '../../components/Header';
 import { useBasicAccess } from '../../hooks/useAccessControl';
+import { useRequireFeature } from '../../hooks/useFeatureFlags';
 import {
   Alert,
   Box,
@@ -47,6 +48,7 @@ function postToGateway(gatewayUrl, fields) {
 
 function CheckoutInner() {
   useBasicAccess();
+  useRequireFeature('checkout');
   const searchParams = useSearchParams();
   const invoiceParam = searchParams.get('invoice');
 
@@ -64,7 +66,7 @@ function CheckoutInner() {
   const [mode, setMode] = useState('custom'); // invoice | offering | custom
   const [offeringId, setOfferingId] = useState('');
   const [amount, setAmount] = useState('');
-  const [description, setDescription] = useState('Serenity payment');
+  const [description, setDescription] = useState('Serenitì payment');
   const [couponCode, setCouponCode] = useState('');
   const [saveCard, setSaveCard] = useState(false);
   const [payMethod, setPayMethod] = useState('new');
@@ -132,7 +134,7 @@ function CheckoutInner() {
         body.offeringId = offeringId;
       } else {
         body.amount = Number(amount);
-        body.description = description || 'Serenity payment';
+        body.description = description || 'Serenitì payment';
       }
 
       const res = await fetch('/api/payments/checkout', {

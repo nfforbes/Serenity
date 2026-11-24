@@ -16,8 +16,6 @@ import {
   Email,
   Phone,
   WhatsApp,
-  Place,
-  Schedule,
   Star,
 } from '@mui/icons-material';
 import { useSiteBranding } from '../../hooks/useSiteBranding';
@@ -30,9 +28,7 @@ export default function ContactPageClient() {
     email,
     emailHref,
     whatsappHref,
-    address,
   } = useSiteBranding();
-  const [locations, setLocations] = useState([]);
   const [review, setReview] = useState(null);
 
   useEffect(() => {
@@ -42,11 +38,9 @@ export default function ContactPageClient() {
         const res = await fetch('/api/contact-page', { cache: 'no-store' });
         const data = await res.json();
         if (cancelled) return;
-        setLocations(Array.isArray(data.locations) ? data.locations : []);
         setReview(data.review || null);
       } catch {
         if (!cancelled) {
-          setLocations([]);
           setReview(null);
         }
       }
@@ -82,12 +76,11 @@ export default function ContactPageClient() {
         </>
       )}
       <SEO
-        title="Contact Us | Mental Health Care Jamaica | Serenity by LuKaria"
-        description="Contact Serenity by LuKaria for mental health care in Jamaica. Registered office Kingston. Ask about virtual consultations and program enrollment."
+        title="Contact Us | Mental Health Care Jamaica | Serenitì by LuKaria"
+        description="Contact Serenitì by LuKaria for mental health care in Jamaica. Ask about virtual consultations and program enrollment."
         keywords="contact mental health clinic Jamaica, mental health consultation Jamaica, telehealth Jamaica contact, Dr. Kadria Fairclough"
         canonical="https://www.lukariagroup.com/contact"
       />
-      {/* NAP for local SEO: full address only on this page (not homepage) */}
       <PublicTopMenu currentPath="/contact" />
 
       {/* Top Navigation Bar */}
@@ -121,7 +114,7 @@ export default function ContactPageClient() {
             }}
           />
           <Typography variant="h5" component="span" className="Serenity_logo">
-            Serenity
+            Serenitì
           </Typography>
           <Typography variant="body1" component="span" className="serenity_post_script">
             by LuKaria
@@ -180,76 +173,6 @@ export default function ContactPageClient() {
             </Typography>
 
             <Box sx={{ maxWidth: 600, mx: 'auto', textAlign: 'center' }}>
-            {locations.map((loc) => (
-              <Box key={loc.id || loc.name} sx={{
-                backgroundColor: '#5B9BB5',
-                p: 2,
-                borderRadius: 2,
-                mb: 3,
-                textAlign: 'left',
-              }}>
-                <Place sx={{ fontSize: 40, color: '#5B9BB5', mb: 1, display: 'block', mx: 'auto' }} />
-                <Typography variant="h5" sx={{ color: '#5B9BB5', fontWeight: 600, mb: 1, textAlign: 'center' }}>
-                  {loc.name}
-                </Typography>
-                {loc.displayAddress ? (
-                  <Typography variant="body1" sx={{ color: 'white', mb: 2, textAlign: 'center', lineHeight: 1.6 }}>
-                    {loc.displayAddress}
-                  </Typography>
-                ) : null}
-                {loc.hours ? (
-                  <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, mb: 2 }}>
-                    <Schedule sx={{ fontSize: 22, color: '#5B9BB5', mt: 0.25 }} />
-                    <Box>
-                      <Typography variant="subtitle2" sx={{ color: '#5B9BB5', fontWeight: 600 }}>
-                        Office hours
-                      </Typography>
-                      <Typography variant="body2" sx={{ color: 'white' }}>
-                        {loc.hours}
-                      </Typography>
-                    </Box>
-                  </Box>
-                ) : null}
-                {loc.description ? (
-                  <Typography variant="caption" sx={{ color: '#aaa', display: 'block', lineHeight: 1.5, mb: 2 }}>
-                    {loc.description}
-                  </Typography>
-                ) : null}
-
-                {loc.cid ? (
-                  <Box 
-                    component={loc.mapUrl ? 'a' : 'div'} 
-                    href={loc.mapUrl || undefined}
-                    target={loc.mapUrl ? '_blank' : undefined}
-                    rel={loc.mapUrl ? 'noopener noreferrer' : undefined}
-                    sx={{ 
-                      display: 'block', 
-                      width: '100%', 
-                      height: '300px', 
-                      borderRadius: '8px', 
-                      overflow: 'hidden', 
-                      mt: 2,
-                      position: 'relative'
-                    }}
-                  >
-                    {loc.mapUrl ? (
-                      <Box sx={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 10, cursor: 'pointer' }} />
-                    ) : null}
-                    <iframe 
-                      width="100%" 
-                      height="100%" 
-                      style={{ border: 0 }} 
-                      loading="lazy" 
-                      allowFullScreen 
-                      referrerPolicy="no-referrer-when-downgrade"
-                      src={`https://maps.google.com/maps?cid=${encodeURIComponent(loc.cid)}&z=10&output=embed`}
-                      title={`Map: ${loc.name}`}
-                    />
-                  </Box>
-                ) : null}
-              </Box>
-            ))}
-
             <Box sx={{ 
               backgroundColor: '#5B9BB5', 
               p: 0.625, 
@@ -372,25 +295,6 @@ export default function ContactPageClient() {
                 Click to send a WhatsApp message
               </Typography>
             </Box>
-
-            {address ? (
-              <Box
-                sx={{
-                  backgroundColor: '#5B9BB5',
-                  p: 2,
-                  borderRadius: 2,
-                  mb: 3,
-                }}
-              >
-                <Place sx={{ fontSize: 40, color: '#5B9BB5', mb: 1 }} />
-                <Typography variant="h5" sx={{ color: '#5B9BB5', fontWeight: 600, mb: 1 }}>
-                  Address
-                </Typography>
-                <Typography variant="body1" sx={{ color: 'white', whiteSpace: 'pre-wrap' }}>
-                  {address}
-                </Typography>
-              </Box>
-            ) : null}
 
             {review ? (
               <Box sx={{ 

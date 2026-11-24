@@ -114,7 +114,7 @@ export default function HomePageChrome({ children }) {
       <SEO
         title={SITE_DEFAULT_TITLE}
         description={SITE_DEFAULT_DESCRIPTION}
-        keywords="mental health Jamaica, depression Jamaica, anxiety Jamaica, bipolar disorder, schizophrenia support, suicide prevention, physician-guided virtual care, telemedicine Jamaica, free consultation, Dr. Kadria Fairclough"
+        keywords="mental health Jamaica, depression Jamaica, anxiety Jamaica, bipolar disorder, schizophrenia support, suicide prevention, personalized virtual care, telemedicine Jamaica, free consultation, Dr. Kadria Fairclough"
         canonical="https://www.lukariagroup.com"
       />
       <PublicTopMenu currentPath="/" />
@@ -150,7 +150,7 @@ export default function HomePageChrome({ children }) {
             }}
           />
           <Typography variant="h5" component="span" className="Serenity_logo">
-            Serenity
+            Serenitì
           </Typography>
           <Typography variant="body1" component="span" className="serenity_post_script">
             by LuKaria

@@ -65,8 +65,8 @@ export default function InfoPageClient() {
       )}
       <SEO 
         title="Pricing | Mental Health Care Jamaica"
-        description="Transparent pricing for physician-guided mental health care in Jamaica. Learn what Serenity by LuKaria virtual consultations include."
-        keywords="mental health pricing Jamaica, virtual therapy consultation cost, doctor-guided mental health pricing, Dr. Kadria Fairclough"
+        description="Transparent pricing for personalized mental health care in Jamaica. Learn what Serenitì by LuKaria virtual consultations include."
+        keywords="mental health pricing Jamaica, virtual therapy consultation cost, personalized mental health pricing, Dr. Kadria Fairclough"
         canonical="https://www.lukariagroup.com/info"
       />
       <PublicTopMenu currentPath="/info" />
@@ -101,7 +101,7 @@ export default function InfoPageClient() {
             }}
           />
           <Typography variant="h5" component="span" className="Serenity_logo">
-            Serenity
+            Serenitì
           </Typography>
           <Typography variant="body1" component="span" className="serenity_post_script">
             by LuKaria
@@ -167,11 +167,8 @@ export default function InfoPageClient() {
           </Box>
           <Box sx={{ textAlign: 'center', mb: 4 }}>
             <Typography component="h1" variant="h3" gutterBottom sx={{ color: '#5B9BB5', fontFamily: 'sans-serif' }}>
-              Membership and Pricing
+            Serenitì Benefits
             </Typography>
-          <Typography variant="h6" color="text.secondary" sx={{ mb: 2 }}>
-            Transparent pricing for your mental health care journey
-          </Typography>
         </Box>
 
         <Grid container spacing={4}>
@@ -182,7 +179,6 @@ export default function InfoPageClient() {
                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
                   <Description sx={{ fontSize: 40, color: '#5B9BB5', mr: 1 }} />
                   <Typography variant="h5" sx={{ color: '#5B9BB5', fontWeight: '600' }}>
-                    Serenity Member Benefits
                   </Typography>
                 </Box>
                 <Divider sx={{ mb: 3, borderColor: '#5B9BB5' }} />
@@ -194,7 +190,7 @@ export default function InfoPageClient() {
                         Medical Care
                       </Typography>
                       <Typography variant="body2" sx={{ color: '#5B9BB5' }}>
-                        Monthly virtual appointments with licensed physician.
+                         Virtual appointments with licensed physician.
                       </Typography>
                     </Paper>
                   </Grid>
@@ -205,7 +201,7 @@ export default function InfoPageClient() {
                         Treatment Support
                       </Typography>
                       <Typography variant="body2" sx={{ color: '#5B9BB5' }}>
-                        Physician-guided treatment plans, including medication when appropriate.
+                        Personalized treatment plans, including medication when appropriate.
                       </Typography>
                     </Paper>
                   </Grid>
@@ -243,131 +239,22 @@ export default function InfoPageClient() {
                     </Paper>
                   </Grid>
                   
-                  <Grid item xs={12} sm={6} md={4}>
-                    <Paper elevation={2} sx={{ p: 2, backgroundColor: '#EBF4F8', height: '100%' }}>
-                      <Typography variant="subtitle1" sx={{ color: '#5B9BB5', fontWeight: '600', mb: 1 }}>
-                        Referral Program
-                      </Typography>
-                      <Typography variant="body2" sx={{ color: '#5B9BB5' }}>
-                        For each referral that starts the program receive an exclusive discount
-                      </Typography>
-                    </Paper>
-                  </Grid>
                 </Grid>
               </CardContent>
             </Card>
           </Grid>
 
           {/* Pricing Card */}
-          <Grid item xs={12} md={6}>
-            <Card sx={{ height: '100%', backgroundColor: '#F5FAFC' }}>
-              <CardContent>
-                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                  <AttachMoney sx={{ fontSize: 40, color: '#5B9BB5', mr: 1 }} />
-                  <Typography variant="h5" sx={{ color: '#5B9BB5', fontWeight: '600' }}>
-                    Pricing Plans
-                  </Typography>
-                </Box>
-                <Divider sx={{ mb: 3, borderColor: '#5B9BB5' }} />
-                
-                <Paper elevation={3} sx={{ p: 3, mb: 3, backgroundColor: '#EBF4F8' }}>
-                  <Typography variant="h4" sx={{ color: '#5B9BB5', fontWeight: 'bold', mb: 1, fontSize: '1.6rem' }}>
-                    Comprehensive Mental Health Care Program
-                  </Typography>
-                  <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
-                    All-inclusive monthly program
-                  </Typography>
-                  
-                  <List dense>
-                    <ListItem>
-                      <ListItemIcon>
-                        <CheckCircle sx={{ color: '#5B9BB5' }} />
-                      </ListItemIcon>
-                      <ListItemText 
-                        primary="Monthly physician appointments"
-                        primaryTypographyProps={{ variant: 'body2', color: '#5B9BB5' }}
-                      />
-                    </ListItem>
-                    <ListItem>
-                      <ListItemIcon>
-                        <CheckCircle sx={{ color: '#5B9BB5' }} />
-                      </ListItemIcon>
-                      <ListItemText 
-                        primary="Medication included when clinically appropriate"
-                        primaryTypographyProps={{ variant: 'body2', color: '#5B9BB5' }}
-                      />
-                    </ListItem>
-                    <ListItem>
-                      <ListItemIcon>
-                        <CheckCircle sx={{ color: '#5B9BB5' }} />
-                      </ListItemIcon>
-                      <ListItemText 
-                        primary="Support for depression, anxiety, and related concerns"
-                        primaryTypographyProps={{ variant: 'body2', color: '#5B9BB5' }}
-                      />
-                    </ListItem>
-                    <ListItem>
-                      <ListItemIcon>
-                        <CheckCircle sx={{ color: '#5B9BB5' }} />
-                      </ListItemIcon>
-                      <ListItemText 
-                        primary="Personalized treatment plan"
-                        primaryTypographyProps={{ variant: 'body2', color: '#5B9BB5' }}
-                      />
-                    </ListItem>
-                    <ListItem>
-                      <ListItemIcon>
-                        <CheckCircle sx={{ color: '#5B9BB5' }} />
-                      </ListItemIcon>
-                      <ListItemText 
-                        primary="Flat monthly fee for predictable care costs"
-                        primaryTypographyProps={{ variant: 'body2', color: '#5B9BB5' }}
-                      />
-                    </ListItem>
-                    <ListItem>
-                      <ListItemIcon>
-                        <CheckCircle sx={{ color: '#5B9BB5' }} />
-                      </ListItemIcon>
-                      <ListItemText 
-                        primary="Discounts for Referring friends and family"
-                        primaryTypographyProps={{ variant: 'body2', color: '#5B9BB5' }}
-                      />
-                    </ListItem>
-                  </List>
-                  
-                  <Box sx={{ textAlign: 'center', mt: 3, pt: 2, borderTop: '1px solid #5B9BB5' }}>
-                    <Typography variant="h5" sx={{ color: '#5B9BB5', fontWeight: 'bold', mb: 1 }}>
-                      Contact for Price
-                    </Typography>
-                    <Button
-                      component="a"
-                      href="/contact"
-                      variant="outlined"
-                      sx={{
-                        borderColor: '#5B9BB5',
-                        color: '#5B9BB5',
-                        textTransform: 'none',
-                        '&:hover': { borderColor: '#3D7A94', backgroundColor: 'rgba(183,148,31,0.08)' }
-                      }}
-                    >
-                      Get in Touch
-                    </Button>
-                  </Box>
-                </Paper>
-
-               
-              </CardContent>
-            </Card>
-          </Grid>
+        
 
           {/* Payment Details Card */}
-          <Grid item xs={12} md={6}>
+          <Grid item xs={12} md={12}>
             <Card sx={{ height: '100%', backgroundColor: '#F5FAFC' }}>
               <CardContent>
                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
                   <CreditCard sx={{ fontSize: 40, color: '#5B9BB5', mr: 1 }} />
                   <Typography variant="h5" sx={{ color: '#5B9BB5', fontWeight: '600' }}>
-                    Payment Details
+                    Payment Options
                   </Typography>
                 </Box>
                 <Divider sx={{ mb: 3, borderColor: '#5B9BB5' }} />
@@ -383,44 +270,7 @@ export default function InfoPageClient() {
                       </ListItemIcon>
                       <ListItemText 
                         primary="Bank Transfer"
-                        secondary={
-                          <Box component="span" sx={{ display: 'block', mt: 1 }}>
-                            <Typography variant="caption" sx={{ display: 'block', color: '#5B9BB5' }}>
-                              Account Holder: LuKaria Professional Group Limited
-                            </Typography>
-                            <Typography variant="caption" sx={{ display: 'block', color: '#5B9BB5' }}>
-                              Bank Name: Scotiabank
-                            </Typography>
-                            <Typography variant="caption" sx={{ display: 'block', color: '#5B9BB5' }}>
-                              Branch: Constant Spring Road Branch
-                            </Typography>
-                            <Typography variant="caption" sx={{ display: 'block', color: '#5B9BB5' }}>
-                              Branch Transit: 21725
-                            </Typography>
-                            <Typography variant="caption" sx={{ display: 'block', color: '#5B9BB5' }}>
-                              Account Type: Chequing
-                            </Typography>
-                            <Typography variant="caption" sx={{ display: 'block', color: '#5B9BB5' }}>
-                              Account Number: 000081785
-                            </Typography>
-                          </Box>
-                        }
-                        primaryTypographyProps={{ variant: 'body2', color: '#5B9BB5', fontWeight: 600 }}
-                      />
-                    </ListItem>
-                    <ListItem sx={{ alignItems: 'flex-start' }}>
-                      <ListItemIcon sx={{ mt: 0.5 }}>
-                        <LocalShipping sx={{ color: '#5B9BB5' }} />
-                      </ListItemIcon>
-                      <ListItemText 
-                        primary="Cash on Delivery"
-                        secondary={
-                          <Box component="span" sx={{ display: 'block', mt: 1 }}>
-                            <Typography variant="caption" sx={{ display: 'block', color: '#5B9BB5' }}>
-                              Pay with cash when your order is delivered
-                            </Typography>
-                          </Box>
-                        }
+                       
                         primaryTypographyProps={{ variant: 'body2', color: '#5B9BB5', fontWeight: 600 }}
                       />
                     </ListItem>

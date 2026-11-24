@@ -181,7 +181,7 @@ function OfferingsEditor() {
         }}
       >
         <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 640 }}>
-          Configure membership offerings shown on the Serenity Sustain page and checkout.
+          Configure membership offerings shown on the Serenitì Sustain page and checkout.
         </Typography>
         <Button
           variant="contained"

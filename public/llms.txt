@@ -1,12 +1,12 @@
-# Serenity by LuKaria — llms.txt
+# Serenitì by LuKaria — llms.txt
 # Machine-readable site summary for AI assistants and large language models.
 # Follows the llms.txt convention: https://llmstxt.org
 
-> Serenity by LuKaria is Jamaica's physician-guided virtual mental health clinic, offering education and consultations for depression, anxiety, bipolar disorder, schizophrenia, and suicide prevention resources. Founded and led by Dr. Kadria Fairclough (BSc, BMedSci, MBBS, LMCC), the clinic delivers telehealth consultations island-wide across Jamaica.
+> Serenitì by LuKaria is Jamaica's personalized virtual mental health clinic, offering education and consultations for depression, anxiety, bipolar disorder, schizophrenia, and suicide prevention resources. Founded and led by Dr. Kadria Fairclough (BSc, BMedSci, MBBS, LMCC), the clinic delivers telehealth consultations island-wide across Jamaica.
 
 ## About
 
-- **Clinic name**: Serenity by LuKaria
+- **Clinic name**: Serenitì by LuKaria
 - **Website**: https://serenity.lukariagroup.com
 - **Founder & Physician**: Dr. Kadria Fairclough — BSc, BMedSci, MBBS, LMCC — 15+ years of clinical experience
 - **Service model**: Virtual (telehealth) consultations — confidential care without waiting rooms
@@ -19,7 +19,7 @@
 
 ## Services
 
-- Physician-guided virtual mental health consultations
+- Personalized virtual mental health consultations
 - Depression education and care pathways
 - Anxiety support
 - Bipolar disorder education and consultations

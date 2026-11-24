@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { featureDisabledResponse } from '../../../lib/feature-flags';
 import { getApiSession } from '../../../lib/api-auth';
 import {
   getLabResultsStorageConfig,
@@ -23,6 +24,8 @@ export const dynamic = 'force-dynamic';
  * GET /api/lab-results — public config + patient's uploads
  */
 export async function GET(request) {
+  const disabled = await featureDisabledResponse('labResults');
+  if (disabled) return disabled;
   try {
     const session = await getApiSession(request);
     if (!session?.user) {
@@ -50,6 +53,8 @@ export async function GET(request) {
  * POST /api/lab-results — multipart form field "file"
  */
 export async function POST(request) {
+  const disabled = await featureDisabledResponse('labResults');
+  if (disabled) return disabled;
   try {
     const session = await getApiSession(request);
     if (!session?.user) {

@@ -856,7 +856,7 @@ export default function LabRequisition() {
               color: '#5B9BB5 !important'
             }
           }}>
-            Serenity <span style={{ 
+            Serenitì <span style={{ 
               fontFamily: 'sans-serif', 
               fontSize: '0.6em', 
               verticalAlign: 'sub',

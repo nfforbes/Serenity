@@ -3,10 +3,12 @@
 import { Fab, Tooltip } from '@mui/material';
 import { WhatsApp } from '@mui/icons-material';
 import { useSiteBranding } from '../hooks/useSiteBranding';
+import { useFeatureFlags } from '../hooks/useFeatureFlags';
 
 export default function WhatsAppWidget() {
   const { whatsappHref } = useSiteBranding();
-  if (!whatsappHref) return null;
+  const { isEnabled, loading } = useFeatureFlags();
+  if (loading || !isEnabled('whatsappWidget') || !whatsappHref) return null;
 
   return (
     <Tooltip title="Message us on WhatsApp" placement="left" arrow>
@@ -15,7 +17,7 @@ export default function WhatsAppWidget() {
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Open WhatsApp chat with Serenity by LuKaria"
+        aria-label="Open WhatsApp chat with Serenitì by LuKaria"
         size="large"
         sx={{
           position: 'fixed',

@@ -5,6 +5,7 @@ import { useUser } from '@auth0/nextjs-auth0/client';
 import Header from '../../components/Header';
 import PageTitle from '../../components/PageTitle';
 import { useConsultationAccess } from '../../hooks/useAccessControl';
+import { useRequireFeature } from '../../hooks/useFeatureFlags';
 import {
   Container,
   Typography,
@@ -62,6 +63,7 @@ export default function MembershipPage() {
   const pageSize = 5;
 
   useConsultationAccess();
+  useRequireFeature('membership');
 
   const loadContent = useCallback(async () => {
     setContentLoading(true);

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { featureDisabledResponse } from '../../../../lib/feature-flags';
 import { ObjectId } from 'mongodb';
 import { getApiSession } from '../../../../lib/api-auth';
 import {
@@ -14,6 +15,8 @@ export const dynamic = 'force-dynamic';
  * (remote file left in SharePoint/Drive for clinic retention)
  */
 export async function DELETE(request, { params }) {
+  const disabled = await featureDisabledResponse('labResults');
+  if (disabled) return disabled;
   try {
     const session = await getApiSession(request);
     if (!session?.user) {
