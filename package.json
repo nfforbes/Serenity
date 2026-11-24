@@ -46,7 +46,7 @@
   },
   "engines": {
     "yarn": ">=1.22.0",
-    "node": ">=20.19.0"
+    "node": "22.x"
   },
   "devDependencies": {
     "https": "^1.0.0",
