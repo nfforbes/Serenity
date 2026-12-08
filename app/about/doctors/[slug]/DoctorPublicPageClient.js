@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import PublicTopMenu from '../../../../components/PublicTopMenu';
 import SEO from '../../../../components/SEO';
+import { BOOKING_PAGE_PATH } from '../../../../lib/booking';
 import {
   Box,
   Button,
@@ -126,7 +127,7 @@ export default function DoctorPublicPageClient({ doctor }) {
             )}
             <Button
               component={Link}
-              href="/schedule"
+              href={BOOKING_PAGE_PATH}
               variant="contained"
               sx={{
                 mt: 3,

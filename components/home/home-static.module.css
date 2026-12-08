@@ -132,7 +132,6 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2rem;
   box-sizing: border-box;
   min-height: calc(100vh - 112px);
   min-height: calc(100dvh - 112px);
@@ -140,24 +139,13 @@
 
 @media (min-width: 900px) {
   .hero {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
     padding-bottom: 3rem;
   }
 }
 
 .heroCopy {
-  flex: 1;
-  max-width: 520px;
+  max-width: 640px;
   width: 100%;
-  order: 2;
-}
-
-@media (min-width: 900px) {
-  .heroCopy {
-    order: 1;
-  }
 }
 
 .heroH1 {
@@ -220,225 +208,6 @@
   font-style: italic;
   margin: 0;
   font-size: 0.875rem;
-}
-
-.heroImageWrap {
-  flex: 1;
-  max-width: 480px;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  order: 1;
-}
-
-@media (min-width: 900px) {
-  .heroImageWrap {
-    order: 2;
-  }
-}
-
-.heroImage {
-  width: 100%;
-  max-width: 400px;
-  height: auto;
-  object-fit: contain;
-}
-
-/* Same viewport “fold” as .hero — height below fixed chrome (48px + 64px) */
-.meet {
-  width: 100%;
-  background-color: #EBF4F8;
-  padding: 3rem 1rem;
-  box-sizing: border-box;
-  min-height: calc(100vh - 112px);
-  min-height: calc(100dvh - 112px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.meetInner {
-  max-width: 900px;
-  margin: 0 auto;
-  width: 100%;
-}
-
-.meetH2 {
-  color: #000;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 600;
-  margin: 0 0 0.25rem;
-  font-size: 1.5rem;
-}
-
-@media (min-width: 600px) {
-  .meetH2 {
-    font-size: 2rem;
-  }
-}
-
-.meetH3 {
-  color: #000;
-  font-weight: 700;
-  margin: 0 0 1.5rem;
-  font-size: 1.15rem;
-}
-
-@media (min-width: 600px) {
-  .meetH3 {
-    font-size: 1.5rem;
-  }
-}
-
-.meetRow {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.meetSide {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  flex-shrink: 0;
-}
-
-@media (min-width: 600px) {
-  .meetRow {
-    flex-direction: row;
-    align-items: flex-start;
-  }
-}
-
-.meetAvatar {
-  position: relative;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-@media (min-width: 600px) {
-  .meetAvatar {
-    width: 240px;
-    height: 240px;
-  }
-}
-
-.meetCopy {
-  flex: 1;
-  min-width: 0;
-  width: 100%;
-}
-
-.meetBody {
-  color: #333;
-  line-height: 1.7;
-  margin: 0;
-  font-size: 1rem;
-}
-
-.meetMedia {
-  margin-top: 1.35rem;
-  padding-top: 1.35rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.12);
-}
-
-.meetMediaCaption {
-  margin: 0 0 0.75rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #333;
-  line-height: 1.45;
-}
-
-.meetAudio {
-  display: block;
-  width: 100%;
-  max-width: 28rem;
-  height: 2.5rem;
-  margin: 0 0 1rem;
-}
-
-.meetVideoRow {
-  margin: 0 0 1rem;
-}
-
-.meetVideoLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: #3D7A94;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  max-width: 100%;
-}
-
-.meetVideoLink:hover {
-  color: #5B9BB5;
-}
-
-.meetVideoIcon {
-  width: 1.4rem;
-  height: 1.4rem;
-  flex-shrink: 0;
-}
-
-.meetLearnBtn {
-  display: inline-block;
-  margin-top: 0.25rem;
-  text-transform: none;
-  background-color: #5B9BB5;
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 1rem;
-  padding: 0.65rem 1.5rem;
-  text-decoration: none;
-  border-radius: 4px;
-  font-family: Georgia, 'Times New Roman', serif;
-  transition: background-color 0.2s ease;
-  border: none;
-  cursor: pointer;
-}
-
-.meetLearnBtn:hover {
-  background-color: #3D7A94;
-  color: #ffffff;
-}
-
-.socialRow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
-.socialLink {
-  color: #333;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-
-.socialLink:hover {
-  color: #5B9BB5;
-  background-color: rgba(91, 155, 181, 0.12);
-}
-
-.socialIcon {
-  width: 1.5rem;
-  height: 1.5rem;
-  display: block;
 }
 
 /* Full-viewport YMYL intro — copy left, photo right (≥900px) */

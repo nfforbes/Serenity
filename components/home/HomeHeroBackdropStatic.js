@@ -1,15 +1,12 @@
-'use client';
-
 import Image from 'next/image';
-import { useBookingUrl, DEFAULT_BOOKING_URL } from '../../hooks/useBookingUrl';
+import Link from 'next/link';
+import { BOOKING_PAGE_PATH } from '../../lib/booking';
 import styles from './home-static.module.css';
 
 const HERO_IMAGE = '/images/home-hero-beach.webp';
 
 /** Full-viewport opener — background photo, Serenitì wordmark + tagline. */
 export default function HomeHeroBackdropStatic() {
-  const { bookingUrl } = useBookingUrl();
-
   return (
     <section
       className={`${styles.heroBackdrop} home-snap-section`}
@@ -28,14 +25,9 @@ export default function HomeHeroBackdropStatic() {
       </div>
       <div className={styles.heroBackdropOverlay} aria-hidden />
 
-      <a
-        className={styles.heroBackdropCta}
-        href={bookingUrl || DEFAULT_BOOKING_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <Link className={styles.heroBackdropCta} href={BOOKING_PAGE_PATH}>
         Schedule an Appointment
-      </a>
+      </Link>
       <div className={styles.heroBackdropContent}>
         <p className={styles.heroBackdropSerenity}>Serenitì</p>
         <p className={styles.heroBackdropTagline}>

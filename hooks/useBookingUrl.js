@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
+export { BOOKING_PAGE_PATH } from '../lib/booking';
 export const DEFAULT_BOOKING_URL = 'https://calendly.com/kadriaf-lukariagroup/30min';
 export const DEFAULT_BOOKING_LABEL = 'Book an appointment';
 

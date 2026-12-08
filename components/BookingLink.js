@@ -1,28 +1,23 @@
 'use client';
 
-import { useBookingUrl, DEFAULT_BOOKING_URL } from '../hooks/useBookingUrl';
+import Link from 'next/link';
+import { BOOKING_PAGE_PATH } from '../lib/booking';
 
 /**
- * Anchor that uses the System Settings calendar booking URL.
+ * Anchor that sends visitors to the doctor-choice booking page.
  */
 export default function BookingLink({
   children,
   className,
   style,
   href: _ignoredHref,
+  target: _ignoredTarget,
+  rel: _ignoredRel,
   ...rest
 }) {
-  const { bookingUrl } = useBookingUrl();
   return (
-    <a
-      href={bookingUrl || DEFAULT_BOOKING_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={className}
-      style={style}
-      {...rest}
-    >
+    <Link href={BOOKING_PAGE_PATH} className={className} style={style} {...rest}>
       {children}
-    </a>
+    </Link>
   );
 }

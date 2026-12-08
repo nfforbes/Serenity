@@ -107,6 +107,8 @@ function upsertEnvFile(filePath, updates) {
     (c) =>
       c.app_type === 'spa' &&
       (String(c.name).toLowerCase() === 'serenity' ||
+        String(c.name).toLowerCase() === 'serenitì' ||
+        String(c.name).toLowerCase().includes('serenit') ||
         c.client_id === 'W764VrLtYRDEM12J9U2aRRkT9tZ2xGAh')
   );
   if (wrongSpa) {

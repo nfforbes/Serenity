@@ -143,7 +143,7 @@ async function sendEmail(appointmentData, userName) {
           {
             emailAddress: {
               address: "serenity@lukariagroup.com",
-              name: "serenity"
+              name: "Serenitì"
             },
           },
         ],

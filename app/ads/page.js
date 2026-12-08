@@ -1,6 +1,7 @@
 'use client';
 
-import { useBookingUrl, DEFAULT_BOOKING_URL } from '../../hooks/useBookingUrl';
+import Link from 'next/link';
+import { BOOKING_PAGE_PATH } from '../../lib/booking';
 
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { useState, useEffect } from 'react';
@@ -28,7 +29,6 @@ import {
 } from '@mui/icons-material';
 
 export default function AdsLandingPage() {
-  const { bookingUrl } = useBookingUrl();
   const { user } = useUser();
   const [mounted, setMounted] = useState(false);
 
@@ -114,8 +114,8 @@ export default function AdsLandingPage() {
             Compassionate virtual support for depression, anxiety, and related concerns—tailored to your needs in Jamaica.
           </Typography>
           <Button
-            component="a"
-            href={bookingUrl || DEFAULT_BOOKING_URL}
+            component={Link}
+            href={BOOKING_PAGE_PATH}
             variant="contained"
             size="large"
             sx={{ textTransform: 'none', backgroundColor: '#5B9BB5', color: '#000', fontWeight: 600, fontSize: '1.1rem', px: 4, py: 1.5, '&:hover': { backgroundColor: '#3D7A94' } }}
@@ -211,7 +211,7 @@ export default function AdsLandingPage() {
             </Grid>
           </Grid>
           <Box sx={{ textAlign: 'center' }}>
-            <Button component="a" href={bookingUrl || DEFAULT_BOOKING_URL} variant="contained" size="large" sx={{ textTransform: 'none', backgroundColor: '#5B9BB5', color: '#000', fontWeight: 600, fontSize: '1.1rem', px: 4, py: 1.5, '&:hover': { backgroundColor: '#3D7A94' } }}>
+            <Button component={Link} href={BOOKING_PAGE_PATH} variant="contained" size="large" sx={{ textTransform: 'none', backgroundColor: '#5B9BB5', color: '#000', fontWeight: 600, fontSize: '1.1rem', px: 4, py: 1.5, '&:hover': { backgroundColor: '#3D7A94' } }}>
               Get Started
             </Button>
           </Box>

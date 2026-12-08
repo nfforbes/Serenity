@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useBookingUrl, DEFAULT_BOOKING_URL } from '../../hooks/useBookingUrl';
+import { BOOKING_PAGE_PATH } from '../../lib/booking';
 import PublicTopMenu from '../PublicTopMenu';
 import PublicTopBar from '../PublicTopBar';
 import {
@@ -23,7 +23,6 @@ const accentDark = '#3D7A94';
  * @param {{ topic: import('../../lib/mental-health-pages').MENTAL_HEALTH_TOPICS[string] }} props
  */
 export default function MentalHealthTopicPage({ topic }) {
-  const { bookingUrl } = useBookingUrl();
   if (!topic) return null;
 
   const schema = {
@@ -95,8 +94,8 @@ export default function MentalHealthTopicPage({ topic }) {
             {topic.lead}
           </Typography>
           <Button
-            component="a"
-            href={bookingUrl || DEFAULT_BOOKING_URL}
+            component={Link}
+            href={BOOKING_PAGE_PATH}
             variant="contained"
             sx={{
               backgroundColor: accent,

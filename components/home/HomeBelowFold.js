@@ -9,7 +9,6 @@ import {
   Button,
 } from '@mui/material';
 import {
-  Star,
   ChatBubbleOutline,
   Medication,
   HealthAndSafety,
@@ -17,63 +16,15 @@ import {
   Security,
   Assignment,
 } from '@mui/icons-material';
-import { useBookingUrl, DEFAULT_BOOKING_URL } from '../../hooks/useBookingUrl';
+import Link from 'next/link';
+import { BOOKING_PAGE_PATH } from '../../lib/booking';
 
 /**
  * Below-the-fold sections code-split to reduce initial JS and improve LCP/TBT.
  */
 export default function HomeBelowFold() {
-  const { bookingUrl } = useBookingUrl();
-
   return (
     <Box component="section" className="home-snap-section" sx={{ width: '100%' }}>
-      {/* Patient experiences */}
-      <Box sx={{ width: '100%', backgroundColor: '#F5FAFC', py: 6, px: 2 }}>
-        <Container maxWidth="lg">
-          <Typography component="h2" variant="h4" sx={{ color: '#000', fontFamily: 'serif', fontWeight: 600, textAlign: 'center', mb: 1 }}>
-            What patients say
-          </Typography>
-          <Typography variant="body2" sx={{ color: '#555', textAlign: 'center', mb: 4, maxWidth: 720, mx: 'auto' }}>
-            The following are anonymized comments from patients who agreed to share feedback. Individual results vary; your clinician will discuss what is realistic for you.
-          </Typography>
-          <Grid container spacing={3}>
-            <Grid item xs={12} md={4}>
-              <Paper elevation={0} sx={{ p: 2.5, height: '100%', border: '1px solid #5B9BB5', borderRadius: 1, backgroundColor: '#fff' }}>
-                <Star sx={{ fontSize: 22, color: '#5B9BB5', mb: 1 }} />
-                <Typography variant="body2" sx={{ color: '#333', lineHeight: 1.7, fontStyle: 'italic' }}>
-                  &ldquo;I finally felt heard—not judged. The plan was clear and the follow-ups kept me on track.&rdquo;
-                </Typography>
-                <Typography variant="caption" sx={{ color: '#777', display: 'block', mt: 1.5 }}>
-                  — (shared with consent)
-                </Typography>
-              </Paper>
-            </Grid>
-            <Grid item xs={12} md={4}>
-              <Paper elevation={0} sx={{ p: 2.5, height: '100%', border: '1px solid #5B9BB5', borderRadius: 1, backgroundColor: '#fff' }}>
-                <Star sx={{ fontSize: 22, color: '#5B9BB5', mb: 1 }} />
-                <Typography variant="body2" sx={{ color: '#333', lineHeight: 1.7, fontStyle: 'italic' }}>
-                  &ldquo;Virtual visits fit my schedule. I appreciate having a physician listen and adjust care safely.&rdquo;
-                </Typography>
-                <Typography variant="caption" sx={{ color: '#777', display: 'block', mt: 1.5 }}>
-                  — (shared with consent)
-                </Typography>
-              </Paper>
-            </Grid>
-            <Grid item xs={12} md={4}>
-              <Paper elevation={0} sx={{ p: 2.5, height: '100%', border: '1px solid #5B9BB5', borderRadius: 1, backgroundColor: '#fff' }}>
-                <Star sx={{ fontSize: 22, color: '#5B9BB5', mb: 1 }} />
-                <Typography variant="body2" sx={{ color: '#333', lineHeight: 1.7, fontStyle: 'italic' }}>
-                  &ldquo;Professional, compassionate care. I understand my options better than I ever did before.&rdquo;
-                </Typography>
-                <Typography variant="caption" sx={{ color: '#777', display: 'block', mt: 1.5 }}>
-                  — (shared with consent)
-                </Typography>
-              </Paper>
-            </Grid>
-          </Grid>
-        </Container>
-      </Box>
-
       {/* How the Program Works */}
       <Box sx={{ width: '100%', backgroundColor: '#F5FAFC', py: 6, px: 2 }}>
         <Container maxWidth="lg">
@@ -86,7 +37,7 @@ export default function HomeBelowFold() {
                 <ChatBubbleOutline sx={{ fontSize: 36, color: '#5B9BB5', mb: 1 }} />
                 <Typography component="h3" variant="h6" sx={{ color: '#000', fontWeight: 600, mb: 1 }}>1-on-1 Consultation</Typography>
                 <Typography variant="body2" sx={{ color: '#333' }}>
-                  Discuss your history, goals, and concerns, then develop a personalized mental health plan that fits your needs.
+                Discuss your symptoms, medical history, concerns and goals; then develop a personalized plan.
                 </Typography>
               </Paper>
             </Grid>
@@ -113,7 +64,7 @@ export default function HomeBelowFold() {
                 <VideoCall sx={{ fontSize: 36, color: '#5B9BB5', mb: 1 }} />
                 <Typography component="h3" variant="h6" sx={{ color: '#000', fontWeight: 600, mb: 1 }}>Virtual Appointments</Typography>
                 <Typography variant="body2" sx={{ color: '#333' }}>
-                  Convenient secure virtual check-ins with Dr. Fairclough from the comfort of your home.
+                  Convenient secure virtual check-ins with your therapist from the comfort of your home.
                 </Typography>
               </Paper>
             </Grid>
@@ -149,7 +100,7 @@ export default function HomeBelowFold() {
                 <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
                   <Assignment sx={{ fontSize: 32, color: '#5B9BB5', mt: 0.25 }} />
                   <Box>
-                    <Typography component="h3" variant="h6" sx={{ color: '#000', fontWeight: 600, mb: 0.5 }}>Ongoing Monitoring</Typography>
+                    <Typography component="h3" variant="h6" sx={{ color: '#000', fontWeight: 600, mb: 0.5 }}>On-going care and support</Typography>
                     <Typography variant="body2" sx={{ color: '#333' }}>
                       Regular follow-up and adjustments so your plan stays aligned with your needs.
                     </Typography>
@@ -160,8 +111,8 @@ export default function HomeBelowFold() {
           </Grid>
           <Box sx={{ textAlign: 'center' }}>
             <Button
-              component="a"
-              href={bookingUrl || DEFAULT_BOOKING_URL}
+              component={Link}
+              href={BOOKING_PAGE_PATH}
               variant="contained"
               size="large"
               sx={{

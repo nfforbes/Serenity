@@ -2,7 +2,6 @@ import dynamic from 'next/dynamic';
 import HomePageChrome from './HomePageChrome';
 import HomeHeroBackdropStatic from '../components/home/HomeHeroBackdropStatic';
 import HomeHeroStatic from '../components/home/HomeHeroStatic';
-import HomeMeetDoctorStatic from '../components/home/HomeMeetDoctorStatic';
 import HomeVirtualIntroStatic from '../components/home/HomeVirtualIntroStatic';
 import HomeYmyGuide from '../components/home/HomeYmyGuide';
 
@@ -23,7 +22,7 @@ const HomeBelowFold = dynamic(() => import('../components/home/HomeBelowFold'), 
   ssr: true,
 });
 
-/** Static marketing shell improves TTFB/LCP; hero/meet-doctor are server components for LCP. */
+/** Static marketing shell improves TTFB/LCP; hero is a server component for LCP. */
 export const revalidate = 3600;
 
 export default function HomePage() {
@@ -31,7 +30,6 @@ export default function HomePage() {
     <HomePageChrome>
       <HomeHeroBackdropStatic />
       <HomeHeroStatic />
-      <HomeMeetDoctorStatic />
       <HomeBelowFold />
       <HomeVirtualIntroStatic />
       <HomeYmyGuide />

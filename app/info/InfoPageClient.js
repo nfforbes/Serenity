@@ -1,9 +1,9 @@
 'use client';
 
-import { useBookingUrl, DEFAULT_BOOKING_URL } from '../../hooks/useBookingUrl';
+import Link from 'next/link';
+import { BOOKING_PAGE_PATH } from '../../lib/booking';
 
 import { useUser } from '@auth0/nextjs-auth0/client';
-import { useState } from 'react';
 import Script from 'next/script';
 import SEO from '../../components/SEO';
 import PublicTopMenu from '../../components/PublicTopMenu';
@@ -35,7 +35,6 @@ import {
 } from '@mui/icons-material';
 
 export default function InfoPageClient() {
-  const { bookingUrl } = useBookingUrl();
   const { user } = useUser();
 
   return (
@@ -143,10 +142,8 @@ export default function InfoPageClient() {
         <Container maxWidth="lg" sx={{ mt: 18, mb: 6 }}>
           <Box sx={{ textAlign: 'center', mb: 4 }}>
             <Button
-              component="a"
-              href={bookingUrl || DEFAULT_BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              component={Link}
+              href={BOOKING_PAGE_PATH}
               variant="contained"
               sx={{
                 textTransform: 'none',
@@ -162,7 +159,7 @@ export default function InfoPageClient() {
                 }
               }}
             >
-              Book a No obligation appointment
+              Book an appointment
             </Button>
           </Box>
           <Box sx={{ textAlign: 'center', mb: 4 }}>

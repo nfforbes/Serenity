@@ -9,6 +9,7 @@ import { resolveBlogPostObjectId } from '../../../../lib/blog-resolve';
 import { allocateUniqueSlug } from '../../../../lib/blog-slug';
 import { BLOG_STATUS, isPublishedBlogPost } from '../../../../lib/blog-status';
 import { hasAdminOrDoctorRole, hasAdminRole } from '../../../../lib/api-auth';
+import { ensureSerenitiSpelling } from '../../../../lib/brand';
 
 function parsePostKind(formData) {
   const raw = String(formData.get('postKind') || '').trim().toLowerCase();
@@ -58,8 +59,8 @@ export async function PUT(request, { params }) {
 
     const { id: segment } = await params;
     const formData = await request.formData();
-    const title = formData.get('title');
-    const content = formData.get('content');
+    const title = ensureSerenitiSpelling(formData.get('title'));
+    const content = ensureSerenitiSpelling(formData.get('content'));
     const imageFile = formData.get('image');
     const postKind = parsePostKind(formData);
     const parsedVideos = sanitizeStoredVideos(parseVideosJsonFromForm(formData));

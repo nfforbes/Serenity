@@ -131,6 +131,8 @@ async function main() {
   let app = clients.find(
     (c) =>
       String(c.name || '').toLowerCase() === 'serenity' ||
+      String(c.name || '').toLowerCase() === 'serenitì' ||
+      String(c.name || '').toLowerCase().includes('serenit') ||
       String(c.name || '').toLowerCase() === 'serentity'
   );
 

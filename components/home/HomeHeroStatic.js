@@ -1,9 +1,6 @@
-import Image from 'next/image';
 import BookingLink from '../BookingLink';
 import { getSiteBranding } from '../../lib/site-branding';
 import styles from './home-static.module.css';
-
-const PORTRAIT = '/images/Kadria business.webp';
 
 /** Server component — ships in RSC payload for faster LCP */
 export default async function HomeHeroStatic() {
@@ -29,19 +26,6 @@ export default async function HomeHeroStatic() {
         <BookingLink className={styles.heroCta}>Start Your Serenitì Journey</BookingLink>
         <span className={styles.heroCaption}>Book consult</span>
         <p className={styles.heroTag}>{tagline}</p>
-      </div>
-      <div className={styles.heroImageWrap}>
-        <Image
-          src={PORTRAIT}
-          alt="Dr. Kadria Fairclough, physician for mental health care in Jamaica"
-          width={400}
-          height={400}
-          loading="lazy"
-          decoding="async"
-          sizes="(max-width: 900px) min(100vw, 400px), 400px"
-          quality={80}
-          className={styles.heroImage}
-        />
       </div>
     </section>
   );

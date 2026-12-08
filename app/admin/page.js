@@ -869,8 +869,9 @@ export default function AdminPage() {
               <strong>{resetTarget?.email || resetTarget?.name || resetTarget?.user_id}</strong>?
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
-              After they set a new password they will return to serenity.lukariagroup.com. This only
-              works for Username-Password accounts (not Google-only users).
+              After they set a new password they will return to the Serenitì site
+              (serenity.lukariagroup.com). This only works for Username-Password accounts
+              (not Google-only users).
             </Typography>
           </DialogContent>
           <DialogActions>

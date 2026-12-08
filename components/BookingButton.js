@@ -1,19 +1,13 @@
 'use client';
 
+import Link from 'next/link';
 import { Button } from '@mui/material';
-import { useBookingUrl, DEFAULT_BOOKING_URL } from '../hooks/useBookingUrl';
+import { BOOKING_PAGE_PATH } from '../lib/booking';
 
-/** MUI Button that opens the configured System Settings booking URL. */
+/** MUI Button that opens the doctor-choice booking page. */
 export default function BookingButton({ children, ...props }) {
-  const { bookingUrl } = useBookingUrl();
   return (
-    <Button
-      component="a"
-      href={bookingUrl || DEFAULT_BOOKING_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      {...props}
-    >
+    <Button component={Link} href={BOOKING_PAGE_PATH} {...props}>
       {children}
     </Button>
   );

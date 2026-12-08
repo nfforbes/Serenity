@@ -134,7 +134,7 @@ function req(method, url, headers, body) {
     `https://${domain}/api/v2/clients/${encodeURIComponent(env.AUTH0_CLIENT_ID)}?fields=name,app_type,callbacks,allowed_logout_urls,web_origins,token_endpoint_auth_method,oidc_conformant&include_fields=true`,
     { Authorization: `Bearer ${token}` }
   );
-  console.log('\nSerenity app config status', client.status);
+  console.log('\nSerenitì app config status', client.status);
   console.log(JSON.stringify(client.body, null, 2));
 
   console.log('\nLocal AUTH0_BASE_URL=', env.AUTH0_BASE_URL);
